@@ -26,7 +26,7 @@ Registre cronològic curt d'ajustos i decisions preses en converses amb l'entren
 
 
 ## 2026-12-03 — Refredat
-- Refredat dimecres i dijous i poc temps per feina. Bici de dijous → 40' molt suaus en estàtica, opcional (només sense febre). El re-test de dissabte es decideix divendres: si encara està refredat, es mou a la setmana següent.
+- Refredat dimecres i dijous i poc temps per feina. Només nas tapat i esternuts: dijous rodatge suau 30' sense rectes en lloc de la bici. El re-test de dissabte es decideix divendres: si encara està refredat, es mou a la setmana següent.
 
 ## 2026-11-28 — Rodatges per ritme ample
 - L'avís de FC pitava massa (puja i baixa). Els trams {E} es pugen al rellotge amb un rang de ritme propi 5:25-6:30/km: només avisa si va més ràpid de 5:25. La FC <140 es manté com a referència a la nota.

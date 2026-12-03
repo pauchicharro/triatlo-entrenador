@@ -1424,7 +1424,7 @@
   },
   {
    "date": "2026-12-03",
-   "summary": "Resfriado y poco tiempo: la bici del jueves pasa a 40' muy suaves en estática y opcional. El re-test del sábado 5/12 se confirma el viernes según cómo esté."
+   "summary": "Resfriado leve (solo nariz): el jueves, en vez de bici, rodaje suave 30' sin rectas. El re-test del sábado 5/12 se confirma el viernes."
   }
  ],
  "sessions": [
@@ -2494,37 +2494,25 @@
   },
   {
    "date": "2026-12-03",
-   "sport": "bike",
-   "template": "bikeE",
+   "sport": "run",
+   "title": "Rodaje suave 30' (resfriado leve)",
+   "distance_km": 5.3,
    "intensity": "E",
-   "notes": "Resfriado: solo si no hay fiebre ni dolor de pecho/cuerpo. Bici estática del gimnasio o rodillo, 40' muy suaves (FC <125, podrías hablar). Si dudas, descanso. El sábado es el re-test.",
-   "why": "Volumen aeróbico sin impacto en la semana de descarga (y mantener la bici para el triatlón).",
-   "title": "Bici muy suave 40' (opcional, resfriado)",
-   "duration_min": 40,
+   "duration_min": 30,
+   "key": false,
+   "blocks": [
+    {
+     "name": "Rodaje",
+     "text": "30' a {E} (FC <140)"
+    }
+   ],
+   "why": "Resfriado solo de nariz: moverse suave ayuda y no compromete el re-test del sábado.",
+   "notes": "Sin rectas. Más lento que de costumbre (5:35-5:45): con la nariz tapada la FC sube algo. Si hace mucho frío, en cinta. Si a los 10' te notas sin fuerzas, para.",
    "steps": [
     {
-     "type": "warmup",
-     "time_s": 600,
-     "hr": [
-      95,
-      120
-     ]
-    },
-    {
      "type": "interval",
-     "time_s": 1500,
-     "hr": [
-      105,
-      125
-     ]
-    },
-    {
-     "type": "cooldown",
-     "time_s": 300,
-     "hr": [
-      90,
-      115
-     ]
+     "time_s": 1800,
+     "intensity": "E"
     }
    ]
   },
