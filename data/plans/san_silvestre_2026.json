@@ -1421,6 +1421,10 @@
   {
    "date": "2026-11-27",
    "summary": "Core progresivo a petición del atleta: nivel 2 (variantes más duras + plancha final a tope) desde el 29/11, nivel 3 (3 vueltas) desde el 14/12, y vuelta al nivel 1 la semana de la carrera."
+  },
+  {
+   "date": "2026-12-03",
+   "summary": "Resfriado y poco tiempo: la bici del jueves pasa a 40' muy suaves en estática y opcional. El re-test del sábado 5/12 se confirma el viernes según cómo esté."
   }
  ],
  "sessions": [
@@ -2493,8 +2497,36 @@
    "sport": "bike",
    "template": "bikeE",
    "intensity": "E",
-   "notes": "Muy suave: el sábado es el re-test.",
-   "why": "Volumen aeróbico sin impacto en la semana de descarga (y mantener la bici para el triatlón)."
+   "notes": "Resfriado: solo si no hay fiebre ni dolor de pecho/cuerpo. Bici estática del gimnasio o rodillo, 40' muy suaves (FC <125, podrías hablar). Si dudas, descanso. El sábado es el re-test.",
+   "why": "Volumen aeróbico sin impacto en la semana de descarga (y mantener la bici para el triatlón).",
+   "title": "Bici muy suave 40' (opcional, resfriado)",
+   "duration_min": 40,
+   "steps": [
+    {
+     "type": "warmup",
+     "time_s": 600,
+     "hr": [
+      95,
+      120
+     ]
+    },
+    {
+     "type": "interval",
+     "time_s": 1500,
+     "hr": [
+      105,
+      125
+     ]
+    },
+    {
+     "type": "cooldown",
+     "time_s": 300,
+     "hr": [
+      90,
+      115
+     ]
+    }
+   ]
   },
   {
    "date": "2026-12-04",
