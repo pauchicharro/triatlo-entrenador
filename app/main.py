@@ -96,6 +96,15 @@ vincular este dispositivo con el código QR.</p>""")
     return HTMLResponse(views.home_page(athlete, sport, max(0, offset)))
 
 
+@app.get("/actividades", response_class=HTMLResponse)
+def actividades(request: Request, sport: str = None, offset: int = 0):
+    athlete_id = _athlete(request)
+    athlete = db.get_athlete(athlete_id) if athlete_id else None
+    if not athlete:
+        return RedirectResponse("/", status_code=303)
+    return HTMLResponse(views.activities_page(athlete, sport, max(0, offset)))
+
+
 @app.get("/activity/{activity_id}", response_class=HTMLResponse)
 def activity(request: Request, activity_id: int):
     athlete_id = _athlete(request)

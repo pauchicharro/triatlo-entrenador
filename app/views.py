@@ -13,38 +13,43 @@ SWIM = ("Swim",)
 
 CSS = """
 :root{color-scheme:light;
- --page:#f9f9f7;--surface:#fcfcfb;--ink:#0b0b0b;--ink2:#52514e;--muted:#898781;
- --grid:#e1e0d9;--axis:#c3c2b7;--border:rgba(11,11,11,.10);--accent:#fc4c02;--line:#2a78d6;
- --z1:#86b6ef;--z2:#5598e7;--z3:#2a78d6;--z4:#1c5cab;--z5:#104281;--zt1:#0b0b0b;--zt2:#fff;--zt3:#fff;--zt4:#fff;--zt5:#fff;--good:#006300;--bad:#d03b3b}
+ --page:#f2f2f7;--surface:#ffffff;--surface2:#f2f2f7;--ink:#1c1c1e;--ink2:#3c3c43;--muted:#8e8e93;
+ --grid:#e5e5ea;--axis:#c7c7cc;--border:rgba(60,60,67,.12);--accent:#ff9500;--line:#007aff;
+ --green:#34c759;--orange:#ff9500;--red:#ff3b30;--blue:#007aff;--purple:#af52de;--teal:#30b0c7;
+ --z1:#86b6ef;--z2:#5598e7;--z3:#2a78d6;--z4:#1c5cab;--z5:#104281;--zt1:#0b0b0b;--zt2:#fff;--zt3:#fff;--zt4:#fff;--zt5:#fff;--good:#248a3d;--bad:#d70015}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
- --page:#0d0d0d;--surface:#1a1a19;--ink:#f0efec;--ink2:#c3c2b7;--muted:#898781;
- --grid:#2c2c2a;--axis:#383835;--border:rgba(255,255,255,.10);--line:#3987e5;
- --z1:#184f95;--z2:#1c5cab;--z3:#2a78d6;--z4:#5598e7;--z5:#9ec5f4;--zt1:#fff;--zt2:#fff;--zt3:#fff;--zt4:#0b0b0b;--zt5:#0b0b0b;--good:#0ca30c;--bad:#e66767}}
+ --page:#000000;--surface:#1c1c1e;--surface2:#2c2c2e;--ink:#ffffff;--ink2:#ebebf5;--muted:#8e8e93;
+ --grid:#38383a;--axis:#48484a;--border:rgba(84,84,88,.6);--line:#0a84ff;
+ --green:#30d158;--orange:#ff9f0a;--red:#ff453a;--blue:#0a84ff;--purple:#bf5af2;--teal:#40c8e0;
+ --z1:#184f95;--z2:#1c5cab;--z3:#2a78d6;--z4:#5598e7;--z5:#9ec5f4;--zt1:#fff;--zt2:#fff;--zt3:#fff;--zt4:#0b0b0b;--zt5:#0b0b0b;--good:#30d158;--bad:#ff453a}}
 :root[data-theme="dark"]{color-scheme:dark;
- --page:#0d0d0d;--surface:#1a1a19;--ink:#f0efec;--ink2:#c3c2b7;--muted:#898781;
- --grid:#2c2c2a;--axis:#383835;--border:rgba(255,255,255,.10);--line:#3987e5;
- --z1:#184f95;--z2:#1c5cab;--z3:#2a78d6;--z4:#5598e7;--z5:#9ec5f4;--zt1:#fff;--zt2:#fff;--zt3:#fff;--zt4:#0b0b0b;--zt5:#0b0b0b;--good:#0ca30c;--bad:#e66767}
+ --page:#000000;--surface:#1c1c1e;--surface2:#2c2c2e;--ink:#ffffff;--ink2:#ebebf5;--muted:#8e8e93;
+ --grid:#38383a;--axis:#48484a;--border:rgba(84,84,88,.6);--line:#0a84ff;
+ --green:#30d158;--orange:#ff9f0a;--red:#ff453a;--blue:#0a84ff;--purple:#bf5af2;--teal:#40c8e0;
+ --z1:#184f95;--z2:#1c5cab;--z3:#2a78d6;--z4:#5598e7;--z5:#9ec5f4;--zt1:#fff;--zt2:#fff;--zt3:#fff;--zt4:#0b0b0b;--zt5:#0b0b0b;--good:#30d158;--bad:#ff453a}
 *{box-sizing:border-box} html,body{overflow-x:hidden;max-width:100%}
-body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--page);color:var(--ink);
- max-width:900px;margin:0 auto;padding:1.5rem 16px 4rem;line-height:1.45}
-a{color:var(--line)} h1{font-size:1.6rem;margin:.2rem 0} h2{font-size:1.15rem;margin:2rem 0 .3rem}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;background:var(--page);color:var(--ink);
+ max-width:720px;margin:0 auto;padding:1rem 16px 4rem;line-height:1.4;-webkit-font-smoothing:antialiased;font-size:17px}
+a{color:var(--line);text-decoration:none}
+h1{font-size:2.1rem;font-weight:700;letter-spacing:-.02em;margin:.1rem 0 .8rem;line-height:1.1}
+h2{font-size:1.3rem;font-weight:700;letter-spacing:-.01em;margin:1.8rem 0 .5rem}
 .muted{color:var(--muted)} .ink2{color:var(--ink2)} .err{color:var(--bad)}
-.btn{display:inline-block;background:var(--accent);color:#fff;padding:.8rem 1.2rem;border-radius:6px;text-decoration:none;font-weight:600}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1rem;margin:.6rem 0}
-.explain{color:var(--ink2);font-size:.9rem;margin:.2rem 0 .6rem}
+.btn{display:inline-block;background:var(--line);color:#fff;padding:.75rem 1.2rem;border-radius:12px;text-decoration:none;font-weight:600}
+.card{background:var(--surface);border:0;border-radius:16px;padding:1rem 1.1rem;margin:.6rem 0}
+.explain{color:var(--muted);font-size:.85rem;margin:.2rem 0 .6rem}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.6rem}
-.tile{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:.7rem .8rem}
-.tile .v{font-size:1.35rem;font-weight:600} .tile .l{font-size:.8rem;color:var(--ink2)}
+.tile{background:var(--surface);border:0;border-radius:16px;padding:.8rem .9rem}
+.tile .v{font-size:1.5rem;font-weight:700;letter-spacing:-.01em} .tile .l{font-size:.8rem;color:var(--muted)}
 .tile .h{font-size:.75rem;color:var(--muted);margin-top:.2rem}
 .scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:.88rem;font-variant-numeric:tabular-nums}
-td,th{padding:.35rem .5rem;border-bottom:1px solid var(--grid);text-align:left;white-space:nowrap}
-th{color:var(--ink2);font-weight:600}
-tr.click{cursor:pointer} tr.click:hover{background:var(--surface)}
-.zbar{display:flex;height:28px;gap:2px;border-radius:4px;overflow:hidden;margin:.4rem 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}
+td,th{padding:.5rem .5rem;border-bottom:.5px solid var(--grid);text-align:left;white-space:nowrap}
+th{color:var(--muted);font-weight:500;font-size:.8rem}
+tr.click{cursor:pointer} tr.click:hover{background:var(--surface2)}
+.zbar{display:flex;height:28px;gap:2px;border-radius:6px;overflow:hidden;margin:.4rem 0}
 .zbar div{display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:600;min-width:0;overflow:hidden}
 .sw{display:inline-block;width:.8rem;height:.8rem;border-radius:3px;vertical-align:-1px;margin-right:.35rem}
-.metric{display:grid;grid-template-columns:9rem 1fr;gap:.2rem 1rem;padding:.6rem 0;border-bottom:1px solid var(--grid)}
+.metric{display:grid;grid-template-columns:9rem 1fr;gap:.2rem 1rem;padding:.7rem 0;border-bottom:.5px solid var(--grid)}
 .metric:last-child{border-bottom:0}
 .metric .v{font-size:1.2rem;font-weight:600} .metric .n{font-weight:600}
 .verdict{font-size:.85rem;font-weight:600}
@@ -52,10 +57,55 @@ tr.click{cursor:pointer} tr.click:hover{background:var(--surface)}
 .chart{position:relative;margin:.2rem 0 .8rem}
 .chart .t{font-size:.85rem;font-weight:600;margin-bottom:.1rem}
 .chart svg{display:block;width:100%;height:140px;touch-action:none}
-#readout{position:sticky;top:0;z-index:2;background:var(--surface);border:1px solid var(--border);
- border-radius:8px;padding:.4rem .7rem;font-size:.85rem;font-variant-numeric:tabular-nums;min-height:2.1rem}
-details{margin:.4rem 0} summary{cursor:pointer;color:var(--ink2)}
+#readout{position:sticky;top:0;z-index:2;background:var(--surface);border:0;box-shadow:0 1px 6px rgba(0,0,0,.08);
+ border-radius:12px;padding:.45rem .8rem;font-size:.85rem;font-variant-numeric:tabular-nums;min-height:2.1rem}
+details{margin:.4rem 0} summary{cursor:pointer;color:var(--line)}
 code{font-size:.85em}
+/* listas tipo iOS */
+.list{background:var(--surface);border-radius:16px;overflow:hidden;margin:.5rem 0}
+.row{display:flex;align-items:center;gap:.8rem;padding:.75rem 1rem;color:var(--ink);position:relative;min-height:3.4rem}
+.row+.row::before{content:"";position:absolute;top:0;right:0;left:3.9rem;border-top:.5px solid var(--grid)}
+.list.dayed .row+.row::before{left:4.2rem}
+a.row:active{background:var(--surface2)}
+.ic{flex:none;width:2.1rem;height:2.1rem;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.05rem}
+.ic-run{background:color-mix(in srgb,var(--green) 18%,transparent)} .ic-race{background:color-mix(in srgb,var(--orange) 22%,transparent)}
+.ic-swim{background:color-mix(in srgb,var(--blue) 18%,transparent)} .ic-bike{background:color-mix(in srgb,var(--orange) 18%,transparent)}
+.ic-gym{background:color-mix(in srgb,var(--purple) 18%,transparent)} .ic-rest{background:var(--surface2)} .ic-other{background:var(--surface2)}
+.rt{flex:1;min-width:0;display:flex;flex-direction:column}
+.rt .t{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rt .s{font-size:.85rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rr{flex:none;font-size:.85rem;color:var(--muted);text-align:right}
+.chev{flex:none;color:var(--axis);font-size:1.3rem;line-height:1;margin-left:-.2rem}
+.dcol{flex:none;width:2.4rem;text-align:center;line-height:1.05}
+.dcol .w{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.03em} .dcol .n{font-size:1.15rem;font-weight:600}
+.dcol.today .n,.dcol.today .w{color:var(--red)}
+.stt{flex:none;width:1.4rem;height:1.4rem;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;color:#fff}
+.stt.done{background:var(--green)} .stt.partial{background:var(--orange)} .stt.miss{background:var(--red)}
+.stt.today{border:2px solid var(--line)} .stt.todo{border:1.5px solid var(--axis)}
+.key{font-size:.7rem;font-weight:700;color:var(--orange);margin-left:.35rem}
+.sh{font-size:1.25rem;font-weight:700;margin:1.6rem 0 .1rem;display:flex;justify-content:space-between;align-items:baseline}
+.sh a{font-size:1rem;font-weight:400}
+.eyebrow{font-size:.8rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);background:var(--surface);border-radius:16px;padding:.9rem .3rem;margin:.5rem 0}
+.stats>div{text-align:center;padding:0 .3rem} .stats>div+div{border-left:.5px solid var(--grid)}
+.stats .v{font-size:1.45rem;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums} .stats .l{font-size:.75rem;color:var(--muted)}
+.strip{display:grid;grid-template-columns:repeat(7,1fr);background:var(--surface);border-radius:16px;padding:.8rem .4rem;margin:.5rem 0;text-align:center}
+.strip .w{font-size:.72rem;color:var(--muted);font-weight:600}
+.strip .c{width:1.9rem;height:1.9rem;border-radius:50%;margin:.35rem auto 0;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;color:#fff}
+.strip .c.done{background:var(--green)} .strip .c.partial{background:var(--orange)} .strip .c.miss{background:var(--red)}
+.strip .c.rest{background:var(--surface2);color:var(--muted)} .strip .c.todo{border:1.5px solid var(--axis);color:var(--muted)}
+.strip .c.today{border:2px solid var(--line);color:var(--line)}
+.foot{font-size:.8rem;color:var(--muted);text-align:center;margin:2rem 0 0}
+.topnav{display:flex;align-items:center;justify-content:space-between;margin:0 0 1.2rem}
+.seg{display:flex;background:color-mix(in srgb,var(--axis) 35%,transparent);border-radius:10px;padding:2px;gap:2px;overflow-x:auto}
+.seg a{padding:.32rem .85rem;border-radius:8px;color:var(--ink);font-size:.88rem;font-weight:500;white-space:nowrap}
+.seg a.on{background:var(--surface);box-shadow:0 1px 3px rgba(0,0,0,.12);font-weight:600}
+.topnav .mv{font-size:1.1rem;opacity:.7;padding:0 .2rem}
+.back{display:inline-block;margin:0 0 .6rem;font-size:1rem}
+.wnav{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem}
+.wnav .arr{display:flex;gap:.4rem;margin-bottom:.9rem}
+.wnav .arr a,.wnav .arr span{width:2.1rem;height:2.1rem;border-radius:50%;background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:1.2rem}
+.wnav .arr span{color:var(--axis)}
 """
 
 
@@ -462,7 +512,7 @@ def activity_page(athlete_id, activity_id):
     device = " · ".join(x for x in [a["device_name"], "rodillo/cinta" if a["trainer"] else None] if x)
     detail_keys = len(json.loads(zlib.decompress(a["detail"]))) if a["detail"] else 0
 
-    body = f"""<p><a href="/">← Volver</a></p>
+    body = f"""{nav("/actividades")}<a class="back" href="javascript:history.back()">‹ Volver</a>
 <div class="muted">{sport_es(sport)} · {(a['start_date_local'] or '')[:10]} {(a['start_date_local'] or '')[11:16]}{(' · ' + escape(device)) if device else ''}</div>
 <h1>{escape(a['name'] or '')}</h1>{desc}
 {pending}
@@ -573,7 +623,7 @@ def _local_hhmm(utc_text):
         return utc_text[11:16]
 
 
-def home_page(athlete, sport_filter=None, offset=0):
+def activities_page(athlete, sport_filter=None, offset=0):
     from html import escape as e
     aid = athlete["id"]
     status = athlete["sync_status"]
@@ -605,8 +655,8 @@ Son lo que el entrenador usa para decidir.</li></ol>
 <p class="explain">Pulsa cualquier actividad de la lista para ver todo esto explicado.</p></details>"""
 
     sports = [r["sport_type"] for r in db.activity_summary(aid)]
-    filt = '<div class="filters">' + f'<a href="/" class="{"on" if not sport_filter else ""}">Todas</a>' + "".join(
-        f'<a href="/?sport={e(s)}" class="{"on" if s == sport_filter else ""}">{e(sport_es(s))}</a>'
+    filt = '<div class="filters">' + f'<a href="/actividades" class="{"on" if not sport_filter else ""}">Todas</a>' + "".join(
+        f'<a href="/actividades?sport={e(s)}" class="{"on" if s == sport_filter else ""}">{e(sport_es(s))}</a>'
         for s in sports[:8]) + "</div>"
 
     rows = ""
@@ -629,9 +679,9 @@ Son lo que el entrenador usa para decidir.</li></ol>
     q = f"sport={e(sport_filter)}&" if sport_filter else ""
     pager = ""
     if offset:
-        pager += f'<a href="/?{q}offset={max(0, offset-50)}">← más recientes</a> '
+        pager += f'<a href="/actividades?{q}offset={max(0, offset-50)}">← más recientes</a> '
     if len(acts) == 50:
-        pager += f' <a href="/?{q}offset={offset+50}">más antiguas →</a>'
+        pager += f' <a href="/actividades?{q}offset={offset+50}">más antiguas →</a>'
 
     summary = "".join(
         f"<tr><td>{e(sport_es(r['sport_type']))}</td><td>{r['n']}</td>"
@@ -639,23 +689,160 @@ Son lo que el entrenador usa para decidir.</li></ol>
         f"<td>{(r['first'] or '')[:10]}</td></tr>"
         for r in db.activity_summary(aid))
 
-    from datetime import date as _d
-    body = f"""{refresh}{nav('/')}<h1>Hola, {e(athlete['firstname'] or '')} 👋</h1>
-{today_card(aid, _d.today())}
-{sync_card}
-{explainer}
+    body = f"""{refresh}{nav('/actividades')}<h1>Actividades</h1>
 {weekly_chart(db.weekly_volume(aid)) if not offset and not sport_filter else ''}
-<h2>Actividades</h2>
-<p class="explain">Pulsa una para ver todo el detalle. <b>Carga</b> = TRIMP (cuánto pesó la sesión).
-La barrita es el tiempo en cada zona de FC (de <span class="sw" style="background:var(--z1)"></span>Z1 a
-<span class="sw" style="background:var(--z5)"></span>Z5). ✓ = detalle completo descargado, ⏳ = en cola.</p>
+<h2>Todas</h2>
+<p class="explain">Carga = TRIMP (cuánto pesó la sesión). La barrita es el tiempo en cada zona de FC.</p>
 {filt}
 <div class="scroll"><table><tr><th>Fecha</th><th>Tipo</th><th>Nombre</th><th>Dist.</th><th>Tiempo</th><th>Ritmo</th>
 <th>FC</th><th>Carga</th><th>Zonas</th><th></th></tr>{rows}</table></div>
 <p>{pager}</p>
-<h2>Todo tu histórico por deporte</h2>
-<div class="scroll"><table><tr><th>Deporte</th><th>Nº</th><th>Distancia</th><th>Tiempo</th><th>Desde</th></tr>{summary}</table></div>"""
-    return page(body, head=f"<style>{HOME_CSS}</style><style>{PLAN_CSS}</style>")
+<h2>Histórico por deporte</h2>
+<div class="scroll"><table><tr><th>Deporte</th><th>Nº</th><th>Distancia</th><th>Tiempo</th><th>Desde</th></tr>{summary}</table></div>
+{sync_card}{explainer}"""
+    return page(body, title="Actividades", head=f"<style>{HOME_CSS}</style><style>{PLAN_CSS}</style>")
+
+
+MONTHS_ES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre",
+             "octubre", "noviembre", "diciembre"]
+WEEKDAYS_ES = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"]
+SPORT_ICON = {"run": "🏃", "race": "🏁", "swim": "🏊", "bike": "🚴", "gym": "🏋️", "rest": "😴", "other": "•"}
+
+
+def clean_name(name):
+    """«München - [Plan] 01/12 Rodaje con 4x1'40"» → «Rodaje con 4x1'40"»."""
+    import re
+    n = re.sub(r"^.*?\[Plan\]\s*\d{1,2}/\d{1,2}\s*", "", name or "")
+    return n or (name or "")
+
+
+def _stt(st):
+    """Indicador de estado redondo (✓ / ◐ / ✕ / hoy / pendiente)."""
+    kind = {"done": "done", "rest_ok": "done", "partial": "partial", "rest_broken": "partial",
+            "miss": "miss", "today": "today"}.get(st, "todo")
+    sym = {"done": "✓", "partial": "!", "miss": "✕"}.get(kind, "")
+    return f'<span class="stt {kind}">{sym}</span>'
+
+
+def session_row(r, s, pz, st=None, href=None, day=None, today=False):
+    """Una sesión del plan como fila de lista: icono, título, una línea de detalle, estado, ›."""
+    sport = r["sport"]
+    if sport == "rest":
+        title, sub = "Descanso", ""
+    else:
+        title = paces_text(s.get("title") or "", pz)
+        bits = [_size(s)]
+        if s.get("focus"):
+            bits.append(s["focus"])
+        elif sport in ("run", "race") and pz and s.get("intensity") in pz:
+            bits.append(pz[s["intensity"]]["text"])
+        sub = " · ".join(b for b in bits if b)
+    key = '<span class="key">CLAVE</span>' if r["key_session"] else ""
+    dcol = ""
+    if day is not None:
+        dcol = (f'<div class="dcol{" today" if today else ""}"><div class="w">{DAYS_ES[day.weekday()]}</div>'
+                f'<div class="n">{day.day}</div></div>') if day else '<div class="dcol"></div>'
+    inner = (f'{dcol}<span class="ic ic-{sport}">{SPORT_ICON.get(sport, "•")}</span>'
+             f'<span class="rt"><span class="t">{escape(title)}{key}</span>'
+             + (f'<span class="s">{escape(sub)}</span>' if sub else "") + "</span>"
+             + (_stt(st[0]) if st else ""))
+    if sport == "rest" or not href:
+        return f'<div class="row">{inner}</div>'
+    return f'<a class="row" href="{href}">{inner}<span class="chev">›</span></a>'
+
+
+def activity_row(a, today):
+    sp = a["sport_type"]
+    disc = _disc(sp)
+    d = _date.fromisoformat((a["start_date_local"] or "")[:10])
+    when = "Hoy" if d == today else "Ayer" if d == today - _td(days=1) else (
+        DAYS_ES[d.weekday()] if (today - d).days < 7 else f"{d.day}/{d.month}")
+    bits = [fmt_dist(a["distance_m"], sp) if a["distance_m"] else "", fmt_dur(a["moving_time_s"]),
+            fmt_pace(a["average_speed"], sp) if a["distance_m"] else ""]
+    return (f'<a class="row" href="/activity/{a["id"]}"><span class="ic ic-{disc}">{SPORT_ICON.get(disc, "•")}</span>'
+            f'<span class="rt"><span class="t">{escape(clean_name(a["name"]))}</span>'
+            f'<span class="s">{" · ".join(b for b in bits if b and b != "–")}</span></span>'
+            f'<span class="rr">{when}</span><span class="chev">›</span></a>')
+
+
+def week_strip(athlete_id, today):
+    plan = db.active_plan(athlete_id)
+    if not plan:
+        return ""
+    monday = today - _td(days=today.weekday())
+    sunday = monday + _td(days=6)
+    rows = db.plan_sessions(plan["id"], monday.isoformat(), sunday.isoformat())
+    acts = db.activities_between(athlete_id, (monday - _td(days=1)).isoformat(), (sunday + _td(days=1)).isoformat())
+    st = match_sessions(rows, acts, today)
+    cells = ""
+    for k in range(7):
+        d = monday + _td(days=k)
+        ss = [st[r["id"]][0] for r in rows if r["date"] == d.isoformat()]
+        if d == today:
+            c, sym = ("done", "✓") if ss and all(x in ("done", "rest_ok") for x in ss) else ("today", str(d.day))
+        elif not ss or all(x in ("rest_ok",) for x in ss) or (ss and all(x == "todo" for x in ss) and d < today):
+            c, sym = ("rest", "–") if (not ss or "rest_ok" in ss) else ("todo", str(d.day))
+        elif d > today:
+            c, sym = "todo", str(d.day)
+        elif all(x in ("done", "rest_ok") for x in ss):
+            c, sym = "done", "✓"
+        elif any(x in ("done", "partial") for x in ss):
+            c, sym = "partial", "!"
+        else:
+            c, sym = "miss", "✕"
+        cells += f'<div><div class="w">{DAYS_ES[k][0]}</div><div class="c {c}">{sym}</div></div>'
+    return f'<a href="/plan" style="color:inherit"><div class="strip">{cells}</div></a>'
+
+
+def goal_stats(athlete_id, today):
+    g = db.active_goal(athlete_id)
+    v = db.current_vdot(athlete_id)
+    if not g:
+        return ""
+    days = (_date.fromisoformat(g["race_date"]) - today).days
+    pred = P.predict_time(v["vdot"], g["distance_m"]) if v else None
+    return (f'<a href="/prevision" style="color:inherit"><div class="stats">'
+            f'<div><div class="v">{days}</div><div class="l">días</div></div>'
+            f'<div><div class="v">{P.fmt_time(g["target_time_s"]) if g["target_time_s"] else "–"}</div><div class="l">objetivo</div></div>'
+            f'<div><div class="v">{P.fmt_time(pred) if pred else "–"}</div><div class="l">predicción hoy</div></div>'
+            f'</div></a>')
+
+
+def home_page(athlete, sport_filter=None, offset=0):
+    """Portada mínima: hoy, mañana, objetivo, semana y últimas actividades. El detalle, al pulsar."""
+    if sport_filter or offset:
+        return activities_page(athlete, sport_filter, offset)
+    aid = athlete["id"]
+    today = _date.today()
+    plan = db.active_plan(aid)
+    pz = plan_tool.current_paces(aid)
+    today_html = tomorrow_html = ""
+    if plan:
+        rows = db.plan_sessions(plan["id"], today.isoformat(), (today + _td(days=1)).isoformat())
+        acts = db.activities_between(aid, (today - _td(days=1)).isoformat(), (today + _td(days=1)).isoformat())
+        st = match_sessions(rows, acts, today)
+        for d in (today, today + _td(days=1)):
+            items = "".join(session_row(r, json.loads(r["session"]), pz, st[r["id"]] if d == today else None,
+                                        f'/plan/sesion/{r["id"]}') for r in rows if r["date"] == d.isoformat())
+            items = items or '<div class="row"><span class="ic ic-rest">😴</span><span class="rt"><span class="t">Nada planificado</span></span></div>'
+            if d == today:
+                today_html = f'<div class="list">{items}</div>'
+            else:
+                tomorrow_html = f'<div class="sh">Mañana</div><div class="list">{items}</div>'
+    recent = db.list_activities_with_metrics(aid, 5, 0, None)
+    recent_html = "".join(activity_row(a, today) for a in recent)
+    status = athlete["sync_status"]
+    refresh = '<meta http-equiv="refresh" content="3">' if status == "syncing" else ""
+    body = f"""{refresh}{nav('/')}
+<div class="eyebrow">{WEEKDAYS_ES[today.weekday()]} {today.day} de {MONTHS_ES[today.month - 1]}</div>
+<h1>Hoy</h1>
+{today_html}
+{tomorrow_html}
+<div class="sh">{escape((db.active_goal(aid) or {"name": "Objetivo"})["name"])}</div>{goal_stats(aid, today)}
+<div class="sh">Esta semana <a href="/plan">Plan ›</a></div>{week_strip(aid, today)}
+<div class="sh">Recientes <a href="/actividades">Ver todas ›</a></div><div class="list">{recent_html}</div>
+<p class="foot">Sincronizado a las {_local_hhmm(athlete['last_synced_at'])} · <a href="/sync">Sincronizar ahora</a></p>"""
+    return page(body, title="Hoy")
 
 
 # ------------------------------------------------------------------- plan
@@ -703,10 +890,12 @@ DAYS_ES = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"]
 
 
 def nav(on):
-    items = [("/", "Inicio"), ("/plan", "Plan"), ("/chat", "Entrenador"), ("/prevision", "Previsión"), ("/ritmos", "Ritmos")]
-    return ('<div class="nav">' + "".join(
+    items = [("/", "Hoy"), ("/plan", "Plan"), ("/actividades", "Actividades"), ("/chat", "Entrenador")]
+    if on in ("/prevision", "/ritmos"):
+        on = "/plan"
+    return ('<div class="topnav"><div class="seg">' + "".join(
         f'<a href="{h}" class="{"on" if h == on else ""}">{t}</a>' for h, t in items)
-        + '<a href="/movil" class="movil" title="Abrir en el móvil" style="margin-left:auto">📱</a></div>')
+        + '</div><a href="/movil" class="mv" title="Abrir en el móvil">📱</a></div>')
 
 
 def _disc(sport_type):
@@ -927,37 +1116,34 @@ def plan_page(athlete_id, today=None, week=None):
     monday, sunday, wk = weeks[i]
     acts = db.activities_between(athlete_id, (monday - _td(days=1)).isoformat(), (sunday + _td(days=1)).isoformat())
     status = match_sessions(wk, acts, today)
+    v = db.current_vdot(athlete_id)
 
-    days_html = ""
+    rows_html = ""
     for k in range(7):
         d = monday + _td(days=k)
         ds = [r for r in wk if r["date"] == d.isoformat()]
-        if not ds:
-            continue
-        items = "".join(compact_session(r, json.loads(r["session"]), pz, status[r["id"]]) for r in ds)
-        days_html += (f'<div class="day{" today" if d == today else ""}"><div class="d">{DAYS_ES[k]} {d.day}/{d.month}'
-                      f'{"<br><b>HOY</b>" if d == today else ""}</div><div>{items}</div></div>')
-
-    g = db.active_goal(athlete_id)
-    v = db.current_vdot(athlete_id)
-    head = ""
-    if g:
-        days_left = (_date.fromisoformat(g["race_date"]) - today).days
-        pred = P.fmt_time(P.predict_time(v["vdot"], g["distance_m"])) if v else "–"
-        head = (f'<p class="ink2">{escape(g["name"])} · faltan <b>{days_left} días</b> · objetivo '
-                f'<b>{P.fmt_time(g["target_time_s"]) if g["target_time_s"] else "–"}</b> · predicción hoy <b>{pred}</b></p>')
+        for j, r in enumerate(ds):
+            st = status[r["id"]]
+            rows_html += session_row(r, json.loads(r["session"]), pz, st if st[0] != "todo" else None,
+                                     f'/plan/sesion/{r["id"]}', day=d if j == 0 else False, today=(d == today))
     plan_km = sum((json.loads(r["session"]).get("distance_km") or 0) for r in wk if r["sport"] in ("run", "race"))
-    done = f" · hechos {_run_km(acts, monday, sunday):.0f}" if monday <= today else ""
-    prev = f'<a href="/plan?w={i}">‹</a>' if i > 0 else '<span class="muted">‹</span>'
-    nxt = f'<a href="/plan?w={i + 2}">›</a>' if i < len(weeks) - 1 else '<span class="muted">›</span>'
-    back = f' · <a href="/plan">volver a esta semana</a>' if i != cur else ""
-    rev = (pj.get("revisions") or [])[-1:] 
-    rev_html = (f'<p class="muted" style="font-size:.85rem">Última adaptación ({rev[0]["date"][8:10]}/{rev[0]["date"][5:7]}): '
+    done = f" · {_run_km(acts, monday, sunday):.0f} hechos" if monday <= today else ""
+    prev = f'<a href="/plan?w={i}">‹</a>' if i > 0 else '<span>‹</span>'
+    nxt = f'<a href="/plan?w={i + 2}">›</a>' if i < len(weeks) - 1 else '<span>›</span>'
+    back = f'<p><a href="/plan">Volver a esta semana</a></p>' if i != cur else ""
+    rev = (pj.get("revisions") or [])[-1:]
+    rev_html = (f'<p class="explain" style="margin-top:1rem">Último ajuste ({rev[0]["date"][8:10]}/{rev[0]["date"][5:7]}): '
                 f'{escape(rev[0]["summary"])}</p>') if rev else ""
-    body = f"""{nav('/plan')}{head}
-<div class="weeknav">{prev}<div><b>Semana {i + 1}</b> · {monday.day}/{monday.month} – {sunday.day}/{sunday.month}
-<span class="muted">· {escape(_phase(pj, monday, sunday))} · {plan_km:g} km carrera{done}{back}</span></div>{nxt}</div>
-{days_html}{rev_html}"""
+    mon_m, sun_m = MONTHS_ES[monday.month - 1][:3], MONTHS_ES[sunday.month - 1][:3]
+    body = f"""{nav('/plan')}
+<div class="wnav"><div><div class="eyebrow">Semana {i + 1} · {escape(_phase(pj, monday, sunday))}</div>
+<h1>{monday.day} {mon_m} – {sunday.day} {sun_m}</h1></div><div class="arr">{prev}{nxt}</div></div>
+<p class="muted" style="margin:-.5rem 0 .6rem">{plan_km:g} km de carrera{done}</p>{back}
+<div class="list dayed">{rows_html}</div>
+<div class="list" style="margin-top:1.4rem">
+<a class="row" href="/prevision"><span class="ic ic-other">📈</span><span class="rt"><span class="t">Previsión hasta la carrera</span></span><span class="chev">›</span></a>
+<a class="row" href="/ritmos"><span class="ic ic-other">⏱️</span><span class="rt"><span class="t">Ritmos</span><span class="s">{('VDOT ' + format(v['vdot'], '.1f')) if v else ''}</span></span><span class="chev">›</span></a>
+</div>{rev_html}"""
     return page(body, title="Plan", head=f"<style>{PLAN_CSS}</style>")
 
 
@@ -1057,8 +1243,8 @@ def session_page(athlete_id, session_id, today=None):
     elif row["date"] <= today.isoformat():
         did = f'<h2>Lo que hiciste</h2><div class="card">{_chip(st, lab)} <span class="ink2">No encuentro ninguna actividad que encaje en Strava (ese día ni el anterior/siguiente). Si la hiciste, sincroniza desde la portada.</span></div>'
 
-    body = f"""{nav('/plan')}<p><a href="/plan">← Plan</a></p>
-<div class="muted">{SPORT_LABEL[row['sport']]} · {DAYS_ES[d.weekday()]} {d.day}/{d.month}/{d.year}{' · <b style="color:var(--accent)">SESIÓN CLAVE</b>' if row['key_session'] else ''}</div>
+    body = f"""{nav('/plan')}<a class="back" href="/plan">‹ Plan</a>
+<div class="eyebrow">{SPORT_LABEL[row['sport']].split(' ', 1)[-1]} · {WEEKDAYS_ES[d.weekday()]} {d.day} de {MONTHS_ES[d.month - 1]}{' · <span style="color:var(--orange)">Sesión clave</span>' if row['key_session'] else ''}</div>
 <h1>{escape(s.get('title') or '')}</h1>
 <div class="tiles">{''.join(f'<div class="tile"><div class="l">{k}</div><div class="v">{v}</div></div>' for k, v in (("Volumen", _size(s)), ("Duración aprox.", f"{s['duration_min']} min" if s.get('duration_min') else ''), ("Intensidad principal", f"{s['intensity']} · {pz[s['intensity']]['name']}" if pz and s.get('intensity') in (pz or {}) else '')) if v)}</div>
 {f'<p class="ink2"><b>Para qué:</b> {escape(paces_text(s["why"], pz))}</p>' if s.get('why') else ''}
