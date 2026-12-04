@@ -108,6 +108,24 @@ a.row:active{background:var(--surface2)}
 .fbi+.fbi{border-top:.5px solid var(--grid)}
 .fbk{flex:none;width:1.4rem;height:1.4rem;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;color:#fff;margin-top:.05rem}
 .fbk.good{background:var(--green)} .fbk.up{background:var(--orange)}
+.days{display:flex;flex-direction:column;gap:.7rem;margin:.6rem 0}
+.dayc{background:var(--surface);border-radius:18px;overflow:hidden;border:2px solid transparent}
+.dayc.today{border-color:var(--line);box-shadow:0 4px 18px color-mix(in srgb,var(--line) 22%,transparent)}
+.dayc.past .din{opacity:.72}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:.75rem 1rem .35rem}
+.dayc.rest .dh{padding:.7rem 1rem}
+.dn{display:flex;align-items:baseline;gap:.45rem}
+.dn .w{font-size:1.05rem;font-weight:700;text-transform:capitalize}
+.dn .n{font-size:1.05rem;font-weight:400;color:var(--muted)}
+.dayc.today .dn .w,.dayc.today .dn .n{color:var(--line)}
+.dsum{font-size:.8rem;color:var(--muted);margin-left:.3rem}
+.dayc.rest .dsum{font-size:.9rem}
+.pill{font-size:.75rem;font-weight:700;padding:.2rem .6rem;border-radius:999px}
+.pill.now{background:var(--line);color:#fff} .pill.ok{background:color-mix(in srgb,var(--green) 18%,transparent);color:var(--green)}
+.pill.no{background:color-mix(in srgb,var(--red) 16%,transparent);color:var(--red)} .pill.mid{background:color-mix(in srgb,var(--orange) 18%,transparent);color:var(--orange)}
+.pill.key{background:color-mix(in srgb,var(--orange) 18%,transparent);color:var(--orange)}
+.din .row{padding:.6rem 1rem} .din .key{display:none}
+.din .row+.row::before{left:3.9rem}
 .foot{font-size:.8rem;color:var(--muted);text-align:center;margin:2rem 0 0}
 .topnav{display:flex;align-items:center;justify-content:space-between;margin:0 0 1.2rem}
 .seg{display:flex;background:color-mix(in srgb,var(--axis) 35%,transparent);border-radius:10px;padding:2px;gap:2px;overflow-x:auto}
@@ -982,7 +1000,7 @@ DAYS_ES = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"]
 
 
 def nav(on):
-    items = [("/", "Home"), ("/plan", "Plan"), ("/actividades", "Actividades"), ("/chat", "Entrenador")]
+    items = [("/", "Home"), ("/plan", "Semana"), ("/actividades", "Actividades"), ("/chat", "Entrenador")]
     if on in ("/prevision", "/ritmos"):
         on = "/plan"
     return ('<div class="topnav"><div class="seg">' + "".join(
@@ -1214,10 +1232,36 @@ def plan_page(athlete_id, today=None, week=None):
     for k in range(7):
         d = monday + _td(days=k)
         ds = [r for r in wk if r["date"] == d.isoformat()]
-        for j, r in enumerate(ds):
-            st = status[r["id"]]
-            rows_html += session_row(r, json.loads(r["session"]), pz, st if st[0] != "todo" else None,
-                                     f'/plan/sesion/{r["id"]}', day=d if j == 0 else False, today=(d == today))
+        if not ds:
+            continue
+        sts = [status[r["id"]] for r in ds]
+        is_today, past = d == today, d < today
+        if all(r["sport"] == "rest" for r in ds):
+            ok = sts[0][0] != "rest_broken"
+            rows_html += (f'<div class="dayc rest{" today" if is_today else ""}"><div class="dh">'
+                          f'<div class="dn"><span class="w">{WEEKDAYS_ES[d.weekday()]}</span><span class="n">{d.day}</span></div>'
+                          f'<span class="dsum">😴 Descanso{"" if ok or not past else " · entrenaste"}</span></div></div>')
+            continue
+        kinds = [s[0] for s in sts]
+        if is_today:
+            badge = '<span class="pill now">Hoy</span>'
+        elif past and all(x in ("done", "rest_ok") for x in kinds):
+            badge = '<span class="pill ok">✓ Hecho</span>'
+        elif past and all(x == "miss" for x in kinds):
+            badge = '<span class="pill no">No hecho</span>'
+        elif past:
+            badge = '<span class="pill mid">A medias</span>'
+        else:
+            badge = '<span class="pill key">Clave</span>' if any(r["key_session"] for r in ds) else ""
+        mins = sum(json.loads(r["session"]).get("duration_min") or 0 for r in ds)
+        n = len(ds)
+        summ = f'{n} sesiones' + (f' · ~{mins // 60}h{mins % 60:02d}' if mins >= 60 else (f' · ~{mins} min' if mins else '')) if n > 1 else ""
+        items = "".join(session_row(r, json.loads(r["session"]), pz, status[r["id"]] if status[r["id"]][0] != "todo" else None,
+                                    f'/plan/sesion/{r["id"]}') for r in ds)
+        rows_html += (f'<div class="dayc{" today" if is_today else ""}{" past" if past else ""}"><div class="dh">'
+                      f'<div class="dn"><span class="w">{WEEKDAYS_ES[d.weekday()]}</span><span class="n">{d.day}</span>'
+                      f'{f"<span class=dsum>{summ}</span>" if summ else ""}</div>{badge}</div>'
+                      f'<div class="din">{items}</div></div>')
     plan_km = sum((json.loads(r["session"]).get("distance_km") or 0) for r in wk if r["sport"] in ("run", "race"))
     done = f" · {_run_km(acts, monday, sunday):.0f} hechos" if monday <= today else ""
     prev = f'<a href="/plan?w={i}">‹</a>' if i > 0 else '<span>‹</span>'
@@ -1231,12 +1275,12 @@ def plan_page(athlete_id, today=None, week=None):
 <div class="wnav"><div><div class="eyebrow">Semana {i + 1} · {escape(_phase(pj, monday, sunday))}</div>
 <h1>{monday.day} {mon_m} – {sunday.day} {sun_m}</h1></div><div class="arr">{prev}{nxt}</div></div>
 <p class="muted" style="margin:-.5rem 0 .6rem">{plan_km:g} km de carrera{done}</p>{back}
-<div class="list dayed">{rows_html}</div>
+<div class="days">{rows_html}</div>
 <div class="list" style="margin-top:1.4rem">
 <a class="row" href="/prevision"><span class="ic ic-other">📈</span><span class="rt"><span class="t">Previsión hasta la carrera</span></span><span class="chev">›</span></a>
 <a class="row" href="/ritmos"><span class="ic ic-other">⏱️</span><span class="rt"><span class="t">Ritmos</span><span class="s">{('VDOT ' + format(v['vdot'], '.1f')) if v else ''}</span></span><span class="chev">›</span></a>
 </div>{rev_html}"""
-    return page(body, title="Plan", head=f"<style>{PLAN_CSS}</style>")
+    return page(body, title="Semana", head=f"<style>{PLAN_CSS}</style>")
 
 
 def forecast_page(athlete_id, today=None):
@@ -1335,7 +1379,7 @@ def session_page(athlete_id, session_id, today=None):
     elif row["date"] <= today.isoformat():
         did = f'<h2>Lo que hiciste</h2><div class="card">{_chip(st, lab)} <span class="ink2">No encuentro ninguna actividad que encaje en Strava (ese día ni el anterior/siguiente). Si la hiciste, sincroniza desde la portada.</span></div>'
 
-    body = f"""{nav('/plan')}<a class="back" href="/plan">‹ Plan</a>
+    body = f"""{nav('/plan')}<a class="back" href="/plan">‹ Semana</a>
 <div class="eyebrow">{SPORT_LABEL[row['sport']].split(' ', 1)[-1]} · {WEEKDAYS_ES[d.weekday()]} {d.day} de {MONTHS_ES[d.month - 1]}{' · <span style="color:var(--orange)">Sesión clave</span>' if row['key_session'] else ''}</div>
 <h1>{escape(s.get('title') or '')}</h1>
 <div class="tiles">{''.join(f'<div class="tile"><div class="l">{k}</div><div class="v">{v}</div></div>' for k, v in (("Volumen", _size(s)), ("Duración aprox.", f"{s['duration_min']} min" if s.get('duration_min') else ''), ("Intensidad principal", f"{s['intensity']} · {pz[s['intensity']]['name']}" if pz and s.get('intensity') in (pz or {}) else '')) if v)}</div>
