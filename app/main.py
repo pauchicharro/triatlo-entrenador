@@ -102,6 +102,15 @@ vincular este dispositivo con el código QR.</p>""")
     return HTMLResponse(views.home_page(athlete, sport, max(0, offset)))
 
 
+@app.get("/dia/{day}", response_class=HTMLResponse)
+def dia(request: Request, day: str):
+    import re
+    athlete_id = _athlete(request)
+    if not athlete_id or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", day):
+        return RedirectResponse("/", status_code=303)
+    return HTMLResponse(views.day_page(athlete_id, day))
+
+
 @app.get("/actividades", response_class=HTMLResponse)
 def actividades(request: Request, sport: str = None, offset: int = 0):
     athlete_id = _athlete(request)

@@ -114,6 +114,7 @@ a.row:active{background:var(--surface2)}
 .dayc.past .din{opacity:.72}
 .dh{display:flex;justify-content:space-between;align-items:center;padding:.75rem 1rem .35rem}
 .dayc.rest .dh{padding:.7rem 1rem}
+.dh{color:var(--ink)} .dr{display:flex;align-items:center;gap:.5rem}
 .dn{display:flex;align-items:baseline;gap:.45rem}
 .dn .w{font-size:1.05rem;font-weight:700;text-transform:capitalize}
 .dn .n{font-size:1.05rem;font-weight:400;color:var(--muted)}
@@ -126,6 +127,8 @@ a.row:active{background:var(--surface2)}
 .pill.key{background:color-mix(in srgb,var(--orange) 18%,transparent);color:var(--orange)}
 .din .row{padding:.6rem 1rem} .din .key{display:none}
 .din .row+.row::before{left:3.9rem}
+.fbin{padding:.1rem 1rem .5rem 3.9rem}
+.fbin .fbi{font-size:.88rem}
 .foot{font-size:.8rem;color:var(--muted);text-align:center;margin:2rem 0 0}
 .topnav{display:flex;align-items:center;justify-content:space-between;margin:0 0 1.2rem}
 .seg{display:flex;background:color-mix(in srgb,var(--axis) 35%,transparent);border-radius:10px;padding:2px;gap:2px;overflow-x:auto}
@@ -543,7 +546,7 @@ def activity_page(athlete_id, activity_id):
     device = " · ".join(x for x in [a["device_name"], "rodillo/cinta" if a["trainer"] else None] if x)
     detail_keys = len(json.loads(zlib.decompress(a["detail"]))) if a["detail"] else 0
 
-    body = f"""{nav("/actividades")}<a class="back" href="javascript:history.back()">‹ Volver</a>
+    body = f"""{nav("/plan")}<a class="back" href="javascript:history.back()">‹ Volver</a>
 <div class="muted">{sport_es(sport)} · {(a['start_date_local'] or '')[:10]} {(a['start_date_local'] or '')[11:16]}{(' · ' + escape(device)) if device else ''}</div>
 <h1>{escape(a['name'] or '')}</h1>{desc}
 {pending}
@@ -1000,8 +1003,8 @@ DAYS_ES = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"]
 
 
 def nav(on):
-    items = [("/", "Home"), ("/plan", "Semana"), ("/actividades", "Actividades"), ("/chat", "Entrenador")]
-    if on in ("/prevision", "/ritmos"):
+    items = [("/", "Home"), ("/plan", "Semana"), ("/chat", "Entrenador")]
+    if on in ("/prevision", "/ritmos", "/actividades", "/dia"):
         on = "/plan"
     return ('<div class="topnav"><div class="seg">' + "".join(
         f'<a href="{h}" class="{"on" if h == on else ""}">{t}</a>' for h, t in items)
@@ -1238,9 +1241,9 @@ def plan_page(athlete_id, today=None, week=None):
         is_today, past = d == today, d < today
         if all(r["sport"] == "rest" for r in ds):
             ok = sts[0][0] != "rest_broken"
-            rows_html += (f'<div class="dayc rest{" today" if is_today else ""}"><div class="dh">'
+            rows_html += (f'<div class="dayc rest{" today" if is_today else ""}"><a class="dh" href="/dia/{d.isoformat()}">'
                           f'<div class="dn"><span class="w">{WEEKDAYS_ES[d.weekday()]}</span><span class="n">{d.day}</span></div>'
-                          f'<span class="dsum">😴 Descanso{"" if ok or not past else " · entrenaste"}</span></div></div>')
+                          f'<span class="dsum">😴 Descanso{"" if ok or not past else " · entrenaste"} <span class="chev">›</span></span></a></div>')
             continue
         kinds = [s[0] for s in sts]
         if is_today:
@@ -1258,9 +1261,9 @@ def plan_page(athlete_id, today=None, week=None):
         summ = f'{n} sesiones' + (f' · ~{mins // 60}h{mins % 60:02d}' if mins >= 60 else (f' · ~{mins} min' if mins else '')) if n > 1 else ""
         items = "".join(session_row(r, json.loads(r["session"]), pz, status[r["id"]] if status[r["id"]][0] != "todo" else None,
                                     f'/plan/sesion/{r["id"]}') for r in ds)
-        rows_html += (f'<div class="dayc{" today" if is_today else ""}{" past" if past else ""}"><div class="dh">'
+        rows_html += (f'<div class="dayc{" today" if is_today else ""}{" past" if past else ""}"><a class="dh" href="/dia/{d.isoformat()}">'
                       f'<div class="dn"><span class="w">{WEEKDAYS_ES[d.weekday()]}</span><span class="n">{d.day}</span>'
-                      f'{f"<span class=dsum>{summ}</span>" if summ else ""}</div>{badge}</div>'
+                      f'{f"<span class=dsum>{summ}</span>" if summ else ""}</div><span class="dr">{badge}<span class="chev">›</span></span></a>'
                       f'<div class="din">{items}</div></div>')
     plan_km = sum((json.loads(r["session"]).get("distance_km") or 0) for r in wk if r["sport"] in ("run", "race"))
     done = f" · {_run_km(acts, monday, sunday):.0f} hechos" if monday <= today else ""
@@ -1281,6 +1284,51 @@ def plan_page(athlete_id, today=None, week=None):
 <a class="row" href="/ritmos"><span class="ic ic-other">⏱️</span><span class="rt"><span class="t">Ritmos</span><span class="s">{('VDOT ' + format(v['vdot'], '.1f')) if v else ''}</span></span><span class="chev">›</span></a>
 </div>{rev_html}"""
     return page(body, title="Semana", head=f"<style>{PLAN_CSS}</style>")
+
+
+def day_page(athlete_id, day, today=None):
+    """Un día: lo planificado y lo que hiciste (con el comentario del entrenador si lo hay)."""
+    import feedback
+    today = today or _date.today()
+    d = _date.fromisoformat(day)
+    plan = db.active_plan(athlete_id)
+    pz = plan_tool.current_paces(athlete_id)
+    plan_html = ""
+    if plan:
+        rows = db.plan_sessions(plan["id"], (d - _td(days=1)).isoformat(), (d + _td(days=1)).isoformat())
+        acts3 = db.activities_between(athlete_id, (d - _td(days=1)).isoformat(), (d + _td(days=1)).isoformat())
+        st = match_sessions(rows, acts3, today)
+        plan_html = "".join(session_row(r, json.loads(r["session"]), pz, st[r["id"]] if st[r["id"]][0] != "todo" else None,
+                                        f'/plan/sesion/{r["id"]}') for r in rows if r["date"] == day)
+    acts = [a for a in db.activities_between(athlete_id, day, day)]
+    feedback._ensure_table()
+    did = ""
+    for a in acts:
+        sp = a["sport_type"]
+        disc = _disc(sp)
+        bits = [fmt_dist(a["distance_m"], sp) if a["distance_m"] else "", fmt_dur(a["moving_time_s"]),
+                fmt_pace(a["average_speed"], sp) if a["distance_m"] else "",
+                f'FC {round(a["average_heartrate"])}' if a["average_heartrate"] else ""]
+        with db.connect() as conn:
+            fb = conn.execute("SELECT * FROM activity_feedback WHERE activity_id=? AND status='done'", (a["id"],)).fetchone()
+        fb_html = ""
+        if fb:
+            fb_html = (f'<div class="fbin"><div class="fbi"><span class="fbk good">✓</span><span>{escape(fb["good"] or "")}</span></div>'
+                       + "".join(f'<div class="fbi"><span class="fbk up">↑</span><span>{escape(x)}</span></div>'
+                                 for x in json.loads(fb["improve"] or "[]")) + "</div>")
+        did += (f'<div class="list"><a class="row" href="/activity/{a["id"]}"><span class="ic ic-{disc}">{SPORT_ICON.get(disc, "•")}</span>'
+                f'<span class="rt"><span class="t">{escape(clean_name(a["name"]))}</span>'
+                f'<span class="s">{" · ".join(b for b in bits if b and b != "–")}</span></span><span class="chev">›</span></a>'
+                f'{fb_html}</div>')
+    if not did:
+        did = f'<p class="muted">{"Aún no hay ninguna actividad." if d >= today else "No hay ninguna actividad registrada este día."}</p>'
+    monday = d - _td(days=d.weekday())
+    body = f"""{nav('/dia')}<a class="back" href="/plan">‹ Semana</a>
+<div class="eyebrow">{"Hoy · " if d == today else ""}{d.year}</div>
+<h1 style="text-transform:none">{WEEKDAYS_ES[d.weekday()].capitalize()} {d.day} de {MONTHS_ES[d.month - 1]}</h1>
+<div class="sh">Plan</div>{f'<div class="list">{plan_html}</div>' if plan_html else '<p class="muted">Nada planificado.</p>'}
+<div class="sh">Lo que hiciste</div>{did}"""
+    return page(body, title=f"{d.day}/{d.month}")
 
 
 def forecast_page(athlete_id, today=None):
