@@ -907,7 +907,7 @@ def home_page(athlete, sport_filter=None, offset=0):
 {today_html}
 {tomorrow_html}
 <p class="foot">Sincronizado a las {_local_hhmm(athlete['last_synced_at'])} · <a href="/sync">Sincronizar ahora</a></p>"""
-    return page(body, title="Hoy")
+    return page(body, title="Home")
 
 
 # ------------------------------------------------------------------- plan
@@ -955,7 +955,7 @@ DAYS_ES = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"]
 
 
 def nav(on):
-    items = [("/", "Hoy"), ("/plan", "Plan"), ("/actividades", "Actividades"), ("/chat", "Entrenador")]
+    items = [("/", "Home"), ("/plan", "Plan"), ("/actividades", "Actividades"), ("/chat", "Entrenador")]
     if on in ("/prevision", "/ritmos"):
         on = "/plan"
     return ('<div class="topnav"><div class="seg">' + "".join(
