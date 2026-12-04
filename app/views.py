@@ -817,7 +817,7 @@ def goal_stats(athlete_id, today):
 
 
 def volume_chart(athlete_id, today, weeks=26):
-    """Acumulado semana a semana (km; en gimnasio, horas), con selector de disciplina."""
+    """Volumen por semana (km; en gimnasio, horas), con selector de disciplina."""
     monday = today - _td(days=today.weekday())
     first = monday - _td(weeks=weeks - 1)
     with db.connect() as conn:
@@ -837,7 +837,7 @@ def volume_chart(athlete_id, today, weeks=26):
 <div class="volh"><div><div class="volv" id="volv"></div><div class="muted" style="font-size:.8rem" id="voll"></div></div>
 <select id="vols" aria-label="Disciplina"><option value="run">Correr</option><option value="bike">Bici</option>
 <option value="swim">Natación</option><option value="gym">Gimnasio</option></select></div>
-<div id="volbox" style="position:relative"><svg id="volsvg" viewBox="0 0 640 220" role="img" aria-label="Volumen acumulado por semana"></svg>
+<div id="volbox" style="position:relative"><svg id="volsvg" viewBox="0 0 640 220" role="img" aria-label="Volumen por semana"></svg>
 <div id="voltip"></div></div></div>
 <script>(function(){{
 const D={json.dumps(payload)};
@@ -848,26 +848,24 @@ const W=640,H=220,PL=8,PR=44,PT=12,PB=24;
 function fmt(v,u){{const m=Math.round(v*60);return u==='h'?(Math.floor(m/60)+'h '+String(m%60).padStart(2,'0')+'m'):(v>=100?Math.round(v):v.toFixed(1))+' km'}}
 function draw(k){{
   try{{localStorage.setItem('volk',k)}}catch(e){{}}
-  const v=D[k],n=v.length,u=U[k],col=C[k];let acc=0;const cum=v.map(x=>acc+=x);
-  const ymax=Math.max(cum[n-1],1)*1.08,bmax=Math.max(...v,1);
-  const x=i=>PL+(i+.5)*(W-PL-PR)/n,y=val=>H-PB-val/ymax*(H-PB-PT),yb=val=>H-PB-val/bmax*(H-PB-PT)*.45;
-  const bw=(W-PL-PR)/n*.55;let s='';
-  for(let g=0;g<=3;g++){{const val=ymax/1.08*g/3,yy=y(val);
+  const v=D[k],n=v.length,u=U[k],col=C[k];
+  const vmax=Math.max(...v,1),ymax=vmax*1.1;
+  const x=i=>PL+(i+.5)*(W-PL-PR)/n,y=val=>H-PB-val/ymax*(H-PB-PT);
+  const bw=(W-PL-PR)/n*.62;let s='';
+  const step=ymax/1.1/3;
+  for(let g=0;g<=3;g++){{const val=step*g,yy=y(val);
     s+=`<line x1="${{PL}}" x2="${{W-PR}}" y1="${{yy}}" y2="${{yy}}" stroke="var(--grid)" stroke-width="1"/>`+
-       `<text x="${{W-PR+6}}" y="${{yy+4}}" font-size="11" fill="var(--muted)">${{u==='h'?Math.round(val)+' h':Math.round(val)}}</text>`}}
-  v.forEach((val,i)=>{{if(val>0)s+=`<rect x="${{x(i)-bw/2}}" y="${{yb(val)}}" width="${{bw}}" height="${{H-PB-yb(val)}}" rx="2" fill="${{col}}" opacity=".22"/>`}});
-  const pts=cum.map((c,i)=>x(i)+','+y(c)).join(' ');
-  s+=`<polygon points="${{x(0)}},${{H-PB}} ${{pts}} ${{x(n-1)}},${{H-PB}}" fill="${{col}}" opacity=".12"/>`;
-  s+=`<polyline points="${{pts}}" fill="none" stroke="${{col}}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
-  s+=`<circle cx="${{x(n-1)}}" cy="${{y(cum[n-1])}}" r="4" fill="${{col}}"/>`;
+       `<text x="${{W-PR+6}}" y="${{yy+4}}" font-size="11" fill="var(--muted)">${{u==='h'?(Math.round(val*10)/10)+' h':Math.round(val)}}</text>`}}
+  v.forEach((val,i)=>{{if(val>0)s+=`<rect x="${{x(i)-bw/2}}" y="${{y(val)}}" width="${{bw}}" height="${{H-PB-y(val)}}" rx="3" fill="${{col}}" opacity="${{i===n-1?1:.8}}"/>`}});
   [0,Math.floor(n/3),Math.floor(2*n/3),n-1].forEach(i=>{{s+=`<text x="${{x(i)}}" y="${{H-6}}" font-size="11" text-anchor="middle" fill="var(--muted)">${{D.w[i]}}</text>`}});
   v.forEach((val,i)=>{{s+=`<rect class="hit" data-i="${{i}}" x="${{x(i)-(W-PL-PR)/n/2}}" y="${{PT}}" width="${{(W-PL-PR)/n}}" height="${{H-PB-PT}}" fill="transparent"/>`}});
   svg.innerHTML=s;
-  document.getElementById('volv').textContent=fmt(cum[n-1],u);
-  document.getElementById('voll').textContent='acumulado en '+n+' semanas · esta semana '+fmt(v[n-1],u);
+  const full=v.slice(0,n-1),avg=full.reduce((a,b)=>a+b,0)/Math.max(full.length,1);
+  document.getElementById('volv').textContent=fmt(v[n-1],u);
+  document.getElementById('voll').textContent='esta semana · media '+fmt(avg,u)+' por semana';
   svg.querySelectorAll('.hit').forEach(r=>{{const show=e=>{{const i=+r.dataset.i,b=svg.getBoundingClientRect();
-    tip.innerHTML='<b>Semana del '+D.w[i]+'</b><br>'+fmt(v[i],u)+' · acumulado '+fmt(cum[i],u);tip.style.display='block';
-    let px=(x(i)/W)*b.width;tip.style.left=Math.min(Math.max(px-70,0),b.width-150)+'px';tip.style.top='0px'}};
+    tip.innerHTML='<b>Semana del '+D.w[i]+'</b><br>'+fmt(v[i],u);tip.style.display='block';
+    let px=(x(i)/W)*b.width;tip.style.left=Math.min(Math.max(px-60,0),b.width-130)+'px';tip.style.top='0px'}};
     r.addEventListener('pointermove',show);r.addEventListener('pointerdown',show);
     r.addEventListener('pointerleave',()=>tip.style.display='none')}});
 }}
