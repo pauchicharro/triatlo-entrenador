@@ -95,6 +95,14 @@ a.row:active{background:var(--surface2)}
 .strip .c.done{background:var(--green)} .strip .c.partial{background:var(--orange)} .strip .c.miss{background:var(--red)}
 .strip .c.rest{background:var(--surface2);color:var(--muted)} .strip .c.todo{border:1.5px solid var(--axis);color:var(--muted)}
 .strip .c.today{border:2px solid var(--line);color:var(--line)}
+.volh{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:.4rem}
+.volv{font-size:1.7rem;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.vol select{appearance:none;-webkit-appearance:none;background:var(--surface2);color:var(--ink);border:0;border-radius:9px;
+ padding:.4rem 1.9rem .4rem .8rem;font:inherit;font-size:.9rem;font-weight:500;
+ background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+ background-position:calc(100% - 15px) 55%,calc(100% - 10px) 55%;background-size:5px 5px;background-repeat:no-repeat}
+#volsvg{display:block;width:100%;height:auto;touch-action:pan-y}
+#voltip{position:absolute;display:none;pointer-events:none;background:var(--surface2);border-radius:10px;padding:.35rem .6rem;font-size:.8rem;white-space:nowrap}
 .foot{font-size:.8rem;color:var(--muted);text-align:center;margin:2rem 0 0}
 .topnav{display:flex;align-items:center;justify-content:space-between;margin:0 0 1.2rem}
 .seg{display:flex;background:color-mix(in srgb,var(--axis) 35%,transparent);border-radius:10px;padding:2px;gap:2px;overflow-x:auto}
@@ -808,6 +816,66 @@ def goal_stats(athlete_id, today):
             f'</div></a>')
 
 
+def volume_chart(athlete_id, today, weeks=26):
+    """Acumulado semana a semana (km; en gimnasio, horas), con selector de disciplina."""
+    monday = today - _td(days=today.weekday())
+    first = monday - _td(weeks=weeks - 1)
+    with db.connect() as conn:
+        acts = conn.execute("SELECT sport_type, start_date_local, distance_m, moving_time_s FROM activities "
+                            "WHERE athlete_id=? AND substr(start_date_local,1,10) >= ?",
+                            (athlete_id, first.isoformat())).fetchall()
+    ws = [(first + _td(weeks=i)) for i in range(weeks)]
+    data = {k: [0.0] * weeks for k in ("run", "bike", "swim", "gym")}
+    for a in acts:
+        d = _date.fromisoformat(a["start_date_local"][:10])
+        i = (d - first).days // 7
+        k = _disc(a["sport_type"])
+        if 0 <= i < weeks and k in data:
+            data[k][i] += (a["moving_time_s"] or 0) / 3600 if k == "gym" else (a["distance_m"] or 0) / 1000
+    payload = {"w": [f"{w.day}/{w.month}" for w in ws], **{k: [round(x, 2) for x in v] for k, v in data.items()}}
+    return f"""<div class="card vol">
+<div class="volh"><div><div class="volv" id="volv"></div><div class="muted" style="font-size:.8rem" id="voll"></div></div>
+<select id="vols" aria-label="Disciplina"><option value="run">Correr</option><option value="bike">Bici</option>
+<option value="swim">Natación</option><option value="gym">Gimnasio</option></select></div>
+<div id="volbox" style="position:relative"><svg id="volsvg" viewBox="0 0 640 220" role="img" aria-label="Volumen acumulado por semana"></svg>
+<div id="voltip"></div></div></div>
+<script>(function(){{
+const D={json.dumps(payload)};
+const C={{run:'var(--green)',bike:'var(--orange)',swim:'var(--blue)',gym:'var(--purple)'}};
+const U={{run:'km',bike:'km',swim:'km',gym:'h'}};
+const sel=document.getElementById('vols'),svg=document.getElementById('volsvg'),tip=document.getElementById('voltip');
+const W=640,H=220,PL=8,PR=44,PT=12,PB=24;
+function fmt(v,u){{const m=Math.round(v*60);return u==='h'?(Math.floor(m/60)+'h '+String(m%60).padStart(2,'0')+'m'):(v>=100?Math.round(v):v.toFixed(1))+' km'}}
+function draw(k){{
+  try{{localStorage.setItem('volk',k)}}catch(e){{}}
+  const v=D[k],n=v.length,u=U[k],col=C[k];let acc=0;const cum=v.map(x=>acc+=x);
+  const ymax=Math.max(cum[n-1],1)*1.08,bmax=Math.max(...v,1);
+  const x=i=>PL+(i+.5)*(W-PL-PR)/n,y=val=>H-PB-val/ymax*(H-PB-PT),yb=val=>H-PB-val/bmax*(H-PB-PT)*.45;
+  const bw=(W-PL-PR)/n*.55;let s='';
+  for(let g=0;g<=3;g++){{const val=ymax/1.08*g/3,yy=y(val);
+    s+=`<line x1="${{PL}}" x2="${{W-PR}}" y1="${{yy}}" y2="${{yy}}" stroke="var(--grid)" stroke-width="1"/>`+
+       `<text x="${{W-PR+6}}" y="${{yy+4}}" font-size="11" fill="var(--muted)">${{u==='h'?Math.round(val)+' h':Math.round(val)}}</text>`}}
+  v.forEach((val,i)=>{{if(val>0)s+=`<rect x="${{x(i)-bw/2}}" y="${{yb(val)}}" width="${{bw}}" height="${{H-PB-yb(val)}}" rx="2" fill="${{col}}" opacity=".22"/>`}});
+  const pts=cum.map((c,i)=>x(i)+','+y(c)).join(' ');
+  s+=`<polygon points="${{x(0)}},${{H-PB}} ${{pts}} ${{x(n-1)}},${{H-PB}}" fill="${{col}}" opacity=".12"/>`;
+  s+=`<polyline points="${{pts}}" fill="none" stroke="${{col}}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+  s+=`<circle cx="${{x(n-1)}}" cy="${{y(cum[n-1])}}" r="4" fill="${{col}}"/>`;
+  [0,Math.floor(n/3),Math.floor(2*n/3),n-1].forEach(i=>{{s+=`<text x="${{x(i)}}" y="${{H-6}}" font-size="11" text-anchor="middle" fill="var(--muted)">${{D.w[i]}}</text>`}});
+  v.forEach((val,i)=>{{s+=`<rect class="hit" data-i="${{i}}" x="${{x(i)-(W-PL-PR)/n/2}}" y="${{PT}}" width="${{(W-PL-PR)/n}}" height="${{H-PB-PT}}" fill="transparent"/>`}});
+  svg.innerHTML=s;
+  document.getElementById('volv').textContent=fmt(cum[n-1],u);
+  document.getElementById('voll').textContent='acumulado en '+n+' semanas · esta semana '+fmt(v[n-1],u);
+  svg.querySelectorAll('.hit').forEach(r=>{{const show=e=>{{const i=+r.dataset.i,b=svg.getBoundingClientRect();
+    tip.innerHTML='<b>Semana del '+D.w[i]+'</b><br>'+fmt(v[i],u)+' · acumulado '+fmt(cum[i],u);tip.style.display='block';
+    let px=(x(i)/W)*b.width;tip.style.left=Math.min(Math.max(px-70,0),b.width-150)+'px';tip.style.top='0px'}};
+    r.addEventListener('pointermove',show);r.addEventListener('pointerdown',show);
+    r.addEventListener('pointerleave',()=>tip.style.display='none')}});
+}}
+let k0='run';try{{k0=localStorage.getItem('volk')||'run'}}catch(e){{}}
+sel.value=k0;draw(k0);sel.addEventListener('change',()=>draw(sel.value));
+}})();</script>"""
+
+
 def home_page(athlete, sport_filter=None, offset=0):
     """Portada mínima: hoy, mañana, objetivo, semana y últimas actividades. El detalle, al pulsar."""
     if sport_filter or offset:
@@ -829,18 +897,17 @@ def home_page(athlete, sport_filter=None, offset=0):
                 today_html = f'<div class="list">{items}</div>'
             else:
                 tomorrow_html = f'<div class="sh">Mañana</div><div class="list">{items}</div>'
-    recent = db.list_activities_with_metrics(aid, 5, 0, None)
-    recent_html = "".join(activity_row(a, today) for a in recent)
     status = athlete["sync_status"]
     refresh = '<meta http-equiv="refresh" content="3">' if status == "syncing" else ""
+    g = db.active_goal(aid)
     body = f"""{refresh}{nav('/')}
 <div class="eyebrow">{WEEKDAYS_ES[today.weekday()]} {today.day} de {MONTHS_ES[today.month - 1]}</div>
-<h1>Hoy</h1>
+<h1>{escape(g["name"]) if g else "Hoy"}</h1>
+{goal_stats(aid, today)}
+{volume_chart(aid, today)}
+<div class="sh">Hoy</div>
 {today_html}
 {tomorrow_html}
-<div class="sh">{escape((db.active_goal(aid) or {"name": "Objetivo"})["name"])}</div>{goal_stats(aid, today)}
-<div class="sh">Esta semana <a href="/plan">Plan ›</a></div>{week_strip(aid, today)}
-<div class="sh">Recientes <a href="/actividades">Ver todas ›</a></div><div class="list">{recent_html}</div>
 <p class="foot">Sincronizado a las {_local_hhmm(athlete['last_synced_at'])} · <a href="/sync">Sincronizar ahora</a></p>"""
     return page(body, title="Hoy")
 
