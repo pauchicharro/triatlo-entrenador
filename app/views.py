@@ -129,6 +129,12 @@ a.row:active{background:var(--surface2)}
 .din .row+.row::before{left:3.9rem}
 .fbin{padding:.1rem 1rem .5rem 3.9rem}
 .fbin .fbi{font-size:.88rem}
+.av{flex:none;width:2.6rem;height:2.6rem;border-radius:50%;display:flex;align-items:center;justify-content:center;
+ font-weight:600;font-size:1rem;color:#fff;background:linear-gradient(135deg,#8e8e93,#636366)}
+.av.big{width:5.5rem;height:5.5rem;font-size:2.1rem;margin:0 auto .5rem}
+.prof .t{font-size:1.05rem}
+.phead{text-align:center;margin:.2rem 0 1rem} .phead h1{margin:.1rem 0 .1rem}
+.rv{flex:none;font-variant-numeric:tabular-nums;color:var(--ink);text-align:right}
 .foot{font-size:.8rem;color:var(--muted);text-align:center;margin:2rem 0 0}
 .topnav{display:flex;align-items:center;justify-content:space-between;margin:0 0 1.2rem}
 .seg{display:flex;background:color-mix(in srgb,var(--axis) 35%,transparent);border-radius:10px;padding:2px;gap:2px;overflow-x:auto}
@@ -921,6 +927,111 @@ def feedback_card(athlete_id, today):
             + "</div>")
 
 
+TS_ES = {"productive": "Productivo", "recovery": "Recuperación", "peaking": "En pico", "maintaining": "Mantenimiento",
+         "unproductive": "Improductivo", "detraining": "Desentrenando", "overreaching": "Sobrecarga", "strained": "Exigido",
+         "no": "Sin estado"}
+HRV_ES = {"balanced": "Equilibrada", "unbalanced": "Desequilibrada", "low": "Baja", "poor": "Muy baja"}
+
+
+def wellness_last(today):
+    """Último día con datos de bienestar de Garmin: sueño, VFC, Body Battery, estado."""
+    from pathlib import Path as _P
+    wdir = _P(__file__).parent.parent / "data" / "garmin" / "wellness"
+    for i in range(0, 4):
+        d = today - _td(days=i)
+        f = wdir / f"{d.isoformat()}.json"
+        if not f.exists():
+            continue
+        try:
+            w = json.loads(f.read_text())
+        except ValueError:
+            continue
+        sl = (w.get("sleep") or {}).get("dailySleepDTO") or {}
+        hrv = (w.get("hrv") or {}).get("hrvSummary") or {}
+        bb = w.get("body_battery")
+        bb = bb[0] if isinstance(bb, list) and bb else (bb if isinstance(bb, dict) else {})
+        st = ((w.get("training_status") or {}).get("mostRecentTrainingStatus") or {}).get("latestTrainingStatusData") or {}
+        st = next(iter(st.values()), {}) if st else {}
+        if not (sl.get("sleepTimeSeconds") or hrv.get("lastNightAvg")):
+            continue
+        return {"date": d, "sleep_h": (sl.get("sleepTimeSeconds") or 0) / 3600,
+                "sleep_score": ((sl.get("sleepScores") or {}).get("overall") or {}).get("value"),
+                "hrv": hrv.get("lastNightAvg"), "hrv_week": hrv.get("weeklyAvg"), "hrv_status": (hrv.get("status") or "").lower(),
+                "bb": bb.get("charged"),
+                "status": (st.get("trainingStatusFeedbackPhrase") or "").split("_")[0].lower()}
+    return None
+
+
+def profile_card(athlete, today):
+    v = db.current_vdot(athlete["id"])
+    w = wellness_last(today)
+    initials = ((athlete["firstname"] or "?")[:1] + (athlete["lastname"] or "")[:1]).upper()
+    bits = [f"VDOT {v['vdot']:.1f}" if v else "", TS_ES.get(w["status"], "") if w else "",
+            f"VFC {HRV_ES.get(w['hrv_status'], '').lower()}" if w and w["hrv_status"] else ""]
+    return (f'<div class="list"><a class="row prof" href="/perfil"><span class="av">{escape(initials)}</span>'
+            f'<span class="rt"><span class="t">Tu perfil</span><span class="s">{" · ".join(b for b in bits if b)}</span></span>'
+            f'<span class="chev">›</span></a></div>')
+
+
+def profile_page(athlete, today=None):
+    today = today or _date.today()
+    aid = athlete["id"]
+    v = db.current_vdot(aid)
+    pz = plan_tool.current_paces(aid)
+    hist = db.vdot_history(aid)
+    g = db.active_goal(aid)
+    w = wellness_last(today)
+    initials = ((athlete["firstname"] or "?")[:1] + (athlete["lastname"] or "")[:1]).upper()
+    vd = v["vdot"] if v else None
+
+    def lrow(title, value, sub="", icon="", href=None):
+        ic = f'<span class="ic ic-other">{icon}</span>' if icon else ""
+        inner = (f'{ic}<span class="rt"><span class="t">{title}</span>' + (f'<span class="s">{sub}</span>' if sub else "")
+                 + f'</span><span class="rv">{value}</span>')
+        return f'<a class="row" href="{href}">{inner}<span class="chev">›</span></a>' if href else f'<div class="row">{inner}</div>'
+
+    stats = ""
+    if vd:
+        need = P.vdot_from_race(g["distance_m"], g["target_time_s"]) if g and g["target_time_s"] else None
+        stats = (f'<div class="stats"><div><div class="v">{vd:.1f}</div><div class="l">VDOT</div></div>'
+                 f'<div><div class="v">{P.fmt_time(P.predict_time(vd, 10000))}</div><div class="l">10K hoy</div></div>'
+                 f'<div><div class="v">{f"{need:.1f}" if need else "–"}</div><div class="l">VDOT objetivo</div></div></div>')
+    rec = ""
+    if w:
+        when = "anoche" if w["date"] >= today - _td(days=1) else f'{w["date"].day}/{w["date"].month}'
+        rec = ('<div class="list">'
+               + lrow("Sueño", f'{int(w["sleep_h"])} h {int(w["sleep_h"] % 1 * 60):02d}' if w["sleep_h"] else "–",
+                      f'nota {w["sleep_score"]}' if w["sleep_score"] else "", "🌙")
+               + lrow("VFC nocturna", f'{w["hrv"]} ms' if w["hrv"] else "–",
+                      (HRV_ES.get(w["hrv_status"], w["hrv_status"]) + (f' · media 7 días {w["hrv_week"]}' if w["hrv_week"] else "")), "💓")
+               + lrow("Body Battery", f'+{w["bb"]}' if w["bb"] else "–", "cargado durante la noche", "🔋")
+               + lrow("Estado de entreno", TS_ES.get(w["status"], w["status"] or "–"), "según Garmin", "📊")
+               + f'</div><p class="explain">Datos de Garmin de {when}.</p>')
+    preds = ""
+    if vd:
+        preds = '<div class="list">' + "".join(
+            lrow(n, P.fmt_time(P.predict_time(vd, dm)), f'{P.fmt(P.predict_time(vd, dm) / (dm / 1000))}/km')
+            for n, dm in (("5K", 5000), ("10K", 10000), ("Media maratón", 21097.5), ("Maratón", 42195))) + "</div>"
+    paces = ""
+    if pz:
+        paces = '<div class="list">' + "".join(
+            lrow(f'{pz[c]["name"]}', f'<b>{pz[c]["text"]}</b>', f'{c} · FC {pz[c]["hr"]}')
+            for c in ("E", "M", "T", "I", "R", "CUR") if c in pz) + "</div>"
+    tests = '<div class="list">' + "".join(
+        lrow(escape(r["source"] or "Test"), f'{r["vdot"]:.1f}', f'{r["set_on"][8:10]}/{r["set_on"][5:7]}/{r["set_on"][:4]}')
+        for r in reversed(hist[-5:])) + lrow("Registrar un test o carrera", "", "", "➕", "/ritmos") + "</div>"
+    name = escape(f'{athlete["firstname"] or ""} {athlete["lastname"] or ""}'.strip())
+    body = f"""{nav('/perfil')}<a class="back" href="/">‹ Home</a>
+<div class="phead"><span class="av big">{escape(initials)}</span><h1>{name}</h1>
+<div class="muted">{escape(g["name"]) + " · " + P.fmt_time(g["target_time_s"]) if g and g["target_time_s"] else ""}</div></div>
+{stats}
+<div class="sh">Cómo estás</div>{rec or '<p class="muted">Sin datos de Garmin recientes.</p>'}
+<div class="sh">Predicciones</div>{preds}
+<div class="sh">Tus ritmos</div>{paces}<p class="explain">Calculados con tu VDOT. Cambian solos cuando registras un test.</p>
+<div class="sh">Tests</div>{tests}"""
+    return page(body, title="Tu perfil")
+
+
 def home_page(athlete, sport_filter=None, offset=0):
     """Portada mínima: hoy, mañana, objetivo, semana y últimas actividades. El detalle, al pulsar."""
     if sport_filter or offset:
@@ -949,6 +1060,7 @@ def home_page(athlete, sport_filter=None, offset=0):
 <div class="eyebrow">{WEEKDAYS_ES[today.weekday()]} {today.day} de {MONTHS_ES[today.month - 1]}</div>
 <h1>{escape(g["name"]) if g else "Hoy"}</h1>
 {goal_stats(aid, today)}
+{profile_card(athlete, today)}
 {volume_chart(aid, today)}
 {feedback_card(aid, today)}
 <div class="sh">Hoy</div>
@@ -1006,6 +1118,8 @@ def nav(on):
     items = [("/", "Home"), ("/plan", "Semana"), ("/chat", "Entrenador")]
     if on in ("/prevision", "/ritmos", "/actividades", "/dia"):
         on = "/plan"
+    if on == "/perfil":
+        on = "/"
     return ('<div class="topnav"><div class="seg">' + "".join(
         f'<a href="{h}" class="{"on" if h == on else ""}">{t}</a>' for h, t in items)
         + '</div><a href="/movil" class="mv" title="Abrir en el móvil">📱</a></div>')
@@ -1281,7 +1395,7 @@ def plan_page(athlete_id, today=None, week=None):
 <div class="days">{rows_html}</div>
 <div class="list" style="margin-top:1.4rem">
 <a class="row" href="/prevision"><span class="ic ic-other">📈</span><span class="rt"><span class="t">Previsión hasta la carrera</span></span><span class="chev">›</span></a>
-<a class="row" href="/ritmos"><span class="ic ic-other">⏱️</span><span class="rt"><span class="t">Ritmos</span><span class="s">{('VDOT ' + format(v['vdot'], '.1f')) if v else ''}</span></span><span class="chev">›</span></a>
+<a class="row" href="/perfil"><span class="ic ic-other">⏱️</span><span class="rt"><span class="t">Ritmos y forma</span><span class="s">{('VDOT ' + format(v['vdot'], '.1f')) if v else ''}</span></span><span class="chev">›</span></a>
 </div>{rev_html}"""
     return page(body, title="Semana", head=f"<style>{PLAN_CSS}</style>")
 
