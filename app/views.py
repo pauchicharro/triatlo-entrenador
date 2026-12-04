@@ -103,6 +103,11 @@ a.row:active{background:var(--surface2)}
  background-position:calc(100% - 15px) 55%,calc(100% - 10px) 55%;background-size:5px 5px;background-repeat:no-repeat}
 #volsvg{display:block;width:100%;height:auto;touch-action:pan-y}
 #voltip{position:absolute;display:none;pointer-events:none;background:var(--surface2);border-radius:10px;padding:.35rem .6rem;font-size:.8rem;white-space:nowrap}
+.fb .fbh{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.85rem;font-weight:600;margin-bottom:.3rem}
+.fbi{display:flex;gap:.6rem;align-items:flex-start;padding:.45rem 0;font-size:.95rem;line-height:1.35}
+.fbi+.fbi{border-top:.5px solid var(--grid)}
+.fbk{flex:none;width:1.4rem;height:1.4rem;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;color:#fff;margin-top:.05rem}
+.fbk.good{background:var(--green)} .fbk.up{background:var(--orange)}
 .foot{font-size:.8rem;color:var(--muted);text-align:center;margin:2rem 0 0}
 .topnav{display:flex;align-items:center;justify-content:space-between;margin:0 0 1.2rem}
 .seg{display:flex;background:color-mix(in srgb,var(--axis) 35%,transparent);border-radius:10px;padding:2px;gap:2px;overflow-x:auto}
@@ -874,6 +879,27 @@ sel.value=k0;draw(k0);sel.addEventListener('change',()=>draw(sel.value));
 }})();</script>"""
 
 
+def feedback_card(athlete_id, today):
+    """Comentario del entrenador sobre la última actividad: lo bueno y qué mejorar."""
+    import feedback
+    a, fb = feedback.latest(athlete_id)
+    if not a:
+        return ""
+    if not fb or fb["status"] == "error":
+        feedback.ensure_latest(athlete_id)  # en segundo plano; aparecerá al recargar
+    d = _date.fromisoformat(a["start_date_local"][:10])
+    when = "hoy" if d == today else "ayer" if d == today - _td(days=1) else f"{DAYS_ES[d.weekday()].lower()} {d.day}/{d.month}"
+    head = (f'<a class="fbh" href="/activity/{a["id"]}"><span>{SPORT_ICON.get(_disc(a["sport_type"]), "•")} '
+            f'{escape(clean_name(a["name"]))} · {when}</span><span class="chev">›</span></a>')
+    if not fb or fb["status"] != "done":
+        return f'<div class="card fb">{head}<p class="muted" style="margin:.4rem 0 0">El entrenador está analizando la sesión…</p></div>'
+    imp = json.loads(fb["improve"] or "[]")
+    return (f'<div class="card fb">{head}'
+            f'<div class="fbi"><span class="fbk good">✓</span><span>{escape(fb["good"] or "")}</span></div>'
+            + "".join(f'<div class="fbi"><span class="fbk up">↑</span><span>{escape(x)}</span></div>' for x in imp)
+            + "</div>")
+
+
 def home_page(athlete, sport_filter=None, offset=0):
     """Portada mínima: hoy, mañana, objetivo, semana y últimas actividades. El detalle, al pulsar."""
     if sport_filter or offset:
@@ -903,6 +929,7 @@ def home_page(athlete, sport_filter=None, offset=0):
 <h1>{escape(g["name"]) if g else "Hoy"}</h1>
 {goal_stats(aid, today)}
 {volume_chart(aid, today)}
+{feedback_card(aid, today)}
 <div class="sh">Hoy</div>
 {today_html}
 {tomorrow_html}

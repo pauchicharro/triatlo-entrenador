@@ -62,6 +62,12 @@ def _auto_sync_loop():
                 garmin_source.sync(days=3, log=lambda *_: None)
             except Exception as e:  # nunca tumbar el servidor por un fallo de red
                 print(f"auto-sync Garmin: {e}", flush=True)
+            try:  # comentario del entrenador sobre la última actividad (si es nueva)
+                import feedback
+                for ath in db.all_athletes():
+                    feedback.ensure_latest(ath["id"], background=False)
+            except Exception as e:
+                print(f"feedback: {e}", flush=True)
             time.sleep(AUTO_SYNC_MINUTES * 60)
 
     threading.Thread(target=loop, daemon=True, name="auto-sync").start()
