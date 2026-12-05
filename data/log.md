@@ -25,6 +25,10 @@ Registre cronològic curt d'ajustos i decisions preses en converses amb l'entren
 
 
 
+## 2026-12-05 — Re-test 5K
+- 19:19 (parcials 3:52-3:50-3:49-3:55-3:53; FC 165→181), 37" millor que el 5/11 tot i el refredat i una nit dolenta. VDOT 50,0 → 51,9 (predicció 10K 40:02; el sub-40 demana 51,9). Ritmes nous: E 4:58-5:28, T 4:05-4:10, I 3:43-3:49, CUR 4:00.
+- Als rodatges suaus el rellotge manté l'avís a 5:25-6:30/km.
+
 ## 2026-12-03 — Refredat
 - Refredat dimecres i dijous i poc temps per feina. Només nas tapat i esternuts: dijous rodatge suau 30' sense rectes en lloc de la bici. El re-test de dissabte es decideix divendres: si encara està refredat, es mou a la setmana següent.
 
