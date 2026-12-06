@@ -987,7 +987,6 @@
       {
        "type": "interval",
        "note": "Dead bug 10 x lado",
-       "reps": 20,
        "exercise": "HIP_STABILITY/DEAD_BUG"
       },
       {
@@ -997,7 +996,6 @@
       {
        "type": "interval",
        "note": "Puente 1 pierna 10 x lado",
-       "reps": 20,
        "exercise": "HIP_RAISE/SINGLE_LEG_HIP_RAISE"
       },
       {
@@ -1007,7 +1005,6 @@
       {
        "type": "interval",
        "note": "Bird dog 10 x lado",
-       "reps": 20,
        "exercise": "HIP_STABILITY/QUADRUPED_WITH_LEG_LIFT"
       },
       {
@@ -1017,7 +1014,6 @@
       {
        "type": "interval",
        "note": "Superman Y x12",
-       "reps": 12,
        "exercise": "HYPEREXTENSION/SUPERMAN_FROM_FLOOR"
       },
       {
@@ -1130,8 +1126,7 @@
       {
        "type": "interval",
        "exercise": "HIP_STABILITY/DEAD_BUG",
-       "note": "Dead bug lento 10 x lado (3s bajar)",
-       "reps": 20
+       "note": "Dead bug lento 10 x lado (3s bajar)"
       },
       {
        "type": "rest",
@@ -1140,8 +1135,7 @@
       {
        "type": "interval",
        "exercise": "HIP_RAISE/SINGLE_LEG_HIP_RAISE_WITH_FOOT_ON_BENCH",
-       "note": "Puente 1 pierna pie en sofá 12 x lado",
-       "reps": 24
+       "note": "Puente 1 pierna pie en sofá 12 x lado"
       },
       {
        "type": "rest",
@@ -1150,8 +1144,7 @@
       {
        "type": "interval",
        "exercise": "HIP_STABILITY/QUADRUPED_WITH_LEG_LIFT",
-       "note": "Bird dog 12 x lado (3s arriba)",
-       "reps": 24
+       "note": "Bird dog 12 x lado (3s arriba)"
       },
       {
        "type": "rest",
@@ -1278,8 +1271,7 @@
       {
        "type": "interval",
        "exercise": "HIP_STABILITY/DEAD_BUG",
-       "note": "Dead bug lento 10 x lado (3s bajar)",
-       "reps": 20
+       "note": "Dead bug lento 10 x lado (3s bajar)"
       },
       {
        "type": "rest",
@@ -1288,8 +1280,7 @@
       {
        "type": "interval",
        "exercise": "HIP_RAISE/SINGLE_LEG_HIP_RAISE_WITH_FOOT_ON_BENCH",
-       "note": "Puente 1 pierna pie en sofá 12 x lado",
-       "reps": 24
+       "note": "Puente 1 pierna pie en sofá 12 x lado"
       },
       {
        "type": "rest",
@@ -1298,8 +1289,7 @@
       {
        "type": "interval",
        "exercise": "HIP_STABILITY/QUADRUPED_WITH_LEG_LIFT",
-       "note": "Bird dog 12 x lado (3s arriba)",
-       "reps": 24
+       "note": "Bird dog 12 x lado (3s arriba)"
       },
       {
        "type": "rest",
@@ -1429,6 +1419,10 @@
   {
    "date": "2026-12-05",
    "summary": "Re-test 5K en 19:19 (3:52-3:50-3:49-3:55-3:53), 37 s mejor que el 5/11: VDOT 50,0 → 51,9, predicción 10K 40:02. Todos los ritmos se recalculan."
+  },
+  {
+   "date": "2026-12-06",
+   "summary": "Core en el reloj sin contar repeticiones: los ejercicios por repeticiones pasan a «pulsar vuelta al terminar» (las planchas siguen por tiempo)."
   }
  ],
  "sessions": [
