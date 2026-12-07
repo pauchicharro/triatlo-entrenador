@@ -19,6 +19,15 @@
 - Criteris ja parlats: tirades llargues per temps, màxim ~2 h 30; pujar el volum de córrer de forma gradual
   (venia de 12-23 km/setmana); mantenir 2 dies de gimnàs (cames en manteniment a les setmanes de més volum).
 
+
+## Objectiu de tardor (inscrit)
+- **Marnaton Cadaqués 6,5 km (aigües obertes) — dissabte 18 de setembre de 2027** (inscrit el 07/12/2026).
+  Natació llarga en mar: ~1h45-2h al seu ritme actual (~1:31-1:34/100 m a piscina; al mar, més lent).
+- Implicacions: fins a la marató (23/05) natació en manteniment (2 dies/setmana); després, bloc de natació
+  de ~16 setmanes (juny → setembre) amb volum progressiu (fins a sèries llargues de 3-4 km i sessions de 5-6 km),
+  pràctica en aigües obertes (mar/llac, neoprè si cal, orientació i sortides) i ritme sostingut. Córrer en manteniment.
+- Ara mateix és el punt feble de la constància: es salta sovint la natació. Cal consolidar 2 sessions/setmana ja.
+
 ## Experiència
 - 10 anys fent triatló.
 - Acaba de completar el Challenge Walchsee (mitjà Ironman, 28/06/2026): 1,89km natació / 78,05km bici (1005m desnivell) / 20,80km córrer, 4:56:01. Ritme de gestió de l'esforç molt bo (FC progressiva 133→156→168 per disciplina). Anàlisi completa a `data/garmin/activities/23406635364.json`.
