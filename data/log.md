@@ -25,6 +25,10 @@ Registre cronològic curt d'ajustos i decisions preses en converses amb l'entren
 
 
 
+## 2026-12-07 — Setmana 7-13/12 (específic)
+- Setmana anterior: re-test 5K 19:19 (VDOT 51,9), tirada 55' perfecta (5:32, FC 139), rodatge de dijous massa ràpid (FC 146); sense natació (2 sessions perdudes) ni cama de dilluns. Garmin: estat «exigit», VFC baixa després del refredat.
+- Ajust: ~38 km (+25 %) en lloc de 45: 4x4'30" a {I}, dissabte 3x8' a {CUR} (4:00), diumenge 60' suaus sense final a M; dilluns cama lleugera; dijous 30' + 4 rectes (cinta si fa vent); core nivell 2 dijous i diumenge. Temps: gel dimecres (descans) i diumenge, vent dijous-divendres.
+
 ## 2026-12-06 — Core sense comptar repeticions
 - El rellotge no comptava bé les repeticions al core: els passos per repeticions passen a «prémer volta en acabar» (la nota indica quantes); les planxes continuen per temps.
 

@@ -1423,6 +1423,10 @@
   {
    "date": "2026-12-06",
    "summary": "Core en el reloj sin contar repeticiones: los ejercicios por repeticiones pasan a «pulsar vuelta al terminar» (las planchas siguen por tiempo)."
+  },
+  {
+   "date": "2026-12-07",
+   "summary": "Semana 7-13/12 (específico): con el VDOT nuevo y Garmin en «exigido», se sube a ~38 km (+25 %) en lugar de 45: 4x4'30\" a I, 3x8' a ritmo de carrera (4:00) el sábado, tirada de 60' suave sin final a M; pierna ligera el lunes; rodaje del jueves a 30' (cinta si hay viento); core nivel 2 jueves y domingo."
   }
  ],
  "sessions": [
@@ -2646,41 +2650,41 @@
   {
    "date": "2026-12-07",
    "sport": "gym",
-   "template": "gymLower",
+   "template": "gymLower_light",
    "focus": "Tren inferior",
    "intensity": null,
-   "notes": "",
-   "why": "Fuerza y pliometría: mejor economía de carrera y tendones más fuertes (Aquiles, rodilla)."
+   "notes": "Mañana hay series: pierna suave, RPE ≤7 y sin pliometría.",
+   "why": "Mantener la fuerza de piernas sin llegar cargado a las series."
   },
   {
    "date": "2026-12-08",
    "sport": "run",
-   "title": "Intervalos: 4x4'45\"",
-   "distance_km": 10,
+   "title": "Intervalos: 4x4'30\"",
+   "distance_km": 10.5,
    "intensity": "I",
-   "duration_min": 58,
+   "duration_min": 55,
    "key": true,
    "blocks": [
     {
      "name": "Calentamiento",
-     "text": "15' a {E} (FC <140) + 4 rectas"
+     "text": "12' a {E} (FC <140) + 4 rectas"
     },
     {
      "name": "Principal",
-     "text": "4x4'45\" a {I}, recuperando 2'30\" trotando"
+     "text": "4x4'30\" a {I}, recuperando 2'30\" trotando"
     },
     {
      "name": "Vuelta a la calma",
      "text": "10' a {E} (FC <140)"
     }
    ],
-   "why": "VO2máx con series largas.",
-   "notes": "",
+   "why": "Primer VO2máx con los ritmos nuevos (VDOT 51,9): 18' a ritmo I, un poco más que el 4x4' del 24/11.",
+   "notes": "Ritmos nuevos: 3:43-3:49/km. Que la última serie salga igual que la primera. Si nieva o hay hielo, en cinta (1 %).",
    "steps": [
     {
      "type": "warmup",
-     "intensity": "E",
-     "time_s": 900
+     "time_s": 720,
+     "intensity": "E"
     },
     {
      "type": "repeat",
@@ -2704,8 +2708,8 @@
      "steps": [
       {
        "type": "interval",
-       "intensity": "I",
-       "time_s": 285
+       "time_s": 270,
+       "intensity": "I"
       },
       {
        "type": "recovery",
@@ -2716,8 +2720,8 @@
     },
     {
      "type": "cooldown",
-     "intensity": "E",
-     "time_s": 600
+     "time_s": 600,
+     "intensity": "E"
     }
    ]
   },
@@ -2727,37 +2731,37 @@
    "title": "Descanso",
    "intensity": null,
    "blocks": [],
-   "notes": "Descanso completo. Si te apetece, 20' de movilidad o paseo."
+   "notes": "Descanso completo. Previsión de hielo y viento: hoy mejor no correr."
   },
   {
    "date": "2026-12-10",
    "sport": "run",
    "title": "Rodaje suave + rectas",
-   "distance_km": 8,
+   "distance_km": 5.8,
    "intensity": "E",
-   "duration_min": 46,
+   "duration_min": 36,
    "key": false,
    "blocks": [
     {
      "name": "Rodaje",
-     "text": "40' a {E} (FC <140)"
+     "text": "30' a {E} (FC <140)"
     },
     {
      "name": "Rectas",
-     "text": "6 rectas de 20 s, progresivas hasta ritmo {R}, recuperando 40 s andando (técnica: zancada suelta, cadencia alta)"
+     "text": "4 rectas de 20 s, progresivas hasta ritmo {R}, recuperando 40 s andando (técnica: zancada suelta, cadencia alta)"
     }
    ],
    "why": "Construye base aeróbica y economía sin acumular fatiga. Las rectas activan la velocidad sin coste.",
-   "notes": "",
+   "notes": "Previsión: lluvia y rachas de 66 km/h. Si hace ese viento, en la cinta del gimnasio. Suave de verdad: el reloj avisa por debajo de 5:25.",
    "steps": [
     {
      "type": "interval",
-     "intensity": "E",
-     "time_s": 2400
+     "time_s": 1800,
+     "intensity": "E"
     },
     {
      "type": "repeat",
-     "reps": 6,
+     "reps": 4,
      "steps": [
       {
        "type": "interval",
@@ -2772,6 +2776,15 @@
      ]
     }
    ]
+  },
+  {
+   "date": "2026-12-10",
+   "sport": "gym",
+   "template": "coreHome2",
+   "focus": "Core",
+   "intensity": null,
+   "notes": "En casa, justo después de correr.",
+   "why": "Core estable = postura y zancada eficientes al final del 10K."
   },
   {
    "date": "2026-12-11",
@@ -2794,32 +2807,32 @@
   {
    "date": "2026-12-12",
    "sport": "run",
-   "title": "Específico 10K: 3x8'15\" a ritmo de carrera",
-   "distance_km": 10,
+   "title": "Específico 10K: 3x8' a ritmo de carrera",
+   "distance_km": 11,
    "intensity": "CUR",
-   "duration_min": 55,
+   "duration_min": 54,
    "key": true,
    "blocks": [
     {
      "name": "Calentamiento",
-     "text": "10' a {E} (FC <140) + 4 rectas"
+     "text": "12' a {E} (FC <140) + 4 rectas"
     },
     {
      "name": "Principal",
-     "text": "3x8'15\" a {CUR}, recuperando 2' trotando"
+     "text": "3x8' a {CUR}, recuperando 2' trotando"
     },
     {
      "name": "Vuelta a la calma",
      "text": "10' a {E} (FC <140)"
     }
    ],
-   "why": "Acostumbrar el cuerpo y la cabeza al ritmo exacto de la carrera.",
-   "notes": "Clave: ritmo constante, sin cambios. Es un ensayo de la San Silvestre.",
+   "why": "Primera sesión a ritmo de carrera: 24' a 4:00/km para que el cuerpo aprenda el ritmo del sub-40.",
+   "notes": "A 4:00/km, NO más rápido: si salen a 3:50 te vacías y no aprendes el ritmo. La FC debería acabar en 170-178.",
    "steps": [
     {
      "type": "warmup",
-     "intensity": "E",
-     "time_s": 600
+     "time_s": 720,
+     "intensity": "E"
     },
     {
      "type": "repeat",
@@ -2843,8 +2856,8 @@
      "steps": [
       {
        "type": "interval",
-       "intensity": "CUR",
-       "time_s": 495
+       "time_s": 480,
+       "intensity": "CUR"
       },
       {
        "type": "recovery",
@@ -2855,43 +2868,43 @@
     },
     {
      "type": "cooldown",
-     "intensity": "E",
-     "time_s": 600
+     "time_s": 600,
+     "intensity": "E"
     }
    ]
   },
   {
    "date": "2026-12-13",
    "sport": "run",
-   "title": "Tirada larga con final a ritmo M",
-   "distance_km": 15,
+   "title": "Tirada larga suave",
+   "distance_km": 11,
    "intensity": "E",
-   "duration_min": 79,
+   "duration_min": 60,
    "key": false,
    "blocks": [
     {
      "name": "Tirada",
-     "text": "65' a {E} (FC <145)"
-    },
-    {
-     "name": "Final",
-     "text": "14' a {M}"
+     "text": "60' a {E} (FC <140)"
     }
    ],
-   "why": "Resistencia para que el km 8-10 no se haga eterno.",
-   "notes": "",
+   "why": "5' más que la del domingo pasado, toda suave: el día después del específico, nada de ritmo M.",
+   "notes": "Previsión de nieve/hielo: zapatilla con agarre y por FC. Si está muy helado, en cinta.",
    "steps": [
     {
      "type": "interval",
-     "intensity": "E",
-     "time_s": 3900
-    },
-    {
-     "type": "interval",
-     "intensity": "M",
-     "time_s": 840
+     "time_s": 3600,
+     "intensity": "E"
     }
    ]
+  },
+  {
+   "date": "2026-12-13",
+   "sport": "gym",
+   "template": "coreHome2",
+   "focus": "Core",
+   "intensity": null,
+   "notes": "En casa, justo después de correr.",
+   "why": "Core estable = postura y zancada eficientes al final del 10K."
   },
   {
    "date": "2026-12-14",
