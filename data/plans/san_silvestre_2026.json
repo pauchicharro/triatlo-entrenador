@@ -1427,6 +1427,10 @@
   {
    "date": "2026-12-07",
    "summary": "Semana 7-13/12 (específico): con el VDOT nuevo y Garmin en «exigido», se sube a ~38 km (+25 %) en lugar de 45: 4x4'30\" a I, 3x8' a ritmo de carrera (4:00) el sábado, tirada de 60' suave sin final a M; pierna ligera el lunes; rodaje del jueves a 30' (cinta si hay viento); core nivel 2 jueves y domingo."
+  },
+  {
+   "date": "2026-12-13",
+   "summary": "Lluvia en Múnich: la tirada de 60' del domingo se cambia por spinning suave 60' (FC 125-135). Se mantiene el core en casa. La semana siguiente compensa con algún minuto más de carrera suave, sin saltos."
   }
  ],
  "sessions": [
@@ -2875,27 +2879,45 @@
   },
   {
    "date": "2026-12-13",
-   "sport": "run",
-   "title": "Tirada larga suave",
-   "distance_km": 11,
-   "intensity": "E",
+   "sport": "bike",
+   "title": "Spinning suave 60' (lluvia)",
    "duration_min": 60,
-   "key": false,
+   "intensity": "E",
    "blocks": [
     {
-     "name": "Tirada",
-     "text": "60' a {E} (FC <140)"
+     "name": "Clase de spinning",
+     "short": "60' suave, FC 125-135",
+     "text": "60' con poca resistencia, FC 125-135 (en bici la FC va más baja al mismo esfuerzo). Ignora los sprints y las subidas fuertes del monitor."
     }
    ],
-   "why": "5' más que la del domingo pasado, toda suave: el día después del específico, nada de ritmo M.",
-   "notes": "Previsión de nieve/hielo: zapatilla con agarre y por FC. Si está muy helado, en cinta.",
    "steps": [
     {
+     "type": "warmup",
+     "time_s": 600,
+     "hr": [
+      100,
+      125
+     ]
+    },
+    {
      "type": "interval",
-     "time_s": 3600,
-     "intensity": "E"
+     "time_s": 2700,
+     "hr": [
+      120,
+      135
+     ]
+    },
+    {
+     "type": "cooldown",
+     "time_s": 300,
+     "hr": [
+      95,
+      120
+     ]
     }
-   ]
+   ],
+   "why": "Sustituye la tirada por la lluvia: volumen aeróbico sin impacto el día después del específico.",
+   "notes": "Es un rodaje en bici, no una clase intensa: ayer ya hubo ritmo de carrera."
   },
   {
    "date": "2026-12-13",

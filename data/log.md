@@ -25,6 +25,9 @@ Registre cronològic curt d'ajustos i decisions preses en converses amb l'entren
 
 
 
+## 2026-12-13 — Spinning en lloc de tirada
+- Pluja: l'atleta fa spinning en lloc de la tirada de 60'. Planificat com a 60' suaus (FC 125-135, sense sprints). Es perd ~11 km de córrer; la setmana vinent es compensa lleugerament.
+
 ## 2026-12-07 — Nou objectiu: Marnaton Cadaqués
 - L'atleta s'ha inscrit a la Marnaton de Cadaqués, 6,5 km en aigües obertes, dissabte 18/09/2027. Natació en manteniment fins a la marató de Salzburg (23/05) i bloc específic de natació de juny a setembre. Afegit al perfil.
 
