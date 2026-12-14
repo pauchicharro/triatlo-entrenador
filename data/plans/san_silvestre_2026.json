@@ -1313,6 +1313,211 @@
      "note": "Plancha a tope (casi fallo)"
     }
    ]
+  },
+  "homeLower": {
+   "title": "Pierna en casa (sin material)",
+   "focus": "Tren inferior",
+   "duration_min": 30,
+   "blocks": [
+    {
+     "name": "Formato",
+     "short": "3 rondas · 60\" descanso entre rondas",
+     "text": "3 rondas del circuito, 20-30\" entre ejercicios y 60\" entre rondas. Una mochila con libros o botellas sirve de peso. Sin llegar al fallo: que te queden 2-3 repeticiones."
+    },
+    {
+     "name": "Sentadilla búlgara",
+     "short": "10/pierna",
+     "text": "10 por pierna, pie de atrás en una silla o el sofá, bajando en 2\"",
+     "img": [
+      "Split_Squats"
+     ]
+    },
+    {
+     "name": "Peso muerto a una pierna",
+     "short": "10/pierna",
+     "text": "10 por pierna, espalda recta, con la mochila en la mano contraria",
+     "img": [
+      "Romanian_Deadlift"
+     ]
+    },
+    {
+     "name": "Subida a silla o escalón",
+     "short": "10/pierna",
+     "text": "10 por pierna a una silla estable o escalón alto, empujando con el talón",
+     "img": [
+      "Step-up_with_Knee_Raise"
+     ]
+    },
+    {
+     "name": "Puente a una pierna",
+     "short": "12/pierna",
+     "text": "12 por pierna, 2\" arriba apretando glúteo",
+     "img": [
+      "Single_Leg_Glute_Bridge"
+     ]
+    },
+    {
+     "name": "Gemelo excéntrico",
+     "short": "15/pierna",
+     "text": "15 por pierna en un escalón: subes con dos, bajas con una en 3\"",
+     "img": [
+      "Standing_Calf_Raises"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "type": "repeat",
+     "reps": 3,
+     "steps": [
+      {
+       "type": "interval",
+       "exercise": "LUNGE/DUMBBELL_BULGARIAN_SPLIT_SQUAT",
+       "note": "Búlgara 10 x pierna"
+      },
+      {
+       "type": "rest",
+       "time_s": 25
+      },
+      {
+       "type": "interval",
+       "exercise": "DEADLIFT/SINGLE_LEG_ROMANIAN_DEADLIFT_WITH_DUMBBELL",
+       "note": "Peso muerto 1 pierna 10 x pierna"
+      },
+      {
+       "type": "rest",
+       "time_s": 25
+      },
+      {
+       "type": "interval",
+       "exercise": "SQUAT/STEP_UP",
+       "note": "Subida a silla 10 x pierna"
+      },
+      {
+       "type": "rest",
+       "time_s": 25
+      },
+      {
+       "type": "interval",
+       "exercise": "HIP_RAISE/SINGLE_LEG_HIP_RAISE",
+       "note": "Puente 1 pierna 12 x pierna"
+      },
+      {
+       "type": "rest",
+       "time_s": 25
+      },
+      {
+       "type": "interval",
+       "exercise": "CALF_RAISE/SINGLE_LEG_STANDING_CALF_RAISE",
+       "note": "Gemelo excéntrico 15 x pierna"
+      },
+      {
+       "type": "rest",
+       "time_s": 60
+      }
+     ]
+    }
+   ]
+  },
+  "homeUpper": {
+   "title": "Tren superior en casa (sin material)",
+   "focus": "Tren superior",
+   "duration_min": 25,
+   "blocks": [
+    {
+     "name": "Formato",
+     "short": "3 rondas · 60\" descanso entre rondas",
+     "text": "3 rondas, 20-30\" entre ejercicios y 60\" entre rondas. Sin llegar al fallo."
+    },
+    {
+     "name": "Flexiones",
+     "short": "12-15",
+     "text": "12-15; si salen fáciles, con los pies en una silla",
+     "img": [
+      "Pushups",
+      "Push-Ups_With_Feet_Elevated"
+     ]
+    },
+    {
+     "name": "Remo invertido bajo la mesa",
+     "short": "10-12",
+     "text": "10-12 tumbado bajo una mesa robusta, tirando del pecho hacia el borde; o remo con mochila a una mano",
+     "img": [
+      "Inverted_Row"
+     ]
+    },
+    {
+     "name": "Fondos en silla",
+     "short": "12",
+     "text": "12 con las manos en una silla, codos hacia atrás",
+     "img": [
+      "Bench_Dips"
+     ]
+    },
+    {
+     "name": "Core",
+     "short": "dead bug 10/lado · plancha 45\"",
+     "text": "dead bug 10 por lado + plancha frontal 45\"",
+     "img": [
+      "Dead_Bug",
+      "Plank"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "type": "repeat",
+     "reps": 3,
+     "steps": [
+      {
+       "type": "interval",
+       "exercise": "PUSH_UP/PUSH_UP",
+       "note": "Flexiones 12-15"
+      },
+      {
+       "type": "rest",
+       "time_s": 25
+      },
+      {
+       "type": "interval",
+       "exercise": "ROW/INVERTED_ROW",
+       "note": "Remo bajo mesa 10-12"
+      },
+      {
+       "type": "rest",
+       "time_s": 25
+      },
+      {
+       "type": "interval",
+       "exercise": "TRICEPS_EXTENSION/BENCH_DIP",
+       "note": "Fondos en silla 12"
+      },
+      {
+       "type": "rest",
+       "time_s": 25
+      },
+      {
+       "type": "interval",
+       "exercise": "HIP_STABILITY/DEAD_BUG",
+       "note": "Dead bug 10 x lado"
+      },
+      {
+       "type": "rest",
+       "time_s": 15
+      },
+      {
+       "type": "interval",
+       "exercise": "PLANK/PLANK",
+       "note": "Plancha 45\"",
+       "time_s": 45
+      },
+      {
+       "type": "rest",
+       "time_s": 60
+      }
+     ]
+    }
+   ]
   }
  },
  "revisions": [
@@ -1439,6 +1644,10 @@
   {
    "date": "2026-12-14",
    "summary": "Cansancio general y viaje a Barcelona (vuelo miércoles noche): martes rodaje suave 45' en lugar de series; jueves rodaje 35' en Barcelona; viernes 5x4' a I; sábado rodaje 50' + core (y natación/tren superior si hay piscina); domingo específico 2x12'30\" + 4x45\". Se pierde la tirada de 70'."
+  },
+  {
+   "date": "2026-12-14",
+   "summary": "Hoy natación + pierna ligera en el gimnasio (última antes de Barcelona). En Barcelona no hay gimnasio: tren superior y pierna pasan a rutinas en casa sin material (homeUpper/homeLower); la natación queda condicionada a encontrar piscina. San Silvestre: en Barcelona, carrera por confirmar."
   }
  ],
  "sessions": [
@@ -2946,6 +3155,15 @@
    "why": "Mantener la natación para 2027 y sumar volumen aeróbico sin impacto."
   },
   {
+   "date": "2026-12-14",
+   "sport": "gym",
+   "template": "gymLower_light",
+   "focus": "Tren inferior",
+   "intensity": null,
+   "notes": "Después de nadar. Última pierna con gimnasio antes de Barcelona: suave, RPE ≤7, sin pliometría. Si al llegar te notas sin energía, déjalo en la activación y un circuito.",
+   "why": "Mantener la fuerza de piernas: en Barcelona no hay gimnasio y mañana solo toca rodaje suave."
+  },
+  {
    "date": "2026-12-15",
    "sport": "run",
    "title": "Rodaje suave 45'",
@@ -3129,16 +3347,16 @@
    "template": "swimB",
    "intensity": "E",
    "distance_m": 1800,
-   "notes": "Si en Barcelona tienes piscina y gimnasio; si no, sáltalo.",
+   "notes": "Solo si encuentras piscina en Barcelona (25 m); si no, sáltala sin más.",
    "why": "Mantener la natación y sumar volumen aeróbico sin impacto. Mismo sitio que el gimnasio."
   },
   {
    "date": "2026-12-19",
    "sport": "gym",
-   "template": "gymUpper",
+   "template": "homeUpper",
    "focus": "Tren superior",
    "intensity": null,
-   "notes": "Justo después de nadar. Si en Barcelona tienes piscina y gimnasio; si no, sáltalo.",
+   "notes": "En casa, sin material (en Barcelona no hay gimnasio).",
    "why": "Tren superior y core: postura y braceo eficientes al final de carrera, y base para nadar."
   },
   {
@@ -3241,16 +3459,16 @@
    "template": "swimA",
    "intensity": "E",
    "distance_m": 2000,
-   "notes": "",
+   "notes": "Solo si encuentras piscina en Barcelona (25 m); si no, sáltala sin más.",
    "why": "Mantener la natación para 2027 y sumar volumen aeróbico sin impacto."
   },
   {
    "date": "2026-12-21",
    "sport": "gym",
-   "template": "gymLower_light",
+   "template": "homeLower",
    "focus": "Tren inferior",
    "intensity": null,
-   "notes": "",
+   "notes": "En casa, sin material (en Barcelona no hay gimnasio).",
    "why": "Mantener la fuerza sin fatigar: semana de afinar."
   },
   {
@@ -3336,16 +3554,16 @@
    "template": "swimC",
    "intensity": "E",
    "distance_m": 1500,
-   "notes": "Nochebuena, por la mañana. El 25 la piscina estará cerrada.",
+   "notes": "Solo si encuentras piscina en Barcelona (25 m); si no, sáltala sin más.",
    "why": "Mantener la natación y sumar volumen aeróbico sin impacto. Mismo sitio que el gimnasio."
   },
   {
    "date": "2026-12-24",
    "sport": "gym",
-   "template": "gymUpper",
+   "template": "homeUpper",
    "focus": "Tren superior",
    "intensity": null,
-   "notes": "Peso moderado, sin llegar al fallo (semana de afinar).",
+   "notes": "En casa, sin material (en Barcelona no hay gimnasio).",
    "why": "Tren superior y core: postura y braceo eficientes al final de carrera, y base para nadar."
   },
   {
@@ -3449,7 +3667,7 @@
    "template": "swimC",
    "intensity": "E",
    "distance_m": 1500,
-   "notes": "Sin gimnasio esta semana.",
+   "notes": "Solo si encuentras piscina en Barcelona (25 m); si no, sáltala sin más.",
    "why": "Mantener la natación para 2027 y sumar volumen aeróbico sin impacto."
   },
   {
