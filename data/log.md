@@ -25,6 +25,10 @@ Registre cronològic curt d'ajustos i decisions preses en converses amb l'entren
 
 
 
+## 2026-12-14 — Cansament general i viatge a Barcelona
+- Cansament general (no de cames); vol a Barcelona dimecres a la nit, s'hi queda fins a principis de gener. Dilluns només natació; dimarts rodatge 45' en lloc de sèries; dimecres descans + vol; dijous 35' a BCN; divendres 5x4' a {I}; dissabte 50' suaus + core (+ natació/tren superior si hi ha piscina); diumenge específic 2x12'30" a {CUR} + 4x45" a {R}. Es perd la tirada de 70'.
+- Pendent: confirmar si la San Silvestre és a Barcelona (Cursa dels Nassos) o a Múnic, i si tindrà piscina/gimnàs a BCN.
+
 ## 2026-12-14 — Setmana 14-20/12 (pic)
 - Setmana anterior: 3/3 sessions clau bé (4x4'30" a 3:47 de mitjana, específic 3x8' a 3:59), natació 2/2, gimnàs 2/2; la tirada de diumenge es va canviar per spinning suau (pluja). 25 km de córrer. Recuperació: VFC 104 (mitjana 86), son 7,8 h.
 - L'atleta es nota cansat: es suavitza el pic. Dilluns cama lleugera, 5x4' a {I} (no 6x4'), dijous 35' + 4 rectes, dissabte es manté l'específic 2x12'30" a {CUR} + 4x45" a {R}, diumenge 70' suaus (no 85'). ~37 km. Core nivell 3 dijous i diumenge.

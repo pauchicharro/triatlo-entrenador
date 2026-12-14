@@ -1435,6 +1435,10 @@
   {
    "date": "2026-12-14",
    "summary": "Semana 14-20/12 (pico): el atleta se nota cansado aunque la VFC y el sueño están bien; se suaviza: pierna ligera el lunes, 5x4' en vez de 6x4', rodaje del jueves 35', tirada 70' en vez de 85' (55' la última). Se mantiene el específico 2x12'30\" + 4x45\" del sábado. Core nivel 3 jueves y domingo."
+  },
+  {
+   "date": "2026-12-14",
+   "summary": "Cansancio general y viaje a Barcelona (vuelo miércoles noche): martes rodaje suave 45' en lugar de series; jueves rodaje 35' en Barcelona; viernes 5x4' a I; sábado rodaje 50' + core (y natación/tren superior si hay piscina); domingo específico 2x12'30\" + 4x45\". Se pierde la tirada de 70'."
   }
  ],
  "sessions": [
@@ -2942,16 +2946,92 @@
    "why": "Mantener la natación para 2027 y sumar volumen aeróbico sin impacto."
   },
   {
-   "date": "2026-12-14",
-   "sport": "gym",
-   "template": "gymLower_light",
-   "focus": "Tren inferior",
-   "intensity": null,
-   "notes": "Mañana hay series y hoy te notas cansado: pierna suave, RPE ≤7, sin pliometría. Si estás muy cansado, solo natación.",
-   "why": "Mantener la fuerza sin llegar cargado a las series."
+   "date": "2026-12-15",
+   "sport": "run",
+   "title": "Rodaje suave 45'",
+   "distance_km": 8.3,
+   "intensity": "E",
+   "duration_min": 45,
+   "key": false,
+   "blocks": [
+    {
+     "name": "Rodaje",
+     "text": "45' a {E} (FC <140)"
+    }
+   ],
+   "why": "Cansancio general: hoy volumen suave en lugar de series; las series pasan al viernes en Barcelona.",
+   "notes": "Suave de verdad: 5:30-5:40/km. Lluvia débil prevista: chubasquero fino.",
+   "steps": [
+    {
+     "type": "interval",
+     "time_s": 2700,
+     "intensity": "E"
+    }
+   ]
   },
   {
-   "date": "2026-12-15",
+   "date": "2026-12-16",
+   "sport": "rest",
+   "title": "Descanso",
+   "intensity": null,
+   "blocks": [],
+   "notes": "Descanso completo. Vuelo a Barcelona por la noche."
+  },
+  {
+   "date": "2026-12-17",
+   "sport": "run",
+   "title": "Rodaje suave + rectas",
+   "distance_km": 7.5,
+   "intensity": "E",
+   "duration_min": 41,
+   "key": false,
+   "blocks": [
+    {
+     "name": "Rodaje",
+     "text": "35' a {E} (FC <140)"
+    },
+    {
+     "name": "Rectas",
+     "text": "4 rectas de 20 s, progresivas hasta ritmo {R}, recuperando 40 s andando (técnica: zancada suelta, cadencia alta)"
+    }
+   ],
+   "why": "Construye base aeróbica y economía sin acumular fatiga. Las rectas activan la velocidad sin coste.",
+   "notes": "Primer día en Barcelona, después del vuelo: suelta las piernas. Suave de verdad.",
+   "steps": [
+    {
+     "type": "interval",
+     "time_s": 2100,
+     "intensity": "E"
+    },
+    {
+     "type": "repeat",
+     "reps": 4,
+     "steps": [
+      {
+       "type": "interval",
+       "time_s": 20,
+       "note": "Recta progresiva"
+      },
+      {
+       "type": "recovery",
+       "time_s": 40,
+       "note": "Trote o andando"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-17",
+   "sport": "gym",
+   "template": "coreHome3",
+   "focus": "Core",
+   "intensity": null,
+   "notes": "En casa, justo después de correr.",
+   "why": "Core estable = postura y zancada eficientes al final del 10K."
+  },
+  {
+   "date": "2026-12-18",
    "sport": "run",
    "title": "Intervalos: 5x4'",
    "distance_km": 11,
@@ -2973,7 +3053,7 @@
     }
    ],
    "why": "Último bloque de VO2máx: 20' a ritmo I (el 8/12 fueron 18').",
-   "notes": "3:43-3:49/km. Primera serie a 3:48, no a 3:39 como la semana pasada. Recuperaciones trotando. Si mañana sigues muy cansado, haz 4x4'.",
+   "notes": "En Barcelona. 3:43-3:49/km, primera serie a 3:48. Recuperaciones trotando.",
    "steps": [
     {
      "type": "warmup",
@@ -3020,59 +3100,49 @@
    ]
   },
   {
-   "date": "2026-12-16",
-   "sport": "rest",
-   "title": "Descanso",
-   "intensity": null,
-   "blocks": [],
-   "notes": "Descanso completo. Si te apetece, 20' de movilidad o paseo."
-  },
-  {
-   "date": "2026-12-17",
+   "date": "2026-12-19",
    "sport": "run",
-   "title": "Rodaje suave + rectas",
-   "distance_km": 7.5,
+   "title": "Rodaje suave 50'",
+   "distance_km": 9.2,
    "intensity": "E",
-   "duration_min": 41,
+   "duration_min": 50,
    "key": false,
    "blocks": [
     {
      "name": "Rodaje",
-     "text": "35' a {E} (FC <140)"
-    },
-    {
-     "name": "Rectas",
-     "text": "4 rectas de 20 s, progresivas hasta ritmo {R}, recuperando 40 s andando (técnica: zancada suelta, cadencia alta)"
+     "text": "50' a {E} (FC <140)"
     }
    ],
-   "why": "Construye base aeróbica y economía sin acumular fatiga. Las rectas activan la velocidad sin coste.",
-   "notes": "",
+   "why": "Volumen suave entre las dos sesiones clave.",
+   "notes": "Muy suave: mañana es el específico.",
    "steps": [
     {
      "type": "interval",
-     "time_s": 2100,
+     "time_s": 3000,
      "intensity": "E"
-    },
-    {
-     "type": "repeat",
-     "reps": 4,
-     "steps": [
-      {
-       "type": "interval",
-       "time_s": 20,
-       "note": "Recta progresiva"
-      },
-      {
-       "type": "recovery",
-       "time_s": 40,
-       "note": "Trote o andando"
-      }
-     ]
     }
    ]
   },
   {
-   "date": "2026-12-17",
+   "date": "2026-12-19",
+   "sport": "swim",
+   "template": "swimB",
+   "intensity": "E",
+   "distance_m": 1800,
+   "notes": "Si en Barcelona tienes piscina y gimnasio; si no, sáltalo.",
+   "why": "Mantener la natación y sumar volumen aeróbico sin impacto. Mismo sitio que el gimnasio."
+  },
+  {
+   "date": "2026-12-19",
+   "sport": "gym",
+   "template": "gymUpper",
+   "focus": "Tren superior",
+   "intensity": null,
+   "notes": "Justo después de nadar. Si en Barcelona tienes piscina y gimnasio; si no, sáltalo.",
+   "why": "Tren superior y core: postura y braceo eficientes al final de carrera, y base para nadar."
+  },
+  {
+   "date": "2026-12-19",
    "sport": "gym",
    "template": "coreHome3",
    "focus": "Core",
@@ -3081,25 +3151,7 @@
    "why": "Core estable = postura y zancada eficientes al final del 10K."
   },
   {
-   "date": "2026-12-18",
-   "sport": "swim",
-   "template": "swimB",
-   "intensity": "E",
-   "distance_m": 1800,
-   "notes": "",
-   "why": "Mantener la natación y sumar volumen aeróbico sin impacto. Mismo sitio que el gimnasio."
-  },
-  {
-   "date": "2026-12-18",
-   "sport": "gym",
-   "template": "gymUpper",
-   "focus": "Tren superior",
-   "intensity": null,
-   "notes": "Justo después de nadar.",
-   "why": "Tren superior y core: postura y braceo eficientes al final de carrera, y base para nadar."
-  },
-  {
-   "date": "2026-12-19",
+   "date": "2026-12-20",
    "sport": "run",
    "title": "Específico 10K: 2x12'30\" + rápidos",
    "distance_km": 11,
@@ -3121,12 +3173,12 @@
     }
    ],
    "why": "6 km a ritmo de carrera: si salen cómodos, el objetivo es realista.",
-   "notes": "",
+   "notes": "En Barcelona.",
    "steps": [
     {
      "type": "warmup",
-     "intensity": "E",
-     "time_s": 600
+     "time_s": 600,
+     "intensity": "E"
     },
     {
      "type": "repeat",
@@ -3150,8 +3202,8 @@
      "steps": [
       {
        "type": "interval",
-       "intensity": "CUR",
-       "time_s": 750
+       "time_s": 750,
+       "intensity": "CUR"
       },
       {
        "type": "recovery",
@@ -3166,55 +3218,22 @@
      "steps": [
       {
        "type": "interval",
-       "intensity": "R",
-       "time_s": 45
+       "time_s": 45,
+       "intensity": "R"
       },
       {
        "type": "recovery",
-       "note": "Trote",
-       "time_s": 70
+       "time_s": 70,
+       "note": "Trote"
       }
      ]
     },
     {
      "type": "cooldown",
-     "intensity": "E",
-     "time_s": 600
-    }
-   ]
-  },
-  {
-   "date": "2026-12-20",
-   "sport": "run",
-   "title": "Tirada larga suave",
-   "distance_km": 12.5,
-   "intensity": "E",
-   "duration_min": 70,
-   "key": false,
-   "blocks": [
-    {
-     "name": "Tirada",
-     "text": "70' a {E} (FC <140)"
-    }
-   ],
-   "why": "La tirada más larga del bloque, toda suave: 15' más que la última (55' el 6/12).",
-   "notes": "5:30-5:40/km. Si hay hielo, por pulsaciones o en cinta.",
-   "steps": [
-    {
-     "type": "interval",
-     "time_s": 4200,
+     "time_s": 600,
      "intensity": "E"
     }
    ]
-  },
-  {
-   "date": "2026-12-20",
-   "sport": "gym",
-   "template": "coreHome3",
-   "focus": "Core",
-   "intensity": null,
-   "notes": "En casa, justo después de correr.",
-   "why": "Core estable = postura y zancada eficientes al final del 10K."
   },
   {
    "date": "2026-12-21",
