@@ -146,7 +146,7 @@ def _recovery_html(today):
             + rows + "</table>")
 
 
-def build_html(today=None):
+def build_html_old(today=None):
     today = today or date.today()
     aid = db.all_athletes()[0]["id"]
     plan = db.active_plan(aid)
@@ -209,6 +209,88 @@ def build_html(today=None):
 <p class="muted small">Actualizado {updated} desde el Mac. Para cambiar algo, escribe al entrenador.</p>"""
 
 
+# ------------------------------------------------- versión con la estética de la app del Mac
+
+import re  # noqa: E402
+
+_NAV_RE = re.compile(r'<div class="topnav">.*?📱</a></div>', re.S)
+
+
+def _body(html):
+    """Cuerpo de una página de la app sin la barra de navegación."""
+    b = html.split("<body>", 1)[1].rsplit("</body>", 1)[0]
+    return _NAV_RE.sub("", b)
+
+
+def _links(html, act_day):
+    """Enlaces de la app del Mac → vistas internas de esta página."""
+    html = re.sub(r'href="/plan/sesion/(\d+)"', r'href="#s-\1"', html)
+    html = re.sub(r'href="/dia/([\d-]+)"', r'href="#d-\1"', html)
+    html = re.sub(r'href="/activity/(\d+)"', lambda m: f'href="#d-{act_day.get(int(m.group(1)), "")}"', html)
+    html = re.sub(r'href="/plan\?w=(\d+)"', r'href="#w-\1"', html)
+    html = html.replace('href="/plan"', 'href="#semana"').replace('href="/prevision"', 'href="#semana"')
+    html = html.replace('href="/perfil"', 'href="#perfil"').replace('href="/ritmos"', 'href="#perfil"')
+    html = html.replace('href="/"', 'href="#home"').replace('href="javascript:history.back()"', 'href="#home"')
+    html = html.replace('src="/ex/', 'src="../ex/')
+    html = re.sub(r'<p class="foot">.*?</p>', "", html, flags=re.S)
+    return html
+
+
+def build_html(today=None):
+    today = today or date.today()
+    athlete = db.all_athletes()[0]
+    aid = athlete["id"]
+    plan = db.active_plan(aid)
+    pz = plan_tool.current_paces(aid)
+    rows = db.plan_sessions(plan["id"])
+    weeks = views._plan_weeks(rows)
+    cur = next((i for i, (m, su, _) in enumerate(weeks) if m <= today <= su), 0)
+    first_week = max(0, cur - 1)
+    acts = db.activities_between(aid, (today - timedelta(days=21)).isoformat(), (today + timedelta(days=1)).isoformat())
+    act_day = {a["id"]: (a["start_date_local"] or "")[:10] for a in acts}
+    status = views.match_sessions(rows, db.activities_between(aid, rows[0]["date"], rows[-1]["date"]), today)
+
+    # Home: objetivo, perfil, gráfico, comentario del entrenador, hoy y mañana (elegidos en el móvil)
+    g = db.active_goal(aid)
+    blocks = ""
+    for d_iso in sorted({r["date"] for r in rows if r["date"] >= (today - timedelta(days=1)).isoformat()}):
+        items = "".join(views.session_row(r, json.loads(r["session"]), pz, status[r["id"]] if status[r["id"]][0] != "todo" else None,
+                                          f'/plan/sesion/{r["id"]}') for r in rows if r["date"] == d_iso)
+        blocks += f'<div class="dayblk" data-d="{d_iso}" hidden><div class="sh"><span class="dl"></span></div><div class="list">{items}</div></div>'
+    home = f"""<div class="eyebrow" id="hdate"></div><h1>{escape(g["name"]) if g else "Home"}</h1>
+{views.goal_stats(aid, today)}{views.profile_card(athlete, today)}{views.volume_chart(aid, today)}{views.feedback_card(aid, today)}
+{blocks}<p class="muted nohoy" hidden>Nada planificado para hoy.</p>"""
+    views_html = f'<section class="view" id="v-home">{_links(home, act_day)}</section>'
+
+    # Semana: una vista por semana (desde la anterior a la actual hasta la carrera)
+    for i in range(first_week, len(weeks)):
+        monday, sunday, _ = weeks[i]
+        w = _body(views.plan_page(aid, today, week=i + 1))
+        views_html += f'<section class="view week" id="v-w-{i + 1}" data-from="{monday.isoformat()}" data-to="{sunday.isoformat()}" hidden>{_links(w, act_day)}</section>'
+
+    # Detalle de cada sesión y de cada día
+    for r in rows:
+        if r["date"] < weeks[first_week][0].isoformat():
+            continue
+        html = views.session_page(aid, r["id"], today)
+        if html:
+            views_html += f'<section class="view" id="v-s-{r["id"]}" hidden>{_links(_body(html), act_day)}</section>'
+    d0 = min(today - timedelta(days=21), weeks[first_week][0])
+    d = d0
+    while d.isoformat() <= rows[-1]["date"]:
+        views_html += f'<section class="view" id="v-d-{d.isoformat()}" hidden>{_links(_body(views.day_page(aid, d.isoformat(), today)), act_day)}</section>'
+        d += timedelta(days=1)
+
+    # Perfil
+    views_html += f'<section class="view" id="v-perfil" hidden>{_links(_body(views.profile_page(athlete, today)), act_day)}</section>'
+
+    nav = ('<div class="topnav"><div class="seg" id="mnav"><a href="#home" data-k="home">Home</a>'
+           '<a href="#semana" data-k="semana">Semana</a><a href="#perfil" data-k="perfil">Perfil</a></div></div>')
+    updated = datetime.now().strftime("%d/%m %H:%M")
+    return f"""{nav}{views_html}
+<p class="muted small">Actualizado {updated} desde el Mac. Para cambiar algo, escribe al entrenador.</p>"""
+
+
 CSS_EXTRA = """
 .tabs{position:sticky;top:0;z-index:3;display:flex;gap:.9rem;overflow-x:auto;background:var(--page);padding:.5rem 0;border-bottom:1px solid var(--grid);margin-bottom:.6rem}
 .tabs a{text-decoration:none;color:var(--ink2);white-space:nowrap;font-size:.92rem}
@@ -239,13 +321,32 @@ async function unlock(pw, remember){
     const key = await crypto.subtle.deriveKey({name:'PBKDF2', salt:b64(D.salt), iterations:D.iter, hash:'SHA-256'},
                                               base, {name:'AES-GCM', length:256}, false, ['decrypt']);
     const pt = await crypto.subtle.decrypt({name:'AES-GCM', iv:b64(D.iv)}, key, b64(D.ct));
-    document.getElementById('app').innerHTML = new TextDecoder().decode(pt);
-    localize();
+    const app = document.getElementById('app');
+    app.innerHTML = new TextDecoder().decode(pt);
+    app.querySelectorAll('script').forEach(s => { const n = document.createElement('script'); n.textContent = s.textContent; s.replaceWith(n); });
+    localize(); route(); addEventListener('hashchange', route);
     document.getElementById('lock').style.display = 'none';
     if (remember) try{ localStorage.setItem('k', pw) }catch(e){}
     if (location.hash.startsWith('#k=')) history.replaceState(null, '', location.pathname);
     return true;
   }catch(e){ return false; }
+}
+function route(){
+  const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  let h = location.hash.slice(1);
+  if (!h || h.startsWith('k=')) h = 'home';
+  if (h === 'semana'){
+    const t0 = iso(new Date());
+    const w = [...document.querySelectorAll('section.week')].find(s => s.dataset.from <= t0 && t0 <= s.dataset.to)
+           || document.querySelector('section.week');
+    h = w ? w.id.slice(2) : 'home';
+  }
+  let el = document.getElementById('v-' + h);
+  if (!el){ el = document.getElementById('v-home'); h = 'home'; }
+  document.querySelectorAll('section.view').forEach(s => s.hidden = s !== el);
+  const k = h === 'home' ? 'home' : h === 'perfil' ? 'perfil' : 'semana';
+  document.querySelectorAll('#mnav a').forEach(a => a.classList.toggle('on', a.dataset.k === k));
+  scrollTo(0, 0);
 }
 function localize(){
   const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
@@ -261,6 +362,9 @@ function localize(){
     const cur = w.dataset.from <= t0 && t0 <= w.dataset.to; if (cur) w.open = true;
     const n = w.querySelector('.now'); if (n) n.textContent = cur ? ' · ESTA' : '';
   });
+  document.querySelectorAll('.dayc').forEach(c => { const a = c.querySelector('a.dh'); if (a) c.classList.toggle('today', a.getAttribute('href') === '#d-' + t0); });
+  const hd = document.getElementById('hdate');
+  if (hd) hd.textContent = now.toLocaleDateString('es-ES', {weekday:'long', day:'numeric', month:'long'});
   const dl = document.querySelector('.dleft');
   if (dl){ const r = new Date(dl.dataset.race + 'T00:00:00'); const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     dl.textContent = Math.round((r - today) / 864e5) + ' días'; }
