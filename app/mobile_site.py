@@ -161,16 +161,17 @@ def build_html(today=None):
     # Cabecera
     days_left = (date.fromisoformat(g["race_date"]) - today).days
     pred = P.fmt_time(P.predict_time(v["vdot"], g["distance_m"]))
-    head = (f'<p class="ink2">{escape(g["name"])} · <b>{days_left} días</b> · objetivo '
+    head = (f'<p class="ink2">{escape(g["name"])} · <b class="dleft" data-race="{g["race_date"]}">{days_left} días</b> · objetivo '
             f'<b>{P.fmt_time(g["target_time_s"]) if g["target_time_s"] else "–"}</b> · predicción <b>{pred}</b> (VDOT {v["vdot"]:.1f})</p>')
 
-    # Hoy y mañana
+    # Hoy y mañana: se generan todos los días desde ayer y el móvil enseña los suyos con su fecha local
+    # (así la página sigue bien aunque el Mac lleve días sin actualizarla)
     hoy = ""
-    for label, d in (("Hoy", today), ("Mañana", today + timedelta(days=1))):
-        ds = [r for r in rows if r["date"] == d.isoformat()]
-        if ds:
-            hoy += (f'<h3>{label} · {views.DAYS_ES[d.weekday()]} {d.day}/{d.month}</h3>'
-                    + "".join(_session_html(r, json.loads(r["session"]), pz, status[r["id"]], open_=True) for r in ds))
+    for d_iso in sorted({r["date"] for r in rows if r["date"] >= (today - timedelta(days=1)).isoformat()}):
+        d = date.fromisoformat(d_iso)
+        ds = [r for r in rows if r["date"] == d_iso]
+        hoy += (f'<div class="dayblk" data-d="{d_iso}" hidden><h3><span class="dl"></span> · {views.DAYS_ES[d.weekday()]} {d.day}/{d.month}</h3>'
+                + "".join(_session_html(r, json.loads(r["session"]), pz, status[r["id"]], open_=True) for r in ds) + "</div>")
 
     # Esta semana (y navegación a las demás)
     cur = next((i for i, (m, su, _) in enumerate(weeks) if m <= today <= su), 0)
@@ -184,11 +185,11 @@ def build_html(today=None):
             d = monday + timedelta(days=k)
             ds = [r for r in wk if r["date"] == d.isoformat()]
             if ds:
-                days += (f'<div class="day{" today" if d == today else ""}"><div class="d">{views.DAYS_ES[k]} {d.day}/{d.month}</div><div>'
+                days += (f'<div class="day" data-d="{d.isoformat()}"><div class="d">{views.DAYS_ES[k]} {d.day}/{d.month}</div><div>'
                          + "".join(_session_html(r, json.loads(r["session"]), pz, status[r["id"]]) for r in ds) + "</div></div>")
         phase = views._phase(pj, monday, sunday)
-        week_html += (f'<details class="week"{" open" if i == cur else ""}><summary><b>Semana {i + 1}</b> · {monday.day}/{monday.month}–{sunday.day}/{sunday.month} '
-                      f'<span class="muted">· {escape(phase)} · ≈{km:g} km</span>{" · <b>ESTA</b>" if i == cur else ""}</summary>{days}</details>')
+        week_html += (f'<details class="week" data-from="{monday.isoformat()}" data-to="{sunday.isoformat()}"><summary><b>Semana {i + 1}</b> · {monday.day}/{monday.month}–{sunday.day}/{sunday.month} '
+                      f'<span class="muted">· {escape(phase)} · ≈{km:g} km</span><b class="now"></b></summary>{days}</details>')
 
     acts = "".join(_activity_html(a) for a in reversed(acts_all)) or "<p class='muted'>Sin entrenos recientes.</p>"
     rit = "".join(f"<tr><td><b>{c}</b> {pz[c]['name']}</td><td>{pz[c]['text']}</td><td class='muted'>FC {pz[c]['hr']}</td></tr>"
@@ -199,7 +200,7 @@ def build_html(today=None):
 
     return f"""{head}
 <nav class="tabs"><a href="#hoy">Hoy</a><a href="#semana">Semana</a><a href="#entrenos">Entrenos</a><a href="#recup">Recuperación</a><a href="#ritmos">Ritmos</a></nav>
-<section id="hoy">{hoy or '<p class="muted">Nada planificado.</p>'}</section>
+<section id="hoy">{hoy}<p class="muted nohoy" hidden>Nada planificado para hoy.</p></section>
 <section id="semana"><h2>Plan</h2>{week_html}
 <h3>Últimas adaptaciones</h3><ul class="ink2 small">{revs}</ul></section>
 <section id="entrenos"><h2>Entrenos (21 días)</h2>{acts}</section>
@@ -239,11 +240,30 @@ async function unlock(pw, remember){
                                               base, {name:'AES-GCM', length:256}, false, ['decrypt']);
     const pt = await crypto.subtle.decrypt({name:'AES-GCM', iv:b64(D.iv)}, key, b64(D.ct));
     document.getElementById('app').innerHTML = new TextDecoder().decode(pt);
+    localize();
     document.getElementById('lock').style.display = 'none';
     if (remember) try{ localStorage.setItem('k', pw) }catch(e){}
     if (location.hash.startsWith('#k=')) history.replaceState(null, '', location.pathname);
     return true;
   }catch(e){ return false; }
+}
+function localize(){
+  const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const now = new Date(), t0 = iso(now), t1 = iso(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1));
+  let shown = 0;
+  document.querySelectorAll('.dayblk').forEach(b => {
+    const lab = b.dataset.d === t0 ? 'Hoy' : b.dataset.d === t1 ? 'Mañana' : null;
+    b.hidden = !lab; if (lab){ b.querySelector('.dl').textContent = lab; shown++; }
+  });
+  const nh = document.querySelector('.nohoy'); if (nh) nh.hidden = shown > 0;
+  document.querySelectorAll('.day[data-d]').forEach(d => d.classList.toggle('today', d.dataset.d === t0));
+  document.querySelectorAll('details.week').forEach(w => {
+    const cur = w.dataset.from <= t0 && t0 <= w.dataset.to; if (cur) w.open = true;
+    const n = w.querySelector('.now'); if (n) n.textContent = cur ? ' · ESTA' : '';
+  });
+  const dl = document.querySelector('.dleft');
+  if (dl){ const r = new Date(dl.dataset.race + 'T00:00:00'); const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    dl.textContent = Math.round((r - today) / 864e5) + ' días'; }
 }
 (async () => {
   const fromHash = location.hash.startsWith('#k=') ? decodeURIComponent(location.hash.slice(3)) : null;
