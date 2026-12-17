@@ -25,6 +25,9 @@ Registre cronològic curt d'ajustos i decisions preses en converses amb l'entren
 
 
 
+## 2026-12-17 — Ja a Barcelona
+- Dimarts rodatge 44' (FC 137) bé. Dimecres, dia de descans, va fer bici 2h10 (59 km, FC 139) abans del vol. Dijous passa a descans complet (es treu el rodatge de 35' i el core) per arribar fresc al 5x4' de divendres. VFC 93 (equilibrada), son 6,4 h.
+
 ## 2026-12-14 — Cansament general i viatge a Barcelona
 - Cansament general (no de cames); vol a Barcelona dimecres a la nit, s'hi queda fins a principis de gener. Dilluns només natació; dimarts rodatge 45' en lloc de sèries; dimecres descans + vol; dijous 35' a BCN; divendres 5x4' a {I}; dissabte 50' suaus + core (+ natació/tren superior si hi ha piscina); diumenge específic 2x12'30" a {CUR} + 4x45" a {R}. Es perd la tirada de 70'.
 - La San Silvestre la correrà a Barcelona (cursa per confirmar). A BCN no té gimnàs: força a casa sense material (plantilles homeUpper/homeLower); natació només si troba piscina. Dilluns 14 sí cama lleugera al gimnàs (l'última abans de marxar).

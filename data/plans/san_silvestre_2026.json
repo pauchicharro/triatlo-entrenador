@@ -1648,6 +1648,10 @@
   {
    "date": "2026-12-14",
    "summary": "Hoy natación + pierna ligera en el gimnasio (última antes de Barcelona). En Barcelona no hay gimnasio: tren superior y pierna pasan a rutinas en casa sin material (homeUpper/homeLower); la natación queda condicionada a encontrar piscina. San Silvestre: en Barcelona, carrera por confirmar."
+  },
+  {
+   "date": "2026-12-17",
+   "summary": "El miércoles (descanso) se hizo bici de 2h10; el descanso pasa al jueves 17 (se quita el rodaje de 35' y el core) para llegar frescos a las series del viernes en Barcelona."
   }
  ],
  "sessions": [
@@ -3193,60 +3197,15 @@
    "title": "Descanso",
    "intensity": null,
    "blocks": [],
-   "notes": "Descanso completo. Vuelo a Barcelona por la noche."
+   "notes": "Era descanso; se hizo bici 2h10 (59 km, FC 139). El descanso pasa al jueves."
   },
   {
    "date": "2026-12-17",
-   "sport": "run",
-   "title": "Rodaje suave + rectas",
-   "distance_km": 7.5,
-   "intensity": "E",
-   "duration_min": 41,
-   "key": false,
-   "blocks": [
-    {
-     "name": "Rodaje",
-     "text": "35' a {E} (FC <140)"
-    },
-    {
-     "name": "Rectas",
-     "text": "4 rectas de 20 s, progresivas hasta ritmo {R}, recuperando 40 s andando (técnica: zancada suelta, cadencia alta)"
-    }
-   ],
-   "why": "Construye base aeróbica y economía sin acumular fatiga. Las rectas activan la velocidad sin coste.",
-   "notes": "Primer día en Barcelona, después del vuelo: suelta las piernas. Suave de verdad.",
-   "steps": [
-    {
-     "type": "interval",
-     "time_s": 2100,
-     "intensity": "E"
-    },
-    {
-     "type": "repeat",
-     "reps": 4,
-     "steps": [
-      {
-       "type": "interval",
-       "time_s": 20,
-       "note": "Recta progresiva"
-      },
-      {
-       "type": "recovery",
-       "time_s": 40,
-       "note": "Trote o andando"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "date": "2026-12-17",
-   "sport": "gym",
-   "template": "coreHome3",
-   "focus": "Core",
+   "sport": "rest",
+   "title": "Descanso",
    "intensity": null,
-   "notes": "En casa, justo después de correr.",
-   "why": "Core estable = postura y zancada eficientes al final del 10K."
+   "blocks": [],
+   "notes": "El miércoles hiciste 2h10 de bici (59 km) en lugar de descansar, y hoy vienes de viajar: hoy descanso completo para llegar fresco a las series de mañana. Si te apetece, 15' de movilidad."
   },
   {
    "date": "2026-12-18",
