@@ -25,6 +25,9 @@ Registre cronològic curt d'ajustos i decisions preses en converses amb l'entren
 
 
 
+## 2026-12-18 — Escalfament més llarg
+- 5x4' de divendres amb 20' d'escalfament (va corrent a trobar un amic). La resta igual.
+
 ## 2026-12-17 — Ja a Barcelona
 - Dimarts rodatge 44' (FC 137) bé. Dimecres, dia de descans, va fer bici 2h10 (59 km, FC 139) abans del vol. Dijous passa a descans complet (es treu el rodatge de 35' i el core) per arribar fresc al 5x4' de divendres. VFC 93 (equilibrada), son 6,4 h.
 

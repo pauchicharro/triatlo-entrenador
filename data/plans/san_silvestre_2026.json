@@ -1652,6 +1652,10 @@
   {
    "date": "2026-12-17",
    "summary": "El miércoles (descanso) se hizo bici de 2h10; el descanso pasa al jueves 17 (se quita el rodaje de 35' y el core) para llegar frescos a las series del viernes en Barcelona."
+  },
+  {
+   "date": "2026-12-18",
+   "summary": "Viernes 18: calentamiento de 20' en lugar de 12' (va corriendo a buscar a un amigo); resto igual."
   }
  ],
  "sessions": [
@@ -3211,14 +3215,14 @@
    "date": "2026-12-18",
    "sport": "run",
    "title": "Intervalos: 5x4'",
-   "distance_km": 11,
+   "distance_km": 12.5,
    "intensity": "I",
-   "duration_min": 55,
+   "duration_min": 63,
    "key": true,
    "blocks": [
     {
      "name": "Calentamiento",
-     "text": "12' a {E} (FC <140) + 4 rectas"
+     "text": "20' a {E} (FC <140) + 4 rectas"
     },
     {
      "name": "Principal",
@@ -3230,11 +3234,11 @@
     }
    ],
    "why": "Último bloque de VO2máx: 20' a ritmo I (el 8/12 fueron 18').",
-   "notes": "En Barcelona. 3:43-3:49/km, primera serie a 3:48. Recuperaciones trotando.",
+   "notes": "En Barcelona. 3:43-3:49/km, primera serie a 3:48. Recuperaciones trotando. Calentamiento de 20' (vas corriendo hasta donde quedas con tu amigo): muy suave, que no se convierta en un rodaje rápido.",
    "steps": [
     {
      "type": "warmup",
-     "time_s": 720,
+     "time_s": 1200,
      "intensity": "E"
     },
     {
