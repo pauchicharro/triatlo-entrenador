@@ -1,4 +1,4 @@
-# Pla d'entrenament — San Silvestre 10K (10km, 2026-12-31)
+# Pla d'entrenament — Cursa dels Nassos 10K (10km, 2026-12-31)
 
 _Generat automàticament des de `data/plans/*.json` (`app/plan_tool.py`). No editar a mà: edita el JSON i regenera._
 
@@ -25,7 +25,7 @@ Objectiu: **40:00**. Bloque de 8 semanas centrado en correr (4 días/semana). Na
 | Construcción | 2026-11-23 → 2026-11-29 | Más volumen de calidad (umbral e intervalos largos) |
 | Descarga + re-test | 2026-11-30 → 2026-12-06 | Asimilar y volver a medir (test 5K) |
 | Específico | 2026-12-07 → 2026-12-20 | Ritmo de carrera y VO2máx; pico de carga |
-| Afinar + carrera | 2026-12-21 → 2026-12-31 | Bajar volumen, mantener intensidad, llegar fresco |
+| Afinar + Cursa dels Nassos | 2026-12-21 → 2026-12-31 | Bajar volumen, mantener intensidad, llegar fresco |
 
 ## Setmana 1 (2/11 - 8/11) — Vuelta + test
 
@@ -110,23 +110,23 @@ Objectiu: **40:00**. Bloque de 8 semanas centrado en correr (4 días/semana). Na
 | Dissabte 19/12 | **Córrer 50min** — Rodaje suave 50'. Rodaje: 50' a 4:58-5:28/km (FC <140). + **Natació 1800m** — Natación técnica. Calentamiento: 300 m crol suave respirando cada 3. Técnica: 8x50 m con aletas alternando sculling delante (25 m) y 6-3-6 (25 m), salida 1'15". Pull: 4x150 m con pull buoy + palas, ritmo cómodo y brazada larga, salida 2'50". Progresivos: 4x50 m crol del 1 al 4 cada vez más rápido, salida 1'00". Vuelta a la calma: 300 m suave combinando estilos. + **Gimnàs 25min** — Tren superior en casa (sin material) (Tren superior). Formato: 3 rondas, 20-30" entre ejercicios y 60" entre rondas. Sin llegar al fallo. Flexiones: 12-15; si salen fáciles, con los pies en una silla. Remo invertido bajo la mesa: 10-12 tumbado bajo una mesa robusta, tirando del pecho hacia el borde; o remo con mochila a una mano. Fondos en silla: 12 con las manos en una silla, codos hacia atrás. Core: dead bug 10 por lado + plancha frontal 45". |
 | Diumenge 20/12 | **Córrer 63min** — Específico 10K: 2x12'30" + rápidos. Calentamiento: 10' a 4:58-5:28/km (FC <140) + 4 rectas. Principal: 2x12'30" a 4:00/km, recuperando 3' trotando, y 4x45" a 3:30-3:35/km, recuperando 1'10" trote. Vuelta a la calma: 10' a 4:58-5:28/km (FC <140). |
 
-## Setmana 8 (21/12 - 27/12) — Afinar + carrera
+## Setmana 8 (21/12 - 27/12) — Afinar + Cursa dels Nassos
 
 | Dia | Sessió |
 |---|---|
 | Dilluns 21/12 | **Natació 2000m** — Natación aeróbica. Calentamiento: 400 m: 200 m crol suave + 100 m espalda + 100 m crol con pull buoy. Técnica: 6x50 m con aletas: 25 m catch-up + 25 m crol normal, salida 1'10". Principal: 8x125 m a ritmo aeróbico (RPE 5/10, ~1:40/100m), salida 2'25". Vuelta a la calma: 300 m: 200 m crol muy suave + 100 m espalda. + **Gimnàs 30min** — Pierna en casa (sin material) (Tren inferior). Formato: 3 rondas del circuito, 20-30" entre ejercicios y 60" entre rondas. Una mochila con libros o botellas sirve de peso. Sin llegar al fallo: que te queden 2-3 repeticiones. Sentadilla búlgara: 10 por pierna, pie de atrás en una silla o el sofá, bajando en 2". Peso muerto a una pierna: 10 por pierna, espalda recta, con la mochila en la mano contraria. Subida a silla o escalón: 10 por pierna a una silla estable o escalón alto, empujando con el talón. Puente a una pierna: 12 por pierna, 2" arriba apretando glúteo. Gemelo excéntrico: 15 por pierna en un escalón: subes con dos, bajas con una en 3". |
 | Dimarts 22/12 | **Córrer 54min** — Intervalos: 5x3'. Calentamiento: 15' a 4:58-5:28/km (FC <140) + 4 rectas. Principal: 5x3' a 3:43-3:49/km, recuperando 2' trotando. Vuelta a la calma: 10' a 4:58-5:28/km (FC <140). |
 | Dimecres 23/12 | **Descans** — Descanso |
-| Dijous 24/12 | **Natació 1500m** — Natación suave (afinar). Calentamiento: 300 m crol suave. Técnica: 6x50 m catch-up con aletas, salida 1'10". Principal: 6x100 m aeróbico cómodo, salida 1'55". Vuelta a la calma: 300 m muy suave. + **Gimnàs 25min** — Tren superior en casa (sin material) (Tren superior). Formato: 3 rondas, 20-30" entre ejercicios y 60" entre rondas. Sin llegar al fallo. Flexiones: 12-15; si salen fáciles, con los pies en una silla. Remo invertido bajo la mesa: 10-12 tumbado bajo una mesa robusta, tirando del pecho hacia el borde; o remo con mochila a una mano. Fondos en silla: 12 con las manos en una silla, codos hacia atrás. Core: dead bug 10 por lado + plancha frontal 45". |
-| Divendres 25/12 | **Descans** — Descanso |
-| Dissabte 26/12 | **Córrer 52min** — Umbral + ritmo de carrera. Calentamiento: 10' a 4:58-5:28/km (FC <140). Principal: 13' a 4:05-4:10/km + 2' trote, y 3x4'15" a 4:00/km, recuperando 1'30" trote. Vuelta a la calma: 10' a 4:58-5:28/km (FC <140). |
-| Diumenge 27/12 | **Córrer 65min** — Rodaje largo suave. Rodaje: 65' a 4:58-5:28/km (FC <140). |
+| Dijous 24/12 | **Descans** — Descanso |
+| Divendres 25/12 | **Córrer 36min** — Rodaje suave + rectas. Rodaje: 30' a 4:58-5:28/km (FC <140). Rectas: 4 rectas de 20 s, progresivas hasta ritmo 3:30-3:35/km, recuperando 40 s andando (técnica: zancada suelta, cadencia alta). |
+| Dissabte 26/12 | **Córrer 48min** — Último ritmo de carrera: 3x6' a {CUR}. Calentamiento: 12' a 4:58-5:28/km (FC <140) + 4 rectas. Principal: 3x6' a 4:00/km, recuperando 2' trotando. Vuelta a la calma: 10' a 4:58-5:28/km (FC <140). |
+| Diumenge 27/12 | **Córrer 45min** — Rodaje suave. Rodaje: 45' a 4:58-5:28/km (FC <140). + **Gimnàs 15min** — Core en casa (Core). Formato: Justo al llegar de correr, antes de la ducha. 2 vueltas de los 6 ejercicios, 30" de descanso entre ejercicios. Sin material, en una esterilla. Plancha frontal: 40" con glúteos apretados y cadera alineada (sin hundir la lumbar). Plancha lateral: 30" por lado, cadera alta. Dead bug: 10 por lado, lento, con la lumbar pegada al suelo. Puente de glúteo a una pierna: 10 por lado, 1" arriba apretando glúteo. Bird dog: 10 por lado, 2" arriba sin rotar la cadera. Superman en Y: 12 repeticiones, brazos en Y, mirada al suelo. |
 
-## Setmana 9 (28/12 - 3/1) — Afinar + carrera
+## Setmana 9 (28/12 - 3/1) — Afinar + Cursa dels Nassos
 
 | Dia | Sessió |
 |---|---|
-| Dilluns 28/12 | **Natació 1500m** — Natación suave (afinar). Calentamiento: 300 m crol suave. Técnica: 6x50 m catch-up con aletas, salida 1'10". Principal: 6x100 m aeróbico cómodo, salida 1'55". Vuelta a la calma: 300 m muy suave. |
-| Dimarts 29/12 | **Córrer 31min** — Activación pre-carrera. Calentamiento: 15' a 4:58-5:28/km (FC <140). Principal: 4x1'40" a 4:00/km, recuperando 1' andando. Vuelta a la calma: 5' a 4:58-5:28/km (FC <140). |
+| Dilluns 28/12 | **Descans** — Descanso |
+| Dimarts 29/12 | **Córrer 40min** — Activación pre-carrera. Calentamiento: 20' a 4:58-5:28/km (FC <140). Principal: 4x1'40" a 4:00/km, recuperando 1' andando. Vuelta a la calma: 10' a 4:58-5:28/km (FC <140). |
 | Dimecres 30/12 | **Descans** — Descanso |
-| Dijous 31/12 | **Cursa (córrer) 10km** — SAN SILVESTRE 10K. Antes: Última comida 3 h antes (hidratos, poca fibra). Llega con 45' de margen. Calentamiento (15'): 2 km a 4:58-5:28/km + 4 rectas + 2x200 m a 4:00/km. Termínalo 10' antes de la salida. Km 1-3: A 4:00/km, ni un segundo más rápido aunque te adelanten: en una San Silvestre todo el mundo sale demasiado rápido. Km 4-7: Mantén 4:00/km. Concéntrate en la cadencia y en relajar hombros. Km 8-10: Si vas bien, aprieta progresivamente; el último km a todo lo que quede. |
+| Dijous 31/12 | **Cursa (córrer) 10km** — CURSA DELS NASSOS 10K. Antes: Salida a las 17:15 en el carrer de Selva de Mar (Diagonal Mar). Comida fuerte a las 13:30-14:00 (arroz o pasta, poca fibra y poca grasa); a las 16:00, un plátano. Llega a las 16:30 y deja la bolsa. Calentamiento (16:35-16:55): 2 km a 4:58-5:28/km + 4 rectas + 2x200 m a 4:00/km. Termínalo 10' antes de la salida y entra al cajón. Km 1-3: A 4:00/km, ni un segundo más rápido aunque te adelanten: en la Nassos todo el mundo sale demasiado rápido y el primer km va lleno de gente. 4:00-4:03 está bien. Km 4-7: Mantén 4:00/km. Recorrido llano por el litoral hasta el Pla de Palau y vuelta: en el giro, aprovecha para ver quién va delante. Cadencia alta, hombros relajados. Km 8-10: Si vas bien, aprieta progresivamente; el último km a todo lo que quede. Para bajar de 40:00 hay que pasar el km 5 en 20:00 como mucho. |
