@@ -1,6 +1,6 @@
 {
  "goal": {
-  "name": "San Silvestre 10K",
+  "name": "Cursa dels Nassos 10K",
   "race_date": "2026-12-31",
   "distance_m": 10000,
   "target_time_s": 2400
@@ -42,7 +42,7 @@
    "focus": "Ritmo de carrera y VO2máx; pico de carga"
   },
   {
-   "name": "Afinar + carrera",
+   "name": "Afinar + Cursa dels Nassos",
    "from": "2026-12-21",
    "to": "2026-12-31",
    "focus": "Bajar volumen, mantener intensidad, llegar fresco"
@@ -1656,6 +1656,10 @@
   {
    "date": "2026-12-18",
    "summary": "Viernes 18: calentamiento de 20' en lugar de 12' (va corriendo a buscar a un amigo); resto igual."
+  },
+  {
+   "date": "2026-12-24",
+   "summary": "Carrera confirmada: Cursa dels Nassos 10K (Barcelona, 31/12, 17:15). Del 19 al 23 no se hicieron el específico ni el 5x3' (dos rodajes a 5:00 con FC 147-149). Semana de afinar: hoy descanso (mala noche, VFC baja), 25 rodaje 30' + rectas, 26 3x6' a ritmo de carrera, 27 45' suaves + core, 28 descanso, 29 activación a la hora de la carrera, 30 descanso, 31 carrera."
   }
  ],
  "sessions": [
@@ -3504,155 +3508,37 @@
   },
   {
    "date": "2026-12-24",
-   "sport": "swim",
-   "template": "swimC",
-   "intensity": "E",
-   "distance_m": 1500,
-   "notes": "Solo si encuentras piscina en Barcelona (25 m); si no, sáltala sin más.",
-   "why": "Mantener la natación y sumar volumen aeróbico sin impacto. Mismo sitio que el gimnasio."
-  },
-  {
-   "date": "2026-12-24",
-   "sport": "gym",
-   "template": "homeUpper",
-   "focus": "Tren superior",
-   "intensity": null,
-   "notes": "En casa, sin material (en Barcelona no hay gimnasio).",
-   "why": "Tren superior y core: postura y braceo eficientes al final de carrera, y base para nadar."
-  },
-  {
-   "date": "2026-12-25",
    "sport": "rest",
    "title": "Descanso",
    "intensity": null,
    "blocks": [],
-   "notes": "Navidad: descanso. Si te apetece, paseo largo."
+   "notes": "Descanso: anoche dormiste 5 h y la VFC está baja (56 frente a 99). Hoy recupera; si te apetece, 20' de paseo."
   },
   {
-   "date": "2026-12-26",
+   "date": "2026-12-25",
    "sport": "run",
-   "title": "Umbral + ritmo de carrera",
-   "distance_km": 10,
-   "intensity": "T",
-   "duration_min": 52,
-   "key": true,
-   "blocks": [
-    {
-     "name": "Calentamiento",
-     "text": "10' a {E} (FC <140)"
-    },
-    {
-     "name": "Principal",
-     "text": "13' a {T} + 2' trote, y 3x4'15\" a {CUR}, recuperando 1'30\" trote"
-    },
-    {
-     "name": "Vuelta a la calma",
-     "text": "10' a {E} (FC <140)"
-    }
-   ],
-   "why": "Último estímulo fuerte: a partir de aquí, solo afinar.",
-   "notes": "",
-   "steps": [
-    {
-     "type": "warmup",
-     "intensity": "E",
-     "time_s": 600
-    },
-    {
-     "type": "interval",
-     "intensity": "T",
-     "time_s": 780
-    },
-    {
-     "type": "recovery",
-     "time_s": 120,
-     "note": "Trote"
-    },
-    {
-     "type": "repeat",
-     "reps": 3,
-     "steps": [
-      {
-       "type": "interval",
-       "intensity": "CUR",
-       "time_s": 255
-      },
-      {
-       "type": "recovery",
-       "time_s": 90,
-       "note": "Trote"
-      }
-     ]
-    },
-    {
-     "type": "cooldown",
-     "intensity": "E",
-     "time_s": 600
-    }
-   ]
-  },
-  {
-   "date": "2026-12-27",
-   "sport": "run",
-   "title": "Rodaje largo suave",
-   "distance_km": 12,
+   "title": "Rodaje suave + rectas",
+   "distance_km": 6.5,
    "intensity": "E",
-   "duration_min": 65,
+   "duration_min": 36,
    "key": false,
    "blocks": [
     {
      "name": "Rodaje",
-     "text": "65' a {E} (FC <140)"
+     "text": "30' a {E} (FC <140)"
+    },
+    {
+     "name": "Rectas",
+     "text": "4 rectas de 20 s, progresivas hasta ritmo {R}, recuperando 40 s andando (técnica: zancada suelta, cadencia alta)"
     }
    ],
-   "why": "Mantener el volumen sin cansar.",
-   "notes": "",
+   "why": "Soltar piernas antes de la última sesión de ritmo.",
+   "notes": "Mejor por la mañana, antes de la comida de Navidad. Suave de verdad: el 20 y el 23 fuiste a 5:00-5:05 con FC 147-149.",
    "steps": [
     {
      "type": "interval",
-     "intensity": "E",
-     "time_s": 3900
-    }
-   ]
-  },
-  {
-   "date": "2026-12-28",
-   "sport": "swim",
-   "template": "swimC",
-   "intensity": "E",
-   "distance_m": 1500,
-   "notes": "Solo si encuentras piscina en Barcelona (25 m); si no, sáltala sin más.",
-   "why": "Mantener la natación para 2027 y sumar volumen aeróbico sin impacto."
-  },
-  {
-   "date": "2026-12-29",
-   "sport": "run",
-   "title": "Activación pre-carrera",
-   "distance_km": 6,
-   "intensity": "CUR",
-   "duration_min": 31,
-   "key": false,
-   "blocks": [
-    {
-     "name": "Calentamiento",
-     "text": "15' a {E} (FC <140)"
-    },
-    {
-     "name": "Principal",
-     "text": "4x1'40\" a {CUR}, recuperando 1' andando"
-    },
-    {
-     "name": "Vuelta a la calma",
-     "text": "5' a {E} (FC <140)"
-    }
-   ],
-   "why": "Recordar el ritmo de carrera con piernas frescas.",
-   "notes": "",
-   "steps": [
-    {
-     "type": "warmup",
-     "intensity": "E",
-     "time_s": 900
+     "time_s": 1800,
+     "intensity": "E"
     },
     {
      "type": "repeat",
@@ -3660,8 +3546,166 @@
      "steps": [
       {
        "type": "interval",
-       "intensity": "CUR",
-       "time_s": 100
+       "time_s": 20,
+       "note": "Recta progresiva"
+      },
+      {
+       "type": "recovery",
+       "time_s": 40,
+       "note": "Trote o andando"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-26",
+   "sport": "run",
+   "title": "Último ritmo de carrera: 3x6' a {CUR}",
+   "distance_km": 10,
+   "intensity": "CUR",
+   "duration_min": 48,
+   "key": true,
+   "blocks": [
+    {
+     "name": "Calentamiento",
+     "text": "12' a {E} (FC <140) + 4 rectas"
+    },
+    {
+     "name": "Principal",
+     "text": "3x6' a {CUR}, recuperando 2' trotando"
+    },
+    {
+     "name": "Vuelta a la calma",
+     "text": "10' a {E} (FC <140)"
+    }
+   ],
+   "why": "Última sesión a ritmo de carrera: 18' a 4:00/km para fijar el ritmo, sin cansarte. Sustituye al específico del 20/12 que no se hizo.",
+   "notes": "A 4:00 exactos, no más rápido. Si puedes, en el paseo marítimo (parte del recorrido de la carrera).",
+   "steps": [
+    {
+     "type": "warmup",
+     "time_s": 720,
+     "intensity": "E"
+    },
+    {
+     "type": "repeat",
+     "reps": 4,
+     "steps": [
+      {
+       "type": "interval",
+       "time_s": 20,
+       "note": "Recta progresiva"
+      },
+      {
+       "type": "recovery",
+       "time_s": 40,
+       "note": "Trote o andando"
+      }
+     ]
+    },
+    {
+     "type": "repeat",
+     "reps": 3,
+     "steps": [
+      {
+       "type": "interval",
+       "time_s": 360,
+       "intensity": "CUR"
+      },
+      {
+       "type": "recovery",
+       "time_s": 120,
+       "note": "Trotando"
+      }
+     ]
+    },
+    {
+     "type": "cooldown",
+     "time_s": 600,
+     "intensity": "E"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "sport": "run",
+   "title": "Rodaje suave",
+   "distance_km": 8.2,
+   "intensity": "E",
+   "duration_min": 45,
+   "key": false,
+   "blocks": [
+    {
+     "name": "Rodaje",
+     "text": "45' a {E} (FC <140)"
+    }
+   ],
+   "why": "Volumen suave: semana de afinar, ya no hay tirada larga.",
+   "notes": "5:30-5:40/km.",
+   "steps": [
+    {
+     "type": "interval",
+     "time_s": 2700,
+     "intensity": "E"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "sport": "gym",
+   "template": "coreHome",
+   "focus": "Core",
+   "intensity": null,
+   "notes": "Core suave (nivel 1): semana de la carrera.",
+   "why": "Mantener sin cansar."
+  },
+  {
+   "date": "2026-12-28",
+   "sport": "rest",
+   "title": "Descanso",
+   "intensity": null,
+   "blocks": [],
+   "notes": "Descanso completo."
+  },
+  {
+   "date": "2026-12-29",
+   "sport": "run",
+   "title": "Activación pre-carrera",
+   "distance_km": 7,
+   "intensity": "E",
+   "duration_min": 40,
+   "key": false,
+   "blocks": [
+    {
+     "name": "Calentamiento",
+     "text": "20' a {E} (FC <140)"
+    },
+    {
+     "name": "Principal",
+     "text": "4x1'40\" a {CUR}, recuperando 1' andando"
+    },
+    {
+     "name": "Vuelta a la calma",
+     "text": "10' a {E} (FC <140)"
+    }
+   ],
+   "why": "Recordar el ritmo de carrera sin fatiga.",
+   "notes": "Si puedes, hazlo hacia las 17:00, la hora de la carrera.",
+   "steps": [
+    {
+     "type": "warmup",
+     "time_s": 1200,
+     "intensity": "E"
+    },
+    {
+     "type": "repeat",
+     "reps": 4,
+     "steps": [
+      {
+       "type": "interval",
+       "time_s": 100,
+       "intensity": "CUR"
       },
       {
        "type": "recovery",
@@ -3672,8 +3716,8 @@
     },
     {
      "type": "cooldown",
-     "intensity": "E",
-     "time_s": 300
+     "time_s": 600,
+     "intensity": "E"
     }
    ]
   },
@@ -3683,45 +3727,45 @@
    "title": "Descanso",
    "intensity": null,
    "blocks": [],
-   "notes": "Descanso. Cena normal rica en hidratos, hidrátate, prepara dorsal y zapatillas."
+   "notes": "Descanso. Opcional: 15' trotando muy suave + 2 rectas si te notas pesado. Prepara dorsal, zapatillas y ropa; cena normal con hidratos."
   },
   {
    "date": "2026-12-31",
    "sport": "race",
-   "title": "SAN SILVESTRE 10K",
+   "title": "CURSA DELS NASSOS 10K",
    "distance_km": 10,
    "intensity": "CUR",
    "key": true,
    "blocks": [
     {
      "name": "Antes",
-     "text": "Última comida 3 h antes (hidratos, poca fibra). Llega con 45' de margen"
+     "text": "Salida a las 17:15 en el carrer de Selva de Mar (Diagonal Mar). Comida fuerte a las 13:30-14:00 (arroz o pasta, poca fibra y poca grasa); a las 16:00, un plátano. Llega a las 16:30 y deja la bolsa."
     },
     {
-     "name": "Calentamiento (15')",
-     "text": "2 km a {E} + 4 rectas + 2x200 m a {CUR}. Termínalo 10' antes de la salida"
+     "name": "Calentamiento (16:35-16:55)",
+     "text": "2 km a {E} + 4 rectas + 2x200 m a {CUR}. Termínalo 10' antes de la salida y entra al cajón."
     },
     {
      "name": "Km 1-3",
-     "text": "A {CUR}, ni un segundo más rápido aunque te adelanten: en una San Silvestre todo el mundo sale demasiado rápido"
+     "text": "A {CUR}, ni un segundo más rápido aunque te adelanten: en la Nassos todo el mundo sale demasiado rápido y el primer km va lleno de gente. 4:00-4:03 está bien."
     },
     {
      "name": "Km 4-7",
-     "text": "Mantén {CUR}. Concéntrate en la cadencia y en relajar hombros"
+     "text": "Mantén {CUR}. Recorrido llano por el litoral hasta el Pla de Palau y vuelta: en el giro, aprovecha para ver quién va delante. Cadencia alta, hombros relajados."
     },
     {
      "name": "Km 8-10",
-     "text": "Si vas bien, aprieta progresivamente; el último km a todo lo que quede"
+     "text": "Si vas bien, aprieta progresivamente; el último km a todo lo que quede. Para bajar de 40:00 hay que pasar el km 5 en 20:00 como mucho."
     }
    ],
-   "why": "El objetivo. Si el re-test del 5/12 te sitúa en VDOT ≥52, {CUR} será 4:00/km = bajar de 40'.",
-   "notes": "Objetivo soñado: {RP} (40:00). Ritmo realista según tu forma: {CUR}.",
+   "why": "El objetivo: VDOT 51,9 (re-test del 5/12) → {CUR} = 4:00/km = 40:00.",
+   "notes": "Si hace viento de cara en la ida, ve a la espalda de un grupo y no gastes por debajo de 4:00. No hace falta gel en un 10K: agua solo si tienes sed.",
    "steps": [
     {
      "type": "warmup",
      "dist_m": 2000,
      "intensity": "E",
-     "note": "Calentamiento"
+     "note": "Calentamiento (16:35)"
     },
     {
      "type": "repeat",
