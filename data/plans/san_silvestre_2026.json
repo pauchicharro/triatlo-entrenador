@@ -1660,6 +1660,10 @@
   {
    "date": "2026-12-24",
    "summary": "Carrera confirmada: Cursa dels Nassos 10K (Barcelona, 31/12, 17:15). Del 19 al 23 no se hicieron el específico ni el 5x3' (dos rodajes a 5:00 con FC 147-149). Semana de afinar: hoy descanso (mala noche, VFC baja), 25 rodaje 30' + rectas, 26 3x6' a ritmo de carrera, 27 45' suaves + core, 28 descanso, 29 activación a la hora de la carrera, 30 descanso, 31 carrera."
+  },
+  {
+   "date": "2026-12-30",
+   "summary": "El 29 se hizo esquí de travesía (2h20) en lugar de la activación. Víspera: 15' suaves + 3x1' a ritmo de carrera en vez de descanso. Carrera: salir a 4:02-4:03 y decidir en el km 5."
   }
  ],
  "sessions": [
@@ -3691,7 +3695,7 @@
     }
    ],
    "why": "Recordar el ritmo de carrera sin fatiga.",
-   "notes": "Si puedes, hazlo hacia las 17:00, la hora de la carrera.",
+   "notes": "Si puedes, hazlo hacia las 17:00, la hora de la carrera. No se hizo: esquí de travesía 2h20 en Porté-Puymorens.",
    "steps": [
     {
      "type": "warmup",
@@ -3723,11 +3727,47 @@
   },
   {
    "date": "2026-12-30",
-   "sport": "rest",
-   "title": "Descanso",
-   "intensity": null,
-   "blocks": [],
-   "notes": "Descanso. Opcional: 15' trotando muy suave + 2 rectas si te notas pesado. Prepara dorsal, zapatillas y ropa; cena normal con hidratos."
+   "sport": "run",
+   "title": "Activación corta (víspera)",
+   "distance_km": 3.5,
+   "intensity": "E",
+   "duration_min": 20,
+   "key": false,
+   "blocks": [
+    {
+     "name": "Rodaje",
+     "text": "15' a {E} (FC <140)"
+    },
+    {
+     "name": "Principal",
+     "text": "3x1' a {CUR}, recuperando 1' andando"
+    }
+   ],
+   "why": "El martes no se hizo la activación (esquí de travesía 2h20): 20' para despertar las piernas sin cansarlas.",
+   "notes": "Muy suave y corto. Si notas las piernas muy cargadas del esquí, haz solo los 15' suaves sin los tramos. Cena normal con hidratos y a dormir pronto.",
+   "steps": [
+    {
+     "type": "interval",
+     "time_s": 900,
+     "intensity": "E"
+    },
+    {
+     "type": "repeat",
+     "reps": 3,
+     "steps": [
+      {
+       "type": "interval",
+       "time_s": 60,
+       "intensity": "CUR"
+      },
+      {
+       "type": "recovery",
+       "time_s": 60,
+       "note": "Andando"
+      }
+     ]
+    }
+   ]
   },
   {
    "date": "2026-12-31",

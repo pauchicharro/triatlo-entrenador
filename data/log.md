@@ -25,6 +25,10 @@ Registre cronològic curt d'ajustos i decisions preses en converses amb l'entren
 
 
 
+## 2026-12-30 — Vigília de la Cursa dels Nassos
+- 27: rodatge 45' a Puigcerdà (5:19-5:30, FC 143-149). 28 descans. 29: esquí de travessa 2h20 en lloc de l'activació. TSB +3 (abans ~+20).
+- Avui: 15' suaus + 3x1' a {CUR} (en lloc de descans) per despertar cames. Estratègia: sortir a 4:02-4:03 i decidir al km 5.
+
 ## 2026-12-24 — Cursa dels Nassos
 - Inscrit a la Cursa dels Nassos 10K (31/12, 17:15, Selva de Mar, pla pel litoral). Del 19 al 23: sense l'específic ni el 5x3'; dos rodatges a 5:00-5:05 amb FC 147-149 (massa ràpids per ser suaus). Avui: son 5 h, VFC 56 (mitjana 99).
 - Setmana d'afinar: 24 descans, 25 rodatge 30' + rectes, 26 3x6' a {CUR}, 27 45' suaus + core n1, 28 descans, 29 activació 4x1'40" a {CUR} a l'hora de la cursa, 30 descans, 31 cursa (dinar 13:30-14:00, escalfament 16:35-16:55).
