@@ -284,8 +284,10 @@ def build_html(today=None):
     # Perfil
     views_html += f'<section class="view" id="v-perfil" hidden>{_links(_body(views.profile_page(athlete, today)), act_day)}</section>'
 
-    nav = ('<div class="topnav"><div class="seg" id="mnav"><a href="#home" data-k="home">Home</a>'
-           '<a href="#semana" data-k="semana">Semana</a><a href="#perfil" data-k="perfil">Perfil</a></div></div>')
+    nav = ('<div class="topnav"><div class="seg" id="mnav">'
+           f'<a href="#home" data-k="home">{views.NAV_ICONS["/"]}<span>Home</span></a>'
+           f'<a href="#semana" data-k="semana">{views.NAV_ICONS["/plan"]}<span>Semana</span></a>'
+           f'<a href="#perfil" data-k="perfil">{views.NAV_ICONS["/perfil"]}<span>Perfil</span></a></div></div>')
     updated = datetime.now().strftime("%d/%m %H:%M")
     return f"""{nav}{views_html}
 <p class="muted small">Actualizado {updated} desde el Mac. Para cambiar algo, escribe al entrenador.</p>"""

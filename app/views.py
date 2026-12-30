@@ -146,6 +146,37 @@ a.row:active{background:var(--surface2)}
 .wnav .arr{display:flex;gap:.4rem;margin-bottom:.9rem}
 .wnav .arr a,.wnav .arr span{width:2.1rem;height:2.1rem;border-radius:50%;background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:1.2rem}
 .wnav .arr span{color:var(--axis)}
+/* ---------- iOS 26 · Liquid Glass ---------- */
+:root{--glass:rgba(255,255,255,.62);--glass2:rgba(255,255,255,.45);--gedge:rgba(255,255,255,.75);--gshadow:0 8px 30px rgba(30,40,80,.10);
+ --wall:radial-gradient(1200px 700px at 10% -10%,#cfe3ff 0%,transparent 60%),radial-gradient(900px 600px at 110% 10%,#ffd9ec 0%,transparent 55%),radial-gradient(900px 700px at 50% 110%,#d8f5e6 0%,transparent 60%),#eef1f7}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--glass:rgba(40,40,48,.55);--glass2:rgba(60,60,70,.45);--gedge:rgba(255,255,255,.12);--gshadow:0 10px 34px rgba(0,0,0,.45);
+ --wall:radial-gradient(1100px 700px at 0% -10%,#1d2b55 0%,transparent 60%),radial-gradient(900px 600px at 110% 0%,#3b1d4a 0%,transparent 55%),radial-gradient(1000px 700px at 50% 115%,#0f3a35 0%,transparent 60%),#05060a}}
+:root[data-theme="dark"]{--glass:rgba(40,40,48,.55);--glass2:rgba(60,60,70,.45);--gedge:rgba(255,255,255,.12);--gshadow:0 10px 34px rgba(0,0,0,.45);
+ --wall:radial-gradient(1100px 700px at 0% -10%,#1d2b55 0%,transparent 60%),radial-gradient(900px 600px at 110% 0%,#3b1d4a 0%,transparent 55%),radial-gradient(1000px 700px at 50% 115%,#0f3a35 0%,transparent 60%),#05060a}
+html{background:var(--wall);background-attachment:fixed;min-height:100%}
+body{background:transparent;padding-bottom:7rem;padding-top:1.2rem}
+h1{font-size:2.35rem;letter-spacing:-.025em}
+.card,.list,.stats,.strip,.tile,.dayc,.wnav .arr a,.wnav .arr span,#readout{background:var(--glass);
+ -webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);
+ border:1px solid var(--gedge);box-shadow:var(--gshadow)}
+.card,.list,.stats,.strip,.dayc{border-radius:26px}
+.tile{border-radius:22px}
+.dayc{border:1px solid var(--gedge)}
+.dayc.today{border:1.5px solid var(--line);box-shadow:0 0 0 4px color-mix(in srgb,var(--line) 18%,transparent),var(--gshadow)}
+.row+.row::before{border-top-color:color-mix(in srgb,var(--ink) 10%,transparent)}
+.ic{background:var(--glass2)!important;border:1px solid var(--gedge)}
+.vol select,.pill{-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.vol select{background-color:var(--glass2);border:1px solid var(--gedge)}
+/* barra de pestañas flotante abajo */
+.topnav{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));z-index:50;margin:0;
+ display:flex;align-items:center;gap:8px}
+.seg{background:var(--glass)!important;-webkit-backdrop-filter:blur(28px) saturate(200%);backdrop-filter:blur(28px) saturate(200%);
+ border:1px solid var(--gedge);box-shadow:0 12px 40px rgba(0,0,0,.18);border-radius:999px;padding:6px;gap:2px}
+.seg a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:.45rem 1.1rem;border-radius:999px;font-size:.7rem;font-weight:600;color:var(--muted)}
+.seg a svg{width:22px;height:22px}
+.seg a.on{background:color-mix(in srgb,var(--line) 16%,transparent);color:var(--line);box-shadow:none}
+.topnav .mv{background:var(--glass);-webkit-backdrop-filter:blur(28px);backdrop-filter:blur(28px);border:1px solid var(--gedge);
+ width:3.3rem;height:3.3rem;border-radius:50%;display:flex;align-items:center;justify-content:center;opacity:1;box-shadow:0 12px 40px rgba(0,0,0,.18)}
 """
 
 
@@ -1114,14 +1145,20 @@ SPORT_LABEL = {"run": "🏃 Carrera", "swim": "🏊 Natación", "bike": "🚴 Bi
 DAYS_ES = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"]
 
 
+NAV_ICONS = {
+    "/": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>',
+    "/plan": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+    "/chat": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>',
+    "/perfil": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.4-3.6 4.2-5.2 7.5-5.2s6.1 1.6 7.5 5.2"/></svg>',
+}
+
+
 def nav(on):
-    items = [("/", "Home"), ("/plan", "Semana"), ("/chat", "Entrenador")]
+    items = [("/", "Home"), ("/plan", "Semana"), ("/chat", "Coach"), ("/perfil", "Perfil")]
     if on in ("/prevision", "/ritmos", "/actividades", "/dia"):
         on = "/plan"
-    if on == "/perfil":
-        on = "/"
     return ('<div class="topnav"><div class="seg">' + "".join(
-        f'<a href="{h}" class="{"on" if h == on else ""}">{t}</a>' for h, t in items)
+        f'<a href="{h}" class="{"on" if h == on else ""}">{NAV_ICONS[h]}<span>{t}</span></a>' for h, t in items)
         + '</div><a href="/movil" class="mv" title="Abrir en el móvil">📱</a></div>')
 
 
@@ -1611,22 +1648,22 @@ def publicize(html, token):
 # ------------------------------------------------------------------ chat
 
 CHAT_CSS = """
-.msgs{display:flex;flex-direction:column;gap:.6rem;margin:.6rem 0 6.5rem}
-.msg{max-width:85%;padding:.55rem .8rem;border-radius:14px;line-height:1.45;font-size:.95rem;word-wrap:break-word}
+.msgs{display:flex;flex-direction:column;gap:.6rem;margin:.6rem 0 11rem}
+.msg{max-width:85%;padding:.65rem .9rem;border-radius:20px;line-height:1.45;font-size:.95rem;word-wrap:break-word}
 .msg.user{align-self:flex-end;background:var(--line);color:#fff;border-bottom-right-radius:4px}
-.msg.coach{align-self:flex-start;background:var(--surface);border:1px solid var(--border);border-bottom-left-radius:4px}
+.msg.coach{align-self:flex-start;background:var(--glass);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid var(--gedge);border-bottom-left-radius:4px}
 .msg.error{border-color:var(--bad)}
 .msg.system{align-self:center;background:none;color:var(--muted);font-size:.8rem}
 .msg .meta{font-size:.72rem;color:var(--muted);margin-top:.25rem}
 .msg.user .meta{color:rgba(255,255,255,.75)}
-.composer{position:fixed;left:0;right:0;bottom:0;background:var(--page);border-top:1px solid var(--border);padding:.6rem 16px calc(.6rem + env(safe-area-inset-bottom))}
+.composer{position:fixed;left:50%;transform:translateX(-50%);width:min(720px,calc(100% - 24px));bottom:calc(max(14px,env(safe-area-inset-bottom)) + 4.6rem);z-index:49;background:var(--glass);-webkit-backdrop-filter:blur(28px) saturate(200%);backdrop-filter:blur(28px) saturate(200%);border:1px solid var(--gedge);border-radius:26px;box-shadow:0 12px 40px rgba(0,0,0,.18);padding:.45rem}
 .composer form{max-width:900px;margin:0 auto;display:flex;gap:.5rem}
-.composer textarea{width:100%;resize:none;height:2.8rem;padding:.6rem;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--ink);font:inherit}
-.composer button{border:0;border-radius:10px;padding:0 1rem;background:var(--accent);color:#fff;font-weight:600}
+.composer textarea{width:100%;resize:none;height:2.8rem;padding:.65rem .9rem;border-radius:20px;border:0;background:transparent;color:var(--ink);font:inherit;font-size:16px}
+.composer button{border:0;border-radius:999px;padding:0 1.1rem;background:var(--line);color:#fff;font-weight:600}
 .composer button:disabled{opacity:.5}
 .dots::after{content:"…";animation:d 1.2s steps(3) infinite}
 .sugs{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0}
-.sugs button{border:1px solid var(--border);background:var(--surface);color:var(--ink2);border-radius:999px;padding:.3rem .7rem;font-size:.82rem}
+.sugs button{border:1px solid var(--gedge);background:var(--glass);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:var(--ink2);border-radius:999px;padding:.3rem .7rem;font-size:.82rem}
 """
 
 
