@@ -27,6 +27,7 @@ Todos los ritmos del plan se recalculan solos. Comenta si el objetivo de tiempo 
 
 ## 3. Adapta el plan (edita el JSON)
 - Cambia SOLO sesiones con fecha ≥ {{NEXT_MONDAY}}. Las pasadas no se tocan (sirven para medir el cumplimiento).
+- Si existe `data/viajes.md` (local, privado: no lo copies a ningún archivo que se publique), léelo: viajes y compromisos que condicionan la semana.
 - La semana que empieza el {{NEXT_MONDAY}} debe quedar completamente detallada; ajusta las siguientes si hace
   falta. Reglas: subida de km de carrera ≤10-15 % por semana; si hubo fatiga, sesiones clave saltadas, FC alta
   en rodajes o TSB muy negativo, baja carga en vez de recuperar lo perdido; si todo fue bien, sigue el plan.
