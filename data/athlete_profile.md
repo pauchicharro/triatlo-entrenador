@@ -24,7 +24,7 @@
 
 ## Objectiu de tardor (inscrit)
 - **Marnaton Cadaqués 6,5 km (aigües obertes) — dissabte 18 de setembre de 2027** (inscrit el 07/12/2026).
-- **Wörthsee-Triathlon — diumenge 25 de juliol de 2027** (inscripció oberta l'1/02; distància per confirmar). Cau dins del bloc de la Marnaton: la natació ja serà prioritària; bici i córrer en manteniment.
+- **Wörthsee-Triathlon — diumenge 25 de juliol de 2027** (distància olímpica: 1,5 km / 40 km / 10 km; inscripció oberta l'1/02). Cau dins del bloc de la Marnaton: la natació ja serà prioritària; bici i córrer en manteniment.
   Natació llarga en mar: ~1h45-2h al seu ritme actual (~1:31-1:34/100 m a piscina; al mar, més lent).
 - Implicacions: fins a la marató (23/05) natació en manteniment (2 dies/setmana); després, bloc de natació
   de ~16 setmanes (juny → setembre) amb volum progressiu (fins a sèries llargues de 3-4 km i sessions de 5-6 km),
