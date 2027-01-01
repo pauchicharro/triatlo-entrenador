@@ -1,11 +1,10 @@
 # Perfil de l'atleta
 
 ## Objectiu principal
-- **Cursa**: **Cursa dels Nassos 10K** (Barcelona), **31 de desembre de 2026, 17:15**, sortida i arribada al carrer de Selva de Mar (Diagonal Mar), recorregut pla pel litoral fins al Pla de Palau i tornada.
-- **Temps objectiu de l'atleta**: sub-40:00 (4:00/km, VDOT 51,9). Test de 5 km del 5/11: **19:56 → VDOT 50,0** (predicció 10K 41:20). Sub-40 demana VDOT 51,9: ambiciós però plausible. Re-test el 5/12.
-- **Bloc**: 3/11 - 31/12 (8 setmanes), centrat en córrer (4 dies/setmana) natació 2 dies/setmana sempre combinada amb gimnàs (dilluns tren inferior, divendres tren superior; mateix lloc), bici només a la setmana de descàrrega. Pla: `data/plans/san_silvestre_2026.json`.
+- **Marató de Salzburg, 23/05/2027** (veure secció següent). Pla: `data/plans/salzburg_2027.json`.
+- Completat: **Cursa dels Nassos 10K, 31/12/2026: 39:18** (rellotge), split negatiu, VDOT 53,0. Pla arxivat: `data/plans/san_silvestre_2026.json`.
+- **Estructura setmanal des de l'11/01/2027**: natació el **dimarts** i el divendres (piscina de body + soul Sendling, 25 m), sempre combinada amb gimnàs (dimarts tren superior/core, divendres tren inferior). Qualitat el dimecres, descans el dissabte, tirada el diumenge.
 - Objectiu anterior (completat 25/10/2026): Challenge Barcelona Triatló, olímpica. Pla arxivat a `data/plans/2026_challenge_barcelona.md`.
-- Volum de córrer recent baix (12-23 km/setmana a set-oct), per això la progressió de km és gradual.
 
 ## Següent objectiu (inscrit)
 - **Marató de Salzburg — diumenge 23 de maig de 2027, 8:30** (inscrit el 16/11/2026). ~20 setmanes després de

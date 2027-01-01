@@ -32,8 +32,14 @@ Todos los ritmos del plan se recalculan solos. Comenta si el objetivo de tiempo 
   en rodajes o TSB muy negativo, baja carga en vez de recuperar lo perdido; si todo fue bien, sigue el plan.
   No muevas la carrera ni elimines tests sin un motivo claro.
 - Respeta las restricciones: 1 día de descanso completo por semana (por defecto miércoles, pero flexible: ponlo donde mejor encaje), máx. 2 h/día entre semana, **2 días de gimnasio por
-  semana y siempre el mismo día que natación** (están en el mismo sitio: p. ej. lunes natación + tren inferior,
-  viernes natación + tren superior), sin tren inferior el día antes de un test o sesión clave (cada semana, pierna el lunes o el viernes según cuál de los dos días siguientes NO sea clave; si ambos lo son, el lunes con RPE ≤7 y sin pliometría); gimnasio con
+  semana y siempre el mismo día que natación** (están en el mismo sitio). Desde el 11/01/2027 la natación va el
+  **martes** (no el lunes: la piscina de body + soul Sendling le va mejor): martes natación + tren superior/core
+  (la calidad del miércoles no se toca con pierna el día antes) y viernes natación + tren inferior (sábado
+  descanso, domingo tirada; pierna sin pliometría y RPE ≤7 si la tirada lleva bloques a ritmo maratón). En el
+  bloque específico basta con 1 día de gimnasio (martes, cuerpo completo ligero) y el viernes pasa a descanso.
+  Semana tipo base: lun suave+core · mar natación+gym · mié calidad · jue suave/progresivos · vie natación+gym pierna
+  · sáb descanso · dom tirada. Específico: lun suave · mar natación+gym · mié umbral · jue ritmo maratón · vie
+  descanso · sáb suave+progresivos · dom tirada larga. Gimnasio con
   `focus` (Tren superior / Tren inferior), **core en casa** (plantillas `coreHome` nivel 1, `coreHome2` nivel 2, `coreHome3` nivel 3; sport gym, focus Core) 2 días por semana —
   progresión: nivel 2 hasta el 13/12, nivel 3 desde el 14/12, nivel 1 la semana de una carrera; al atleta le gusta acabar notándolo—
   justo después de un rodaje suave o de la tirada (nunca después de series/umbral, test ni carrera), natación con bloques que tengan `short` (series en una línea),
