@@ -25,6 +25,11 @@ Registre cronològic curt d'ajustos i decisions preses en converses amb l'entren
 
 
 
+## 2027-01-01 — Test de mitja i estructura setmanal
+- La mitja de Múnic del 18/04 no encaixa (setmana de viatge). Acordat: **test de mitja en solitari el dg 11/04** (a nivell del mar, a l'alba) i tirada de 2h40 el ds 17/04. Pic de volum 72 km.
+- Natació el dimarts des de l'11/01 (qualitat el dimecres, gimnàs de cama el divendres).
+- Nou objectiu: Wörthsee-Triathlon el 25/07/2027 (distància per confirmar).
+
 ## 2027-01-01 — Nou pla: Marató de Salzburg
 - Nou JSON `data/plans/salzburg_2027.json` (objectiu provisional 3:10-3:15). Setmana de transició a Barcelona (2-8/1): rodatges suaus (35-65'), progressius per a la cadència (167 ppm a ritme de 10K), 3x6' a {M} el 7/1, core i cama a casa. Descans l'1 i el 8 (vol).
 - Piscina a Barcelona per confirmar: si n'hi ha, el 5/1 passa a natació. Bloc de marató des de l'11/1 a Múnic.
