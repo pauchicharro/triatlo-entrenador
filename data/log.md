@@ -25,6 +25,11 @@ Registre cronològic curt d'ajustos i decisions preses en converses amb l'entren
 
 
 
+## 2027-01-01 — Resultat Cursa dels Nassos 10K
+- 31/12: **39:18** al rellotge (10,14 km GPS; 10 km a 38:47). Objectiu sub-40 aconseguit. Split negatiu: 1a meitat 19:35, 2a 19:12; últim km 3:43. FC mitjana 178, màx 188.
+- Sortida més ràpida del pla (3:56 vs 4:02-4:03) però controlada. Nou VDOT 53,0 (abans 51,9): E 4:53-5:23, M 4:18-4:23, T 4:01-4:06, I 3:39-3:45.
+- Pla de la 10K acabat. Propers dies: recuperació (descans o 30-40' molt suaus) abans del macrocicle de marató (Salzburg 23/05/2027).
+
 ## 2026-12-30 — Vigília de la Cursa dels Nassos
 - 27: rodatge 45' a Puigcerdà (5:19-5:30, FC 143-149). 28 descans. 29: esquí de travessa 2h20 en lloc de l'activació. TSB +3 (abans ~+20).
 - Avui: 15' suaus + 3x1' a {CUR} (en lloc de descans) per despertar cames. Estratègia: sortir a 4:02-4:03 i decidir al km 5.
