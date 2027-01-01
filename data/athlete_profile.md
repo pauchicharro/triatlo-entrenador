@@ -6,6 +6,9 @@
 - **Estructura setmanal des de l'11/01/2027**: natació el **dimarts** i el divendres (piscina de body + soul Sendling, 25 m), sempre combinada amb gimnàs (dimarts tren superior/core, divendres tren inferior). Qualitat el dimecres, descans el dissabte, tirada el diumenge.
 - Objectiu anterior (completat 25/10/2026): Challenge Barcelona Triatló, olímpica. Pla arxivat a `data/plans/2026_challenge_barcelona.md`.
 
+## Viatges i disponibilitat (tenir-los en compte en planificar)
+- **7-20/04/2027: Mèxic.** 7-9/04 Ciutat de Mèxic (2.240 m d'altitud: només rodatges suaus per FC, res de tests) i 10-20/04 Baixa Califòrnia (nivell del mar). Desfasament de -8 h; tornada el 20/04 (33 dies abans de Salzburg): comptar 5-7 dies fluixos pel jet lag cap a l'est. La mitja de Múnic del 18/04 queda descartada; test alternatiu per decidir.
+
 ## Següent objectiu (inscrit)
 - **Marató de Salzburg — diumenge 23 de maig de 2027, 8:30** (inscrit el 16/11/2026). ~20 setmanes després de
   la San Silvestre: 1-2 setmanes de transició + bloc de marató d'~18 setmanes (gener → maig).
