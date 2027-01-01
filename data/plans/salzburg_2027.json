@@ -1,0 +1,1734 @@
+{
+ "goal": {
+  "name": "Maratón de Salzburgo",
+  "race_date": "2027-05-23",
+  "distance_m": 42195,
+  "target_time_s": 11700
+ },
+ "fitness": {
+  "vdot": 53.0,
+  "source": "Cursa dels Nassos 10K 31/12/2026: 39:18"
+ },
+ "summary": "Primera maratón. Semana de transición en Barcelona tras la 10K y, desde el 11/1 en Múnich, bloque de maratón (se planifica semana a semana). Objetivo provisional 3:10-3:15, se ajusta con las tiradas largas.",
+ "phases": [
+  {
+   "name": "Transición (Barcelona)",
+   "from": "2027-01-01",
+   "to": "2027-01-10",
+   "focus": "Recuperar de la 10K, volumen suave, cadencia y primer contacto con ritmo maratón"
+  }
+ ],
+ "templates": {
+  "swimA": {
+   "title": "Natación aeróbica",
+   "duration_min": 40,
+   "blocks": [
+    {
+     "name": "Calentamiento",
+     "short": "400 suave",
+     "text": "400 m: 200 m crol suave + 100 m espalda + 100 m crol con pull buoy"
+    },
+    {
+     "name": "Técnica",
+     "short": "6×50 técnica (aletas), sal. 1'10\"",
+     "text": "6x50 m con aletas: 25 m catch-up + 25 m crol normal, salida 1'10\""
+    },
+    {
+     "name": "Principal",
+     "short": "8×125 aeróbico (~1:40/100), sal. 2'25\"",
+     "text": "8x125 m a ritmo aeróbico (RPE 5/10, ~1:40/100m), salida 2'25\""
+    },
+    {
+     "name": "Vuelta a la calma",
+     "short": "300 suave",
+     "text": "300 m: 200 m crol muy suave + 100 m espalda"
+    }
+   ],
+   "steps": [
+    {
+     "type": "warmup",
+     "dist_m": 200,
+     "stroke": "free",
+     "note": "Crol suave"
+    },
+    {
+     "type": "warmup",
+     "dist_m": 100,
+     "stroke": "back",
+     "note": "Espalda suave"
+    },
+    {
+     "type": "warmup",
+     "dist_m": 100,
+     "stroke": "free",
+     "equipment": "pull_buoy",
+     "note": "Crol con pull buoy"
+    },
+    {
+     "type": "rest",
+     "time_s": 30,
+     "note": "Ponte las aletas"
+    },
+    {
+     "type": "repeat",
+     "reps": 6,
+     "steps": [
+      {
+       "type": "interval",
+       "dist_m": 50,
+       "stroke": "drill",
+       "equipment": "fins",
+       "note": "25 catch-up + 25 crol"
+      },
+      {
+       "type": "rest",
+       "time_s": 10
+      }
+     ]
+    },
+    {
+     "type": "rest",
+     "time_s": 30,
+     "note": "Quita las aletas"
+    },
+    {
+     "type": "repeat",
+     "reps": 8,
+     "steps": [
+      {
+       "type": "interval",
+       "dist_m": 125,
+       "stroke": "free",
+       "note": "Aeróbico RPE 5, ~1:40/100 m"
+      },
+      {
+       "type": "rest",
+       "time_s": 20
+      }
+     ]
+    },
+    {
+     "type": "cooldown",
+     "dist_m": 200,
+     "stroke": "free",
+     "note": "Crol muy suave"
+    },
+    {
+     "type": "cooldown",
+     "dist_m": 100,
+     "stroke": "back",
+     "note": "Espalda suave"
+    }
+   ]
+  },
+  "swimB": {
+   "title": "Natación técnica",
+   "duration_min": 38,
+   "blocks": [
+    {
+     "name": "Calentamiento",
+     "short": "300 suave",
+     "text": "300 m crol suave respirando cada 3"
+    },
+    {
+     "name": "Técnica",
+     "short": "8×50 técnica (aletas), sal. 1'15\"",
+     "text": "8x50 m con aletas alternando sculling delante (25 m) y 6-3-6 (25 m), salida 1'15\""
+    },
+    {
+     "name": "Pull",
+     "short": "4×150 pull + palas, sal. 2'50\"",
+     "text": "4x150 m con pull buoy + palas, ritmo cómodo y brazada larga, salida 2'50\""
+    },
+    {
+     "name": "Progresivos",
+     "short": "4×50 progresivos, sal. 1'00\"",
+     "text": "4x50 m crol del 1 al 4 cada vez más rápido, salida 1'00\""
+    },
+    {
+     "name": "Vuelta a la calma",
+     "short": "300 suave",
+     "text": "300 m suave combinando estilos"
+    }
+   ],
+   "steps": [
+    {
+     "type": "warmup",
+     "dist_m": 300,
+     "stroke": "free",
+     "note": "Crol suave respirando cada 3"
+    },
+    {
+     "type": "rest",
+     "time_s": 30,
+     "note": "Ponte las aletas"
+    },
+    {
+     "type": "repeat",
+     "reps": 8,
+     "steps": [
+      {
+       "type": "interval",
+       "dist_m": 50,
+       "stroke": "drill",
+       "equipment": "fins",
+       "note": "25 sculling + 25 6-3-6"
+      },
+      {
+       "type": "rest",
+       "time_s": 15
+      }
+     ]
+    },
+    {
+     "type": "rest",
+     "time_s": 30,
+     "note": "Pull buoy + palas"
+    },
+    {
+     "type": "repeat",
+     "reps": 4,
+     "steps": [
+      {
+       "type": "interval",
+       "dist_m": 150,
+       "stroke": "free",
+       "equipment": "pull_buoy",
+       "note": "Pull + palas, brazada larga"
+      },
+      {
+       "type": "rest",
+       "time_s": 20
+      }
+     ]
+    },
+    {
+     "type": "repeat",
+     "reps": 4,
+     "steps": [
+      {
+       "type": "interval",
+       "dist_m": 50,
+       "stroke": "free",
+       "note": "Progresivo: cada uno más rápido"
+      },
+      {
+       "type": "rest",
+       "time_s": 15
+      }
+     ]
+    },
+    {
+     "type": "cooldown",
+     "dist_m": 300,
+     "stroke": "any",
+     "note": "Suave combinando estilos"
+    }
+   ]
+  },
+  "swimC": {
+   "title": "Natación suave (afinar)",
+   "duration_min": 30,
+   "blocks": [
+    {
+     "name": "Calentamiento",
+     "short": "300 suave",
+     "text": "300 m crol suave"
+    },
+    {
+     "name": "Técnica",
+     "short": "6×50 catch-up (aletas), sal. 1'10\"",
+     "text": "6x50 m catch-up con aletas, salida 1'10\""
+    },
+    {
+     "name": "Principal",
+     "short": "6×100 cómodo, sal. 1'55\"",
+     "text": "6x100 m aeróbico cómodo, salida 1'55\""
+    },
+    {
+     "name": "Vuelta a la calma",
+     "short": "300 suave",
+     "text": "300 m muy suave"
+    }
+   ],
+   "steps": [
+    {
+     "type": "warmup",
+     "dist_m": 300,
+     "stroke": "free",
+     "note": "Crol suave"
+    },
+    {
+     "type": "rest",
+     "time_s": 30,
+     "note": "Ponte las aletas"
+    },
+    {
+     "type": "repeat",
+     "reps": 6,
+     "steps": [
+      {
+       "type": "interval",
+       "dist_m": 50,
+       "stroke": "drill",
+       "equipment": "fins",
+       "note": "Catch-up"
+      },
+      {
+       "type": "rest",
+       "time_s": 10
+      }
+     ]
+    },
+    {
+     "type": "rest",
+     "time_s": 30,
+     "note": "Quita las aletas"
+    },
+    {
+     "type": "repeat",
+     "reps": 6,
+     "steps": [
+      {
+       "type": "interval",
+       "dist_m": 100,
+       "stroke": "free",
+       "note": "Aeróbico cómodo"
+      },
+      {
+       "type": "rest",
+       "time_s": 15
+      }
+     ]
+    },
+    {
+     "type": "cooldown",
+     "dist_m": 300,
+     "stroke": "free",
+     "note": "Muy suave"
+    }
+   ]
+  },
+  "gymLower": {
+   "title": "Tren inferior: fuerza + pliometría",
+   "focus": "Tren inferior",
+   "duration_min": 45,
+   "blocks": [
+    {
+     "name": "Activación",
+     "short": "puente glúteo + monster walk",
+     "text": "2x10 puente de glúteo + 2x10 pasos laterales con goma (monster walk)",
+     "img": [
+      "Butt_Lift_Bridge",
+      "Monster_Walk"
+     ]
+    },
+    {
+     "name": "Pliometría",
+     "short": "pogo 3×15 · cajón 3×6",
+     "text": "3x15 pogo jumps (tobillo rígido) + 3x6 saltos a cajón bajando andando, descanso 60\". Siempre antes de la fuerza, con piernas frescas",
+     "img": [
+      "Front_Box_Jump"
+     ]
+    },
+    {
+     "name": "Sentadilla búlgara",
+     "short": "3×8/pierna",
+     "text": "3x8 por pierna con mancuernas, RPE 7 (te quedan 3 reps), descanso 90\"",
+     "img": [
+      "Split_Squat_with_Dumbbells"
+     ]
+    },
+    {
+     "name": "Peso muerto rumano",
+     "short": "3×8",
+     "text": "3x8 con barra o mancuernas pesadas, espalda neutra, descanso 90\"",
+     "img": [
+      "Romanian_Deadlift"
+     ]
+    },
+    {
+     "name": "Hip thrust",
+     "short": "3×10",
+     "text": "3x10, pausa 1 s arriba, descanso 60\"",
+     "img": [
+      "Barbell_Hip_Thrust"
+     ]
+    },
+    {
+     "name": "Gemelo excéntrico",
+     "short": "3×12/pierna",
+     "text": "3x12 por pierna en escalón: subes con dos, bajas con una en 3 s (protege el Aquiles)",
+     "img": [
+      "Standing_Calf_Raises"
+     ]
+    },
+    {
+     "name": "Core lateral",
+     "short": "plancha lateral 3×30 s · Copenhague 2×20 s",
+     "text": "3x30 s plancha lateral por lado + 2x20 s Copenhague por lado",
+     "img": [
+      "Side_Bridge"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "type": "repeat",
+     "reps": 2,
+     "steps": [
+      {
+       "type": "interval",
+       "note": "Puente glúteo 10",
+       "reps": 10,
+       "exercise": "HIP_RAISE/HIP_RAISE"
+      },
+      {
+       "type": "rest",
+       "time_s": 20
+      },
+      {
+       "type": "interval",
+       "note": "Monster walk 10 x lado",
+       "reps": 20,
+       "exercise": "HIP_STABILITY/LATERAL_WALKS_WITH_BAND_AT_ANKLES"
+      },
+      {
+       "type": "rest",
+       "time_s": 30
+      }
+     ]
+    },
+    {
+     "type": "repeat",
+     "reps": 3,
+     "steps": [
+      {
+       "type": "interval",
+       "note": "Pogo jumps 15",
+       "reps": 15,
+       "exercise": "PLYO/LATERAL_LEAP_AND_HOP"
+      },
+      {
+       "type": "rest",
+       "time_s": 60
+      }
+     ]
+    },
+    {
+     "type": "repeat",
+     "reps": 3,
+     "steps": [
+      {
+       "type": "interval",
+       "note": "Saltos cajón 6",
+       "reps": 6,
+       "exercise": "PLYO/BOX_JUMP"
+      },
+      {
+       "type": "rest",
+       "time_s": 60
+      }
+     ]
+    },
+    {
+     "type": "repeat",
+     "reps": 3,
+     "steps": [
+      {
+       "type": "interval",
+       "note": "Búlgara 8 x pierna",
+       "reps": 16,
+       "exercise": "LUNGE/DUMBBELL_BULGARIAN_SPLIT_SQUAT"
+      },
+      {
+       "type": "rest",
+       "time_s": 90
+      }
+     ]
+    },
+    {
+     "type": "repeat",
+     "reps": 3,
+     "steps": [
+      {
+       "type": "interval",
+       "note": "Peso muerto rumano 8",
+       "reps": 8,
+       "exercise": "DEADLIFT/ROMANIAN_DEADLIFT"
+      },
+      {
+       "type": "rest",
+       "time_s": 90
+      }
+     ]
+    },
+    {
+     "type": "repeat",
+     "reps": 3,
+     "steps": [
+      {
+       "type": "interval",
+       "note": "Hip thrust 10",
+       "reps": 10,
+       "exercise": "HIP_RAISE/BARBELL_HIP_THRUST_WITH_BENCH"
+      },
+      {
+       "type": "rest",
+       "time_s": 60
+      }
+     ]
+    },
+    {
+     "type": "repeat",
+     "reps": 3,
+     "steps": [
+      {
+       "type": "interval",
+       "note": "Gemelo excéntrico 12 x pierna",
+       "reps": 24,
+       "exercise": "CALF_RAISE/SINGLE_LEG_STANDING_CALF_RAISE"
+      },
+      {
+       "type": "rest",
+       "time_s": 60
+      }
+     ]
+    },
+    {
+     "type": "repeat",
+     "reps": 3,
+     "steps": [
+      {
+       "type": "interval",
+       "note": "Lateral izq 30\"",
+       "time_s": 30,
+       "exercise": "PLANK/SIDE_PLANK"
+      },
+      {
+       "type": "rest",
+       "time_s": 10
+      },
+      {
+       "type": "interval",
+       "note": "Lateral dcha 30\"",
+       "time_s": 30,
+       "exercise": "PLANK/SIDE_PLANK"
+      },
+      {
+       "type": "rest",
+       "time_s": 30
+      }
+     ]
+    },
+    {
+     "type": "repeat",
+     "reps": 2,
+     "steps": [
+      {
+       "type": "interval",
+       "note": "Copenhague izq 20\"",
+       "time_s": 20,
+       "exercise": "PLANK/SIDE_PLANK_WITH_FEET_ON_BENCH"
+      },
+      {
+       "type": "rest",
+       "time_s": 10
+      },
+      {
+       "type": "interval",
+       "note": "Copenhague dcha 20\"",
+       "time_s": 20,
+       "exercise": "PLANK/SIDE_PLANK_WITH_FEET_ON_BENCH"
+      },
+      {
+       "type": "rest",
+       "time_s": 30
+      }
+     ]
+    }
+   ]
+  },
+  "gymLower_light": {
+   "title": "Tren inferior: mantenimiento",
+   "focus": "Tren inferior",
+   "duration_min": 30,
+   "blocks": [
+    {
+     "name": "Activación",
+     "short": "puente glúteo + monster walk",
+     "text": "2x10 puente de glúteo + 2x10 monster walk",
+     "img": [
+      "Butt_Lift_Bridge",
+      "Monster_Walk"
+     ]
+    },
+    {
+     "name": "Circuito (2 rondas, sin llegar al fallo)",
+     "short": "2 rondas: búlgara 6 · PM rumano 6 · gemelo 10 · plancha lat. 30 s",
+     "text": "sentadilla búlgara 6/pierna · peso muerto rumano 6 · gemelo excéntrico 10/pierna · plancha lateral 30 s/lado",
+     "img": [
+      "Split_Squat_with_Dumbbells",
+      "Romanian_Deadlift",
+      "Standing_Calf_Raises",
+      "Side_Bridge"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "type": "repeat",
+     "reps": 2,
+     "steps": [
+      {
+       "type": "interval",
+       "note": "Puente glúteo 10",
+       "reps": 10,
+       "exercise": "HIP_RAISE/HIP_RAISE"
+      },
+      {
+       "type": "rest",
+       "time_s": 20
+      },
+      {
+       "type": "interval",
+       "note": "Monster walk 10 x lado",
+       "reps": 20,
+       "exercise": "HIP_STABILITY/LATERAL_WALKS_WITH_BAND_AT_ANKLES"
+      },
+      {
+       "type": "rest",
+       "time_s": 30
+      }
+     ]
+    },
+    {
+     "type": "repeat",
+     "reps": 2,
+     "steps": [
+      {
+       "type": "interval",
+       "note": "Búlgara 6 x pierna",
+       "reps": 12,
+       "exercise": "LUNGE/DUMBBELL_BULGARIAN_SPLIT_SQUAT"
+      },
+      {
+       "type": "rest",
+       "time_s": 45
+      },
+      {
+       "type": "interval",
+       "note": "Peso muerto rumano 6",
+       "reps": 6,
+       "exercise": "DEADLIFT/ROMANIAN_DEADLIFT"
+      },
+      {
+       "type": "rest",
+       "time_s": 45
+      },
+      {
+       "type": "interval",
+       "note": "Gemelo excéntrico 10 x pierna",
+       "reps": 20,
+       "exercise": "CALF_RAISE/SINGLE_LEG_STANDING_CALF_RAISE"
+      },
+      {
+       "type": "rest",
+       "time_s": 45
+      },
+      {
+       "type": "interval",
+       "note": "Lateral izq 30\"",
+       "time_s": 30,
+       "exercise": "PLANK/SIDE_PLANK"
+      },
+      {
+       "type": "rest",
+       "time_s": 10
+      },
+      {
+       "type": "interval",
+       "note": "Lateral dcha 30\"",
+       "time_s": 30,
+       "exercise": "PLANK/SIDE_PLANK"
+      },
+      {
+       "type": "rest",
+       "time_s": 90
+      }
+     ]
+    }
+   ]
+  },
+  "gymUpper": {
+   "title": "Tren superior + core",
+   "focus": "Tren superior",
+   "duration_min": 35,
+   "blocks": [
+    {
+     "name": "Activación",
+     "short": "rotaciones + face pull goma 2×15",
+     "text": "rotaciones de hombro con goma + 2x15 face pull con goma",
+     "img": [
+      "Shoulder_Circles",
+      "Face_Pull"
+     ]
+    },
+    {
+     "name": "Dominadas o jalón al pecho",
+     "short": "3×8",
+     "text": "3x6-8 dominadas (asistidas si hace falta) o jalón al pecho, descanso 90\"",
+     "img": [
+      "Pullups",
+      "Wide-Grip_Lat_Pulldown"
+     ]
+    },
+    {
+     "name": "Press de banca con mancuernas",
+     "short": "3×10",
+     "text": "3x10, RPE 7, descanso 90\"",
+     "img": [
+      "Dumbbell_Bench_Press"
+     ]
+    },
+    {
+     "name": "Remo con mancuerna",
+     "short": "3×10/brazo",
+     "text": "3x10 por brazo apoyado en banco, descanso 60\"",
+     "img": [
+      "One-Arm_Dumbbell_Row"
+     ]
+    },
+    {
+     "name": "Press militar con mancuernas",
+     "short": "3×10",
+     "text": "3x10 de pie, sin arquear la espalda, descanso 60\"",
+     "img": [
+      "Dumbbell_Shoulder_Press"
+     ]
+    },
+    {
+     "name": "Core",
+     "short": "2 rondas: dead bug · Pallof · plancha 40 s",
+     "text": "2 rondas: dead bug 10/lado · Pallof press con goma 10/lado · plancha frontal 40 s",
+     "img": [
+      "Dead_Bug",
+      "Pallof_Press",
+      "Plank"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "type": "warmup",
+     "note": "Activación: rotaciones de hombro con goma"
+    },
+    {
+     "type": "repeat",
+     "reps": 2,
+     "steps": [
+      {
+       "type": "interval",
+       "note": "Face pull 15",
+       "reps": 15,
+       "exercise": "ROW/BANDED_FACE_PULLS"
+      },
+      {
+       "type": "rest",
+       "time_s": 30
+      }
+     ]
+    },
+    {
+     "type": "repeat",
+     "reps": 3,
+     "steps": [
+      {
+       "type": "interval",
+       "note": "Dominadas/jalón 6-8",
+       "reps": 8,
+       "exercise": "PULL_UP/PULL_UP"
+      },
+      {
+       "type": "rest",
+       "time_s": 90
+      }
+     ]
+    },
+    {
+     "type": "repeat",
+     "reps": 3,
+     "steps": [
+      {
+       "type": "interval",
+       "note": "Press banca 10",
+       "reps": 10,
+       "exercise": "BENCH_PRESS/DUMBBELL_BENCH_PRESS"
+      },
+      {
+       "type": "rest",
+       "time_s": 90
+      }
+     ]
+    },
+    {
+     "type": "repeat",
+     "reps": 3,
+     "steps": [
+      {
+       "type": "interval",
+       "note": "Remo 10 x brazo",
+       "reps": 20,
+       "exercise": "ROW/DUMBBELL_ROW"
+      },
+      {
+       "type": "rest",
+       "time_s": 60
+      }
+     ]
+    },
+    {
+     "type": "repeat",
+     "reps": 3,
+     "steps": [
+      {
+       "type": "interval",
+       "note": "Press militar 10",
+       "reps": 10,
+       "exercise": "SHOULDER_PRESS/DUMBBELL_SHOULDER_PRESS"
+      },
+      {
+       "type": "rest",
+       "time_s": 60
+      }
+     ]
+    },
+    {
+     "type": "repeat",
+     "reps": 2,
+     "steps": [
+      {
+       "type": "interval",
+       "note": "Dead bug 10 x lado",
+       "reps": 20,
+       "exercise": "HIP_STABILITY/DEAD_BUG"
+      },
+      {
+       "type": "rest",
+       "time_s": 20
+      },
+      {
+       "type": "interval",
+       "note": "Pallof 10 x lado",
+       "reps": 20,
+       "exercise": "CORE/CABLE_CORE_PRESS"
+      },
+      {
+       "type": "rest",
+       "time_s": 20
+      },
+      {
+       "type": "interval",
+       "note": "Plancha 40\"",
+       "time_s": 40,
+       "exercise": "PLANK/PLANK"
+      },
+      {
+       "type": "rest",
+       "time_s": 45
+      }
+     ]
+    }
+   ]
+  },
+  "bikeE": {
+   "title": "Bici suave 1h15",
+   "duration_min": 75,
+   "blocks": [
+    {
+     "name": "Rodaje",
+     "short": "1h15 Z2 (FC 125-140), ~35 km, 85-95 rpm",
+     "text": "1h15 en Z2 (FC 125-140), ~35 km en llano (≈28 km/h), cadencia 85-95 rpm. Últimos 10' muy suave. Si llueve: 60' de rodillo con la misma FC"
+    }
+   ],
+   "steps": [
+    {
+     "type": "interval",
+     "time_s": 4500,
+     "hr": [
+      125,
+      140
+     ],
+     "note": "Z2, cadencia 85-95; últimos 10' muy suave"
+    }
+   ]
+  },
+  "coreHome": {
+   "title": "Core en casa",
+   "focus": "Core",
+   "duration_min": 15,
+   "blocks": [
+    {
+     "name": "Formato",
+     "short": "2 vueltas · 30\" descanso entre ejercicios",
+     "text": "Justo al llegar de correr, antes de la ducha. 2 vueltas de los 6 ejercicios, 30\" de descanso entre ejercicios. Sin material, en una esterilla."
+    },
+    {
+     "name": "Plancha frontal",
+     "short": "40\"",
+     "text": "40\" con glúteos apretados y cadera alineada (sin hundir la lumbar)",
+     "img": [
+      "Plank"
+     ]
+    },
+    {
+     "name": "Plancha lateral",
+     "short": "30\"/lado",
+     "text": "30\" por lado, cadera alta",
+     "img": [
+      "Side_Bridge"
+     ]
+    },
+    {
+     "name": "Dead bug",
+     "short": "10/lado",
+     "text": "10 por lado, lento, con la lumbar pegada al suelo",
+     "img": [
+      "Dead_Bug"
+     ]
+    },
+    {
+     "name": "Puente de glúteo a una pierna",
+     "short": "10/lado",
+     "text": "10 por lado, 1\" arriba apretando glúteo",
+     "img": [
+      "Single_Leg_Glute_Bridge"
+     ]
+    },
+    {
+     "name": "Bird dog",
+     "short": "10/lado",
+     "text": "10 por lado, 2\" arriba sin rotar la cadera"
+    },
+    {
+     "name": "Superman en Y",
+     "short": "12",
+     "text": "12 repeticiones, brazos en Y, mirada al suelo",
+     "img": [
+      "Superman"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "type": "repeat",
+     "reps": 2,
+     "steps": [
+      {
+       "type": "interval",
+       "note": "Plancha 40\"",
+       "time_s": 40,
+       "exercise": "PLANK/PLANK"
+      },
+      {
+       "type": "rest",
+       "time_s": 30
+      },
+      {
+       "type": "interval",
+       "note": "Lateral izq 30\"",
+       "time_s": 30,
+       "exercise": "PLANK/SIDE_PLANK"
+      },
+      {
+       "type": "rest",
+       "time_s": 10
+      },
+      {
+       "type": "interval",
+       "note": "Lateral dcha 30\"",
+       "time_s": 30,
+       "exercise": "PLANK/SIDE_PLANK"
+      },
+      {
+       "type": "rest",
+       "time_s": 30
+      },
+      {
+       "type": "interval",
+       "note": "Dead bug 10 x lado",
+       "exercise": "HIP_STABILITY/DEAD_BUG"
+      },
+      {
+       "type": "rest",
+       "time_s": 30
+      },
+      {
+       "type": "interval",
+       "note": "Puente 1 pierna 10 x lado",
+       "exercise": "HIP_RAISE/SINGLE_LEG_HIP_RAISE"
+      },
+      {
+       "type": "rest",
+       "time_s": 30
+      },
+      {
+       "type": "interval",
+       "note": "Bird dog 10 x lado",
+       "exercise": "HIP_STABILITY/QUADRUPED_WITH_LEG_LIFT"
+      },
+      {
+       "type": "rest",
+       "time_s": 30
+      },
+      {
+       "type": "interval",
+       "note": "Superman Y x12",
+       "exercise": "HYPEREXTENSION/SUPERMAN_FROM_FLOOR"
+      },
+      {
+       "type": "rest",
+       "time_s": 30
+      }
+     ]
+    }
+   ]
+  },
+  "coreHome2": {
+   "title": "Core en casa (nivel 2)",
+   "focus": "Core",
+   "duration_min": 20,
+   "blocks": [
+    {
+     "name": "Formato",
+     "short": "2 vueltas · 30\" descanso · final: plancha a tope",
+     "text": "Justo al llegar de correr, antes de la ducha. 2 vueltas de los 6 ejercicios con 30\" de descanso, y al final una plancha frontal hasta casi no poder (que te queden 5\")."
+    },
+    {
+     "name": "Plancha con elevación de pierna",
+     "short": "45\"",
+     "text": "45\": en plancha, levanta una pierna 2\" y cambia, sin mover la cadera",
+     "img": [
+      "Plank"
+     ]
+    },
+    {
+     "name": "Plancha lateral con elevación de pierna",
+     "short": "30\"/lado",
+     "text": "30\" por lado, cadera alta, subiendo y bajando la pierna de arriba",
+     "img": [
+      "Side_Bridge"
+     ]
+    },
+    {
+     "name": "Dead bug lento",
+     "short": "10/lado",
+     "text": "10 por lado, 3\" para bajar brazo y pierna, lumbar pegada al suelo",
+     "img": [
+      "Dead_Bug"
+     ]
+    },
+    {
+     "name": "Puente a una pierna con pie en sofá",
+     "short": "12/lado",
+     "text": "12 por lado, talón sobre el sofá o una silla, 2\" arriba apretando glúteo",
+     "img": [
+      "Single_Leg_Glute_Bridge"
+     ]
+    },
+    {
+     "name": "Bird dog",
+     "short": "12/lado",
+     "text": "12 por lado, 3\" arriba con brazo y pierna estirados, sin rotar la cadera"
+    },
+    {
+     "name": "Nadador",
+     "short": "30\"",
+     "text": "30\" boca abajo, brazos y piernas alternando como si nadaras, sin apoyarlos",
+     "img": [
+      "Superman"
+     ]
+    },
+    {
+     "name": "Final",
+     "short": "plancha a tope",
+     "text": "1 plancha frontal hasta casi el fallo (para cuando te queden ~5\")",
+     "img": [
+      "Plank"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "type": "repeat",
+     "reps": 2,
+     "steps": [
+      {
+       "type": "interval",
+       "exercise": "PLANK/PLANK_WITH_LEG_LIFT",
+       "note": "Plancha elev. pierna alterna 45\"",
+       "time_s": 45
+      },
+      {
+       "type": "rest",
+       "time_s": 30
+      },
+      {
+       "type": "interval",
+       "exercise": "PLANK/SIDE_PLANK_WITH_LEG_LIFT",
+       "note": "Lateral + pierna izq 30\"",
+       "time_s": 30
+      },
+      {
+       "type": "rest",
+       "time_s": 10
+      },
+      {
+       "type": "interval",
+       "exercise": "PLANK/SIDE_PLANK_WITH_LEG_LIFT",
+       "note": "Lateral + pierna dcha 30\"",
+       "time_s": 30
+      },
+      {
+       "type": "rest",
+       "time_s": 30
+      },
+      {
+       "type": "interval",
+       "exercise": "HIP_STABILITY/DEAD_BUG",
+       "note": "Dead bug lento 10 x lado (3s bajar)"
+      },
+      {
+       "type": "rest",
+       "time_s": 30
+      },
+      {
+       "type": "interval",
+       "exercise": "HIP_RAISE/SINGLE_LEG_HIP_RAISE_WITH_FOOT_ON_BENCH",
+       "note": "Puente 1 pierna pie en sofá 12 x lado"
+      },
+      {
+       "type": "rest",
+       "time_s": 30
+      },
+      {
+       "type": "interval",
+       "exercise": "HIP_STABILITY/QUADRUPED_WITH_LEG_LIFT",
+       "note": "Bird dog 12 x lado (3s arriba)"
+      },
+      {
+       "type": "rest",
+       "time_s": 30
+      },
+      {
+       "type": "interval",
+       "exercise": "HYPEREXTENSION/SUPERMAN_FROM_FLOOR",
+       "note": "Nadador 30\"",
+       "time_s": 30
+      },
+      {
+       "type": "rest",
+       "time_s": 30
+      }
+     ]
+    },
+    {
+     "type": "interval",
+     "exercise": "PLANK/PLANK",
+     "note": "Plancha a tope (casi fallo)"
+    }
+   ]
+  },
+  "coreHome3": {
+   "title": "Core en casa (nivel 3)",
+   "focus": "Core",
+   "duration_min": 27,
+   "blocks": [
+    {
+     "name": "Formato",
+     "short": "3 vueltas · 30\" descanso · final: plancha a tope",
+     "text": "Justo al llegar de correr, antes de la ducha. 3 vueltas de los 6 ejercicios con 30\" de descanso, y al final una plancha frontal hasta casi no poder (que te queden 5\")."
+    },
+    {
+     "name": "Plancha con elevación de pierna",
+     "short": "45\"",
+     "text": "45\": en plancha, levanta una pierna 2\" y cambia, sin mover la cadera",
+     "img": [
+      "Plank"
+     ]
+    },
+    {
+     "name": "Plancha lateral con elevación de pierna",
+     "short": "30\"/lado",
+     "text": "30\" por lado, cadera alta, subiendo y bajando la pierna de arriba",
+     "img": [
+      "Side_Bridge"
+     ]
+    },
+    {
+     "name": "Dead bug lento",
+     "short": "10/lado",
+     "text": "10 por lado, 3\" para bajar brazo y pierna, lumbar pegada al suelo",
+     "img": [
+      "Dead_Bug"
+     ]
+    },
+    {
+     "name": "Puente a una pierna con pie en sofá",
+     "short": "12/lado",
+     "text": "12 por lado, talón sobre el sofá o una silla, 2\" arriba apretando glúteo",
+     "img": [
+      "Single_Leg_Glute_Bridge"
+     ]
+    },
+    {
+     "name": "Bird dog",
+     "short": "12/lado",
+     "text": "12 por lado, 3\" arriba con brazo y pierna estirados, sin rotar la cadera"
+    },
+    {
+     "name": "Nadador",
+     "short": "30\"",
+     "text": "30\" boca abajo, brazos y piernas alternando como si nadaras, sin apoyarlos",
+     "img": [
+      "Superman"
+     ]
+    },
+    {
+     "name": "Final",
+     "short": "plancha a tope",
+     "text": "1 plancha frontal hasta casi el fallo (para cuando te queden ~5\")",
+     "img": [
+      "Plank"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "type": "repeat",
+     "reps": 3,
+     "steps": [
+      {
+       "type": "interval",
+       "exercise": "PLANK/PLANK_WITH_LEG_LIFT",
+       "note": "Plancha elev. pierna alterna 45\"",
+       "time_s": 45
+      },
+      {
+       "type": "rest",
+       "time_s": 30
+      },
+      {
+       "type": "interval",
+       "exercise": "PLANK/SIDE_PLANK_WITH_LEG_LIFT",
+       "note": "Lateral + pierna izq 30\"",
+       "time_s": 30
+      },
+      {
+       "type": "rest",
+       "time_s": 10
+      },
+      {
+       "type": "interval",
+       "exercise": "PLANK/SIDE_PLANK_WITH_LEG_LIFT",
+       "note": "Lateral + pierna dcha 30\"",
+       "time_s": 30
+      },
+      {
+       "type": "rest",
+       "time_s": 30
+      },
+      {
+       "type": "interval",
+       "exercise": "HIP_STABILITY/DEAD_BUG",
+       "note": "Dead bug lento 10 x lado (3s bajar)"
+      },
+      {
+       "type": "rest",
+       "time_s": 30
+      },
+      {
+       "type": "interval",
+       "exercise": "HIP_RAISE/SINGLE_LEG_HIP_RAISE_WITH_FOOT_ON_BENCH",
+       "note": "Puente 1 pierna pie en sofá 12 x lado"
+      },
+      {
+       "type": "rest",
+       "time_s": 30
+      },
+      {
+       "type": "interval",
+       "exercise": "HIP_STABILITY/QUADRUPED_WITH_LEG_LIFT",
+       "note": "Bird dog 12 x lado (3s arriba)"
+      },
+      {
+       "type": "rest",
+       "time_s": 30
+      },
+      {
+       "type": "interval",
+       "exercise": "HYPEREXTENSION/SUPERMAN_FROM_FLOOR",
+       "note": "Nadador 30\"",
+       "time_s": 30
+      },
+      {
+       "type": "rest",
+       "time_s": 30
+      }
+     ]
+    },
+    {
+     "type": "interval",
+     "exercise": "PLANK/PLANK",
+     "note": "Plancha a tope (casi fallo)"
+    }
+   ]
+  },
+  "homeLower": {
+   "title": "Pierna en casa (sin material)",
+   "focus": "Tren inferior",
+   "duration_min": 30,
+   "blocks": [
+    {
+     "name": "Formato",
+     "short": "3 rondas · 60\" descanso entre rondas",
+     "text": "3 rondas del circuito, 20-30\" entre ejercicios y 60\" entre rondas. Una mochila con libros o botellas sirve de peso. Sin llegar al fallo: que te queden 2-3 repeticiones."
+    },
+    {
+     "name": "Sentadilla búlgara",
+     "short": "10/pierna",
+     "text": "10 por pierna, pie de atrás en una silla o el sofá, bajando en 2\"",
+     "img": [
+      "Split_Squats"
+     ]
+    },
+    {
+     "name": "Peso muerto a una pierna",
+     "short": "10/pierna",
+     "text": "10 por pierna, espalda recta, con la mochila en la mano contraria",
+     "img": [
+      "Romanian_Deadlift"
+     ]
+    },
+    {
+     "name": "Subida a silla o escalón",
+     "short": "10/pierna",
+     "text": "10 por pierna a una silla estable o escalón alto, empujando con el talón",
+     "img": [
+      "Step-up_with_Knee_Raise"
+     ]
+    },
+    {
+     "name": "Puente a una pierna",
+     "short": "12/pierna",
+     "text": "12 por pierna, 2\" arriba apretando glúteo",
+     "img": [
+      "Single_Leg_Glute_Bridge"
+     ]
+    },
+    {
+     "name": "Gemelo excéntrico",
+     "short": "15/pierna",
+     "text": "15 por pierna en un escalón: subes con dos, bajas con una en 3\"",
+     "img": [
+      "Standing_Calf_Raises"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "type": "repeat",
+     "reps": 3,
+     "steps": [
+      {
+       "type": "interval",
+       "exercise": "LUNGE/DUMBBELL_BULGARIAN_SPLIT_SQUAT",
+       "note": "Búlgara 10 x pierna"
+      },
+      {
+       "type": "rest",
+       "time_s": 25
+      },
+      {
+       "type": "interval",
+       "exercise": "DEADLIFT/SINGLE_LEG_ROMANIAN_DEADLIFT_WITH_DUMBBELL",
+       "note": "Peso muerto 1 pierna 10 x pierna"
+      },
+      {
+       "type": "rest",
+       "time_s": 25
+      },
+      {
+       "type": "interval",
+       "exercise": "SQUAT/STEP_UP",
+       "note": "Subida a silla 10 x pierna"
+      },
+      {
+       "type": "rest",
+       "time_s": 25
+      },
+      {
+       "type": "interval",
+       "exercise": "HIP_RAISE/SINGLE_LEG_HIP_RAISE",
+       "note": "Puente 1 pierna 12 x pierna"
+      },
+      {
+       "type": "rest",
+       "time_s": 25
+      },
+      {
+       "type": "interval",
+       "exercise": "CALF_RAISE/SINGLE_LEG_STANDING_CALF_RAISE",
+       "note": "Gemelo excéntrico 15 x pierna"
+      },
+      {
+       "type": "rest",
+       "time_s": 60
+      }
+     ]
+    }
+   ]
+  },
+  "homeUpper": {
+   "title": "Tren superior en casa (sin material)",
+   "focus": "Tren superior",
+   "duration_min": 25,
+   "blocks": [
+    {
+     "name": "Formato",
+     "short": "3 rondas · 60\" descanso entre rondas",
+     "text": "3 rondas, 20-30\" entre ejercicios y 60\" entre rondas. Sin llegar al fallo."
+    },
+    {
+     "name": "Flexiones",
+     "short": "12-15",
+     "text": "12-15; si salen fáciles, con los pies en una silla",
+     "img": [
+      "Pushups",
+      "Push-Ups_With_Feet_Elevated"
+     ]
+    },
+    {
+     "name": "Remo invertido bajo la mesa",
+     "short": "10-12",
+     "text": "10-12 tumbado bajo una mesa robusta, tirando del pecho hacia el borde; o remo con mochila a una mano",
+     "img": [
+      "Inverted_Row"
+     ]
+    },
+    {
+     "name": "Fondos en silla",
+     "short": "12",
+     "text": "12 con las manos en una silla, codos hacia atrás",
+     "img": [
+      "Bench_Dips"
+     ]
+    },
+    {
+     "name": "Core",
+     "short": "dead bug 10/lado · plancha 45\"",
+     "text": "dead bug 10 por lado + plancha frontal 45\"",
+     "img": [
+      "Dead_Bug",
+      "Plank"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "type": "repeat",
+     "reps": 3,
+     "steps": [
+      {
+       "type": "interval",
+       "exercise": "PUSH_UP/PUSH_UP",
+       "note": "Flexiones 12-15"
+      },
+      {
+       "type": "rest",
+       "time_s": 25
+      },
+      {
+       "type": "interval",
+       "exercise": "ROW/INVERTED_ROW",
+       "note": "Remo bajo mesa 10-12"
+      },
+      {
+       "type": "rest",
+       "time_s": 25
+      },
+      {
+       "type": "interval",
+       "exercise": "TRICEPS_EXTENSION/BENCH_DIP",
+       "note": "Fondos en silla 12"
+      },
+      {
+       "type": "rest",
+       "time_s": 25
+      },
+      {
+       "type": "interval",
+       "exercise": "HIP_STABILITY/DEAD_BUG",
+       "note": "Dead bug 10 x lado"
+      },
+      {
+       "type": "rest",
+       "time_s": 15
+      },
+      {
+       "type": "interval",
+       "exercise": "PLANK/PLANK",
+       "note": "Plancha 45\"",
+       "time_s": 45
+      },
+      {
+       "type": "rest",
+       "time_s": 60
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "revisions": [
+  {
+   "date": "2027-01-01",
+   "summary": "Nuevo plan de maratón tras la Cursa dels Nassos (39:18, VDOT 53,0). Semana de transición en Barcelona, sin gimnasio ni piscina confirmada."
+  }
+ ],
+ "sessions": [
+  {
+   "date": "2027-01-01",
+   "sport": "rest",
+   "title": "Descanso",
+   "intensity": null,
+   "blocks": [],
+   "notes": "Día después de la Cursa dels Nassos. Como mucho, un paseo.",
+   "why": "Recuperar tras la 10K a tope."
+  },
+  {
+   "date": "2027-01-02",
+   "sport": "run",
+   "title": "Rodaje de recuperación",
+   "intensity": "E",
+   "duration_min": 35,
+   "distance_km": 6.5,
+   "key": false,
+   "blocks": [
+    {
+     "name": "Rodaje",
+     "text": "35' a {E} (FC <140)"
+    }
+   ],
+   "why": "Soltar piernas después de la carrera.",
+   "notes": "Muy suave; si aún notas los cuádriceps, acorta a 25'.",
+   "steps": [
+    {
+     "type": "interval",
+     "time_s": 2100,
+     "intensity": "E"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-02",
+   "sport": "gym",
+   "template": "coreHome",
+   "focus": "Core",
+   "intensity": null,
+   "notes": "Core de nivel 1, al llegar de correr.",
+   "why": "Retomar la rutina sin cansar."
+  },
+  {
+   "date": "2027-01-03",
+   "sport": "run",
+   "title": "Rodaje suave",
+   "intensity": "E",
+   "duration_min": 50,
+   "distance_km": 9.5,
+   "key": false,
+   "blocks": [
+    {
+     "name": "Rodaje",
+     "text": "50' a {E} (FC <140)"
+    }
+   ],
+   "why": "Volumen aeróbico suave.",
+   "notes": "Si vas cargado, cámbialo por 1 h de bici suave.",
+   "steps": [
+    {
+     "type": "interval",
+     "time_s": 3000,
+     "intensity": "E"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-04",
+   "sport": "run",
+   "title": "Rodaje + progresivos (cadencia)",
+   "intensity": "E",
+   "duration_min": 45,
+   "distance_km": 8.5,
+   "key": false,
+   "blocks": [
+    {
+     "name": "Rodaje",
+     "text": "40' a {E} (FC <140)"
+    },
+    {
+     "name": "Progresivos",
+     "text": "6x20\" progresivos, recuperando 1' andando o trotando. Piensa en pasos cortos y rápidos, con el pie debajo de la cadera."
+    }
+   ],
+   "why": "Empezar a trabajar la cadencia (167 ppm a ritmo de 10K; el objetivo es 172-175).",
+   "notes": "No son series: rápido pero suelto.",
+   "steps": [
+    {
+     "type": "interval",
+     "time_s": 2400,
+     "intensity": "E"
+    },
+    {
+     "type": "repeat",
+     "reps": 6,
+     "steps": [
+      {
+       "type": "interval",
+       "time_s": 20,
+       "note": "Progresivo: pasos cortos y rápidos"
+      },
+      {
+       "type": "recovery",
+       "time_s": 60,
+       "note": "Andando o trotando"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2027-01-04",
+   "sport": "gym",
+   "template": "homeLower",
+   "focus": "Tren inferior",
+   "intensity": null,
+   "notes": "Pierna en casa, sin llegar al fallo.",
+   "why": "Mantener la fuerza mientras estás en Barcelona sin gimnasio."
+  },
+  {
+   "date": "2027-01-05",
+   "sport": "run",
+   "title": "Rodaje muy suave",
+   "intensity": "E",
+   "duration_min": 40,
+   "distance_km": 7.5,
+   "key": false,
+   "blocks": [
+    {
+     "name": "Rodaje",
+     "text": "40' a {E} (FC <140), más lento que el de ayer"
+    }
+   ],
+   "why": "Día fácil.",
+   "notes": "Si encuentras piscina, se cambia por natación: avísame.",
+   "steps": [
+    {
+     "type": "interval",
+     "time_s": 2400,
+     "intensity": "E"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-05",
+   "sport": "gym",
+   "template": "coreHome2",
+   "focus": "Core",
+   "intensity": null,
+   "notes": "Core de nivel 2.",
+   "why": "Core 2 veces por semana."
+  },
+  {
+   "date": "2027-01-06",
+   "sport": "run",
+   "title": "Primera tirada larga",
+   "intensity": "E",
+   "duration_min": 65,
+   "distance_km": 12.5,
+   "key": true,
+   "blocks": [
+    {
+     "name": "Rodaje",
+     "text": "65' a {E} (FC <140)"
+    }
+   ],
+   "why": "Primer paso hacia las tiradas largas de la maratón.",
+   "notes": "Toda a ritmo conversacional. Lleva agua si hace calor.",
+   "steps": [
+    {
+     "type": "interval",
+     "time_s": 3900,
+     "intensity": "E"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-07",
+   "sport": "run",
+   "title": "Primer contacto con ritmo maratón",
+   "intensity": "M",
+   "duration_min": 50,
+   "distance_km": 10.5,
+   "key": true,
+   "blocks": [
+    {
+     "name": "Calentamiento",
+     "text": "15' a {E} (FC <140)"
+    },
+    {
+     "name": "Principal",
+     "text": "3x6' a {M}, con 2' a {E} entre bloques"
+    },
+    {
+     "name": "Vuelta a la calma",
+     "text": "11' a {E} (FC <140)"
+    }
+   ],
+   "why": "Conocer el ritmo maratón con el VDOT nuevo.",
+   "notes": "Tiene que ser cómodo-exigente, no duro: FC 140-150.",
+   "steps": [
+    {
+     "type": "warmup",
+     "time_s": 900,
+     "intensity": "E"
+    },
+    {
+     "type": "repeat",
+     "reps": 3,
+     "steps": [
+      {
+       "type": "interval",
+       "time_s": 360,
+       "intensity": "M"
+      }
+     ]
+    },
+    {
+     "type": "cooldown",
+     "time_s": 660,
+     "intensity": "E"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-08",
+   "sport": "rest",
+   "title": "Descanso (viaje)",
+   "intensity": null,
+   "blocks": [],
+   "notes": "Vuelo a Múnich por la tarde.",
+   "why": "Día de descanso completo de la semana."
+  }
+ ]
+}

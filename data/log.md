@@ -25,6 +25,10 @@ Registre cronològic curt d'ajustos i decisions preses en converses amb l'entren
 
 
 
+## 2027-01-01 — Nou pla: Marató de Salzburg
+- Nou JSON `data/plans/salzburg_2027.json` (objectiu provisional 3:10-3:15). Setmana de transició a Barcelona (2-8/1): rodatges suaus (35-65'), progressius per a la cadència (167 ppm a ritme de 10K), 3x6' a {M} el 7/1, core i cama a casa. Descans l'1 i el 8 (vol).
+- Piscina a Barcelona per confirmar: si n'hi ha, el 5/1 passa a natació. Bloc de marató des de l'11/1 a Múnic.
+
 ## 2027-01-01 — Resultat Cursa dels Nassos 10K
 - 31/12: **39:18** al rellotge (10,14 km GPS; 10 km a 38:47). Objectiu sub-40 aconseguit. Split negatiu: 1a meitat 19:35, 2a 19:12; últim km 3:43. FC mitjana 178, màx 188.
 - Sortida més ràpida del pla (3:56 vs 4:02-4:03) però controlada. Nou VDOT 53,0 (abans 51,9): E 4:53-5:23, M 4:18-4:23, T 4:01-4:06, I 3:39-3:45.
